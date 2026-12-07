@@ -1,6 +1,6 @@
 ---
 title: Baú de Mobis Inicial
-description: Este baú armazena mobis e não possui integração com Wireds.
+description: Armazene até 100 mobis no Baú de Mobis Inicial e conheça suas opções de acesso, aparência, notificações e registros.
 sidebar:
   label: Baú de Mobis Inicial
   badge:
@@ -16,7 +16,7 @@ infobox:
   revision: 74804
   classname: wf_storage_furni_starter
   name: Baú de Mobis Inicial
-  description: Este baú armazena mobis e não possui integração com Wireds.
+  description: Armazena até 100 mobis e não pode ser melhorado para Baú Wired.
   # product_name: # caso o nome na loja seja diferente do nome do Mobi
   # image_direction: 0 # valor padrão
   image_not_animated: true
@@ -40,6 +40,148 @@ infobox:
   additional_sources: []
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+O **Baú de Mobis Inicial** guarda até **100 mobis**. Você pode depositar e retirar itens manualmente, permitir doações de outros jogadores e escolher como o baú aparece no quarto. Ele não pode ser melhorado para um Baú Wired nem usado em transações Wired.
 
 <Infobox />
+
+## Como obter o Baú de Mobis Inicial?
+
+O baú foi distribuído gratuitamente pela interface do jogo em **março de 2026**, no cliente Clássico, e novamente em **maio de 2026**, para jogadores do aplicativo mobile. Desde **julho de 2026**, ele também pode ser resgatado ao alcançar **1.200 pontos** na faixa gratuita da **Trilha de Introdução**.
+
+## Como esse mobi funciona?
+
+Clique duas vezes no Baú de Mobis Inicial para abrir a janela **Baú de Mobis**. Nela, você encontra o conteúdo armazenado, a capacidade utilizada e os botões para depositar, retirar e consultar os registros. No canto superior direito, o **sino** abre as configurações de notificação e a **engrenagem** abre as demais configurações do baú.
+
+Quando o baú está vazio, a janela mostra **“Não há nada no baú”**. Os botões **Retirar** e **Retirar tudo** ficam desabilitados até que haja mobis guardados.
+
+![Janela do Baú de Mobis Inicial vazio, com os ícones de sino e engrenagem, capacidade máxima de 100 mobis e botões de depósito, retirada e registros.](@assets/wf_storage_furni_starter/06-mobi-em-seu-estado-inicial.png)
+
+### Configurações de notificação
+
+Clique no **sino** para abrir a janela **Configurações Baú de Mobis** dedicada às notificações. Ela explica que você pode clicar em uma notificação para visitar o quarto onde está o baú. Se estiver offline, até **cinco notificações** poderão chegar quando você voltar. Dar um nome ao baú ajuda a reconhecê-lo nesses avisos.
+
+Em **Notificações para ativar**, você pode marcar as duas opções gerais:
+
+* **Notifique-me quando o baú estiver cheio:** avisa quando a quantidade de mobis guardados atingir a **Capacidade máxima** mostrada na janela principal.
+* **Notifique-me quando alguém fizer uma doação:** avisa quando outro jogador doar um mobi ao baú. Para receber doações, a opção **Qualquer um pode doar para o baú** também precisa estar marcada nas [configurações de acesso](#configurações-de-acesso-extra).
+
+O aviso de doação aparece ao lado direito da tela:
+
+![Notificação informando que outro jogador fez uma doação ao Baú de Mobis Inicial.](@assets/wf_storage_furni_starter/01-notificacao-de-doacao.png)
+
+A seção **Apenas para Baús Wired** mostra outras três opções, mas elas ficam desabilitadas no Baú Inicial:
+
+* **Notifique-me quando alguém retirar do baú:** avisaria sobre uma retirada.
+* **Notifique-me quando o baú estiver vazio:** avisaria quando o conteúdo acabasse.
+* **Notifique-me quando houver qualquer transação Wired:** avisaria sobre uma transação Wired envolvendo o baú.
+
+Em **Modo de notificação**, a lista **Notifique-me quando** oferece **Sempre**, para receber avisos a qualquer momento, e **Apenas quando eu não estiver no quarto**, para recebê-los somente quando estiver fora do quarto onde o baú está. Pressione **Pronto** para salvar ou **Cancelar** para descartar as alterações.
+
+### Configurações do baú
+
+Clique na **engrenagem** da janela principal para abrir a outra janela **Configurações Baú de Mobis**. Ela reúne as permissões de acesso, as informações exibidas no cabeçalho, a aparência e a opção de upgrade.
+
+#### Configurações de acesso extra
+
+As duas caixas desta seção podem ser marcadas separadamente:
+
+* **Qualquer um pode abrir o baú:** permite que outros jogadores abram a janela e vejam o conteúdo. Se a opção estiver desmarcada, quem tentar acessar o conteúdo verá o aviso **“Ah, não! Os conteúdos desse baú são privados!”**.
+* **Qualquer um pode doar para o baú:** permite que outros jogadores usem **Doar** para escolher um mobi negociável do inventário e entregá-lo ao baú. Se estiver desmarcada, o botão **Doar** fica desabilitado para eles.
+
+![Janela de aviso informando que os conteúdos do baú são privados.](@assets/wf_storage_furni_starter/02-janela-conteudos-privados-do-bau.png)
+
+#### Informações do baú
+
+Você pode preencher os campos **Nome do Baú** e **Descrição do Baú** para identificar o baú. O nome aceita até **30 caracteres** e aparece no título da janela principal; a descrição aceita até **152 caracteres** e aparece logo abaixo. Se os campos não forem preenchidos, a janela usa **Baú de Mobis** como nome e uma descrição padrão do Habbo.
+
+Depois de escrever, pressione **Pronto** para salvar. A imagem abaixo mostra onde o nome e a descrição aparecem:
+
+![Configurações de nome e descrição do baú ao lado da janela principal, que exibe os textos salvos.](@assets/wf_storage_furni_starter/03-bau-com-nome-e-descricao.png)
+
+#### Configurações de aparência
+
+As listas desta seção determinam se o baú fica aberto no quarto e quais mobis aparecem sobre ele quando está aberto.
+
+##### Estado do Baú
+
+| Opção | Comportamento |
+| :--- | :--- |
+| **Aberto quando alguém observar por dentro** | O baú abre enquanto alguém está visualizando seu conteúdo. |
+| **Sempre aberto** | O baú permanece aberto no quarto. |
+| **Sempre fechado** | O baú permanece fechado no quarto. |
+| **Controle com Wired** | Permite controlar a abertura e o fechamento com Wireds, como **Mudar Estado do Mobi** ou **Mudar Valor Variável**. Esse controle altera a aparência do Baú Inicial; ele continua sem suporte a transações Wired. |
+
+Na opção **Aberto quando alguém observar por dentro**, o baú pode mostrar uma prévia dos mobis guardados enquanto está aberto:
+
+![Baú de Mobis Inicial aberto no quarto, mostrando um Pato de Borracha acima dele.](@assets/wf_storage_furni_starter/04-bau-aberto-quando-alguem-observar-por-dentro.png)
+
+##### Pré-visualizar itens quando aberto
+
+Escolha quais mobis guardados aparecerão acima do baú quando ele estiver aberto:
+
+| Opção | O que aparece |
+| :--- | :--- |
+| **Nenhuma** | Nenhum mobi é mostrado na prévia. |
+| **Itens aleatórios** | Mobis escolhidos aleatoriamente entre os itens guardados. |
+| **Itens aleatórios (*)** | Mobis escolhidos aleatoriamente, com preferência por tipos diferentes. |
+| **Itens mais recentes** | Os mobis depositados mais recentemente. |
+| **Itens mais recentes (*)** | Os mobis mais recentes, com preferência por tipos diferentes. |
+| **Itens mais antigos** | Os mobis depositados há mais tempo. |
+| **Itens mais antigos (*)** | Os mobis mais antigos, com preferência por tipos diferentes. |
+
+O asterisco **(*)** indica preferência por mostrar **tipos diferentes de mobis**. A quantidade exibida depende da opção escolhida em **Quantidade de itens de pré-visualização**.
+
+##### Quantidade de itens de pré-visualização
+
+Selecione um número de **1 a 4** para definir quantos mobis poderão aparecer acima do baú aberto. Se você escolher **2** e houver dois Patos de Borracha guardados, ambos poderão aparecer quando a prévia permitir itens repetidos.
+
+#### Transações Wired
+
+O botão **Faça upgrade para um Baú Wired** abre a janela **Upgrade de Baú**, mas o Baú de Mobis Inicial não pode ser melhorado. A própria janela informa: **“Upgrade não é possível: Um baú iniciante não pode ter upgrade para um Baú Wired”**.
+
+![Janela Upgrade de Baú com o aviso de que o Baú de Mobis Inicial não pode receber upgrade para Baú Wired.](@assets/wf_storage_furni_starter/05-janela-upgrade-de-bau.png)
+
+<Aside type="note" title="Controle visual e transações são recursos diferentes">
+A opção **Controle com Wired** altera a aparência do baú no quarto. Ela não permite usar o Baú Inicial para entregar mobis, receber pagamentos ou participar de transações Wired. Para essas ações, utilize um [Baú de Mobis compatível com Wired](/referencia/outros/baus/wf_storage_furni1/).
+</Aside>
+
+### Conteúdo e capacidade
+
+Na janela principal, **Capacidade usada** mostra quantos mobis estão guardados e **Capacidade máxima** mostra o limite de **100 mobis**. O ícone de **+** ao lado da capacidade máxima não permite ampliar o Baú Inicial; ao passar o mouse sobre ele, aparece a mensagem **“Você não pode fazer upgrade em um baú iniciante”**.
+
+Quando há mobis guardados, a área central substitui o estado vazio pela lista dos itens e pela prévia do mobi selecionado. Os botões **Retirar** e **Retirar tudo** passam a ficar disponíveis.
+
+#### Iniciar depósito
+
+Pressione **Iniciar depósito** para abrir o inventário e escolher um mobi negociável. O depósito segue a confirmação de uma troca:
+
+<Steps>
+1. Selecione o mobi no inventário e pressione **Oferecer**.
+2. Pressione **Aceitar Troca** quando o botão ficar disponível.
+3. Aguarde até que o botão mude para **Confirmar** e pressione-o novamente.
+</Steps>
+
+Após a confirmação, a janela do inventário fecha e o mobi aparece no baú. Se ele estava vazio, o texto **“Não há nada no baú”** e a ilustração inicial dão lugar às informações do item depositado.
+
+#### Retirar
+
+Selecione um mobi guardado, informe no campo numérico ao lado de **Retirar** quantas unidades deseja retirar e pressione o botão. Ele só fica disponível quando há um item selecionado no baú.
+
+Se você tentar retirar **0** unidades, a operação falha como uma transação vazia (`EMPTY_TRANSACTION`). Esse caso corresponde ao motivo **10 — Transação vazia** (`Empty Transaction`) na lista de [TRANSACTION_FAILURE](/referencia/ferramentas-do-criador/monitoramento/#transaction_failure).
+
+#### Retirar tudo
+
+Quando o baú contém mobis, **Retirar tudo** permite retirar todo o conteúdo de uma vez. O botão fica desabilitado enquanto o baú está vazio.
+
+#### Visualizar registros
+
+Pressione **Visualizar registros** para abrir a janela **Registros de transações** desse baú. No topo, **Tipo de lista** mostra **Baú** e **ID do baú** identifica o mobi consultado. O botão **Atualizar** busca os registros mais recentes.
+
+A tabela apresenta o **tipo** de movimentação, a **marca de tempo**, o **nome de usuário**, as quantidades de **retiradas** e **depósitos** e o número de **baús** envolvidos. Na coluna **Detalhes**, pressione **Ver** para consultar os recursos movimentados. Use os botões de paginação para navegar pelos demais registros.
+
+![Janela Registros de transações do Baú de Mobis Inicial com tipo de lista Baú, ID do baú, tabela de depósitos e retiradas e controles de paginação.](@assets/wf_storage_furni_starter/07-janela-registros-de-transacoes.png)
+
+Os registros mostram `MANUAL` quando alguém deposita ou retira mobis pela janela do baú. Para entender os tipos de transação, os detalhes e o ajuste de fuso horário dos registros, consulte a página [Baús das Ferramentas do Criador](/referencia/ferramentas-do-criador/baus/#ver-lista-detalhada).
