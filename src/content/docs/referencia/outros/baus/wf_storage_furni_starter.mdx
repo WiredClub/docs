@@ -42,6 +42,7 @@ infobox:
 
 import Infobox from "@components/Infobox.astro";
 import { Aside, Steps } from "@astrojs/starlight/components";
+import BauAbertoAoObservar from "@assets/wf_storage_furni_starter/04-bau-aberto-quando-alguem-observar-por-dentro.png";
 
 O **Baú de Mobis Inicial** guarda até **100 mobis**. Você pode depositar e retirar itens manualmente, permitir doações de outros jogadores e escolher como o baú aparece no quarto. Ele não pode ser melhorado para um Baú Wired nem usado em transações Wired.
 
@@ -61,7 +62,9 @@ Quando o baú está vazio, a janela mostra **“Não há nada no baú”**. Os b
 
 ### Configurações de notificação
 
-Clique no **sino** para abrir a janela **Configurações Baú de Mobis** dedicada às notificações. Ela explica que você pode clicar em uma notificação para visitar o quarto onde está o baú. Se estiver offline, até **cinco notificações** poderão chegar quando você voltar. Dar um nome ao baú ajuda a reconhecê-lo nesses avisos.
+Clique no **sino** para abrir a janela **Configurações Baú de Mobis** dedicada às notificações. Ela explica que você pode clicar em uma notificação para visitar o quarto onde está o baú. Se você estiver fora do Habbo, até **cinco notificações** poderão chegar quando você voltar. Dar um nome ao baú ajuda a reconhecê-lo nesses avisos.
+
+![Janela de configurações de notificação do baú, com opções gerais marcadas, opções para Baús Wired desabilitadas e modo de notificação Sempre.](@assets/wf_storage_furni_starter/08-icone-de-sino-janela-configuracoes-bau-de-mobis.png)
 
 Em **Notificações para ativar**, você pode marcar as duas opções gerais:
 
@@ -80,18 +83,23 @@ A seção **Apenas para Baús Wired** mostra outras três opções, mas elas fic
 
 Em **Modo de notificação**, a lista **Notifique-me quando** oferece **Sempre**, para receber avisos a qualquer momento, e **Apenas quando eu não estiver no quarto**, para recebê-los somente quando estiver fora do quarto onde o baú está. Pressione **Pronto** para salvar ou **Cancelar** para descartar as alterações.
 
+![Lista Modo de notificação aberta, com as opções Sempre e Apenas quando eu não estiver no quarto.](@assets/wf_storage_furni_starter/09-secao-modo-de-notificacao.png)
+
 ### Configurações do baú
 
 Clique na **engrenagem** da janela principal para abrir a outra janela **Configurações Baú de Mobis**. Ela reúne as permissões de acesso, as informações exibidas no cabeçalho, a aparência e a opção de upgrade.
+
+![Janela de configurações do baú com as opções de acesso extra, os campos Nome do Baú e Descrição do Baú e o início das configurações de aparência.](@assets/wf_storage_furni_starter/10-icone-de-engrenagem-janela-configuracoes-bau-de-mobis.png)
 
 #### Configurações de acesso extra
 
 As duas caixas desta seção podem ser marcadas separadamente:
 
 * **Qualquer um pode abrir o baú:** permite que outros jogadores abram a janela e vejam o conteúdo. Se a opção estiver desmarcada, quem tentar acessar o conteúdo verá o aviso **“Ah, não! Os conteúdos desse baú são privados!”**.
-* **Qualquer um pode doar para o baú:** permite que outros jogadores usem **Doar** para escolher um mobi negociável do inventário e entregá-lo ao baú. Se estiver desmarcada, o botão **Doar** fica desabilitado para eles.
 
 ![Janela de aviso informando que os conteúdos do baú são privados.](@assets/wf_storage_furni_starter/02-janela-conteudos-privados-do-bau.png)
+
+* **Qualquer um pode doar para o baú:** permite que outros jogadores usem **Doar** para escolher um mobi negociável do inventário e entregá-lo ao baú. Se estiver desmarcada, o botão **Doar** fica desabilitado para eles.
 
 #### Informações do baú
 
@@ -105,6 +113,8 @@ Depois de escrever, pressione **Pronto** para salvar. A imagem abaixo mostra ond
 
 As listas desta seção determinam se o baú fica aberto no quarto e quais mobis aparecem sobre ele quando está aberto.
 
+![Seção Configurações de Aparência com listas para estado do baú, pré-visualização dos itens e quantidade de itens de pré-visualização.](@assets/wf_storage_furni_starter/12-secao-configuracoes-de-aparencia.png)
+
 ##### Estado do Baú
 
 | Opção | Comportamento |
@@ -114,9 +124,13 @@ As listas desta seção determinam se o baú fica aberto no quarto e quais mobis
 | **Sempre fechado** | O baú permanece fechado no quarto. |
 | **Controle com Wired** | Permite controlar a abertura e o fechamento com Wireds, como **Mudar Estado do Mobi** ou **Mudar Valor Variável**. Esse controle altera a aparência do Baú Inicial; ele continua sem suporte a transações Wired. |
 
-Na opção **Aberto quando alguém observar por dentro**, o baú pode mostrar uma prévia dos mobis guardados enquanto está aberto:
+Nas opções **Aberto quando alguém observar por dentro** ou **Sempre aberto**, o baú pode mostrar uma prévia dos mobis guardados enquanto está aberto:
 
-![Baú de Mobis Inicial aberto no quarto, mostrando um Pato de Borracha acima dele.](@assets/wf_storage_furni_starter/04-bau-aberto-quando-alguem-observar-por-dentro.png)
+<img
+  src={BauAbertoAoObservar.src}
+  alt="Baú de Mobis Inicial aberto no quarto, mostrando um Pato de Borracha acima dele."
+  style={{ width: "35%" }}
+/>
 
 ##### Pré-visualizar itens quando aberto
 
@@ -141,6 +155,8 @@ Selecione um número de **1 a 4** para definir quantos mobis poderão aparecer a
 #### Transações Wired
 
 O botão **Faça upgrade para um Baú Wired** abre a janela **Upgrade de Baú**, mas o Baú de Mobis Inicial não pode ser melhorado. A própria janela informa: **“Upgrade não é possível: Um baú iniciante não pode ter upgrade para um Baú Wired”**.
+
+![Seção Transações Wired das configurações do Baú de Mobis Inicial com o botão Faça upgrade para um Baú Wired.](@assets/wf_storage_furni_starter/11-secao-transacoes-wired.png)
 
 ![Janela Upgrade de Baú com o aviso de que o Baú de Mobis Inicial não pode receber upgrade para Baú Wired.](@assets/wf_storage_furni_starter/05-janela-upgrade-de-bau.png)
 
