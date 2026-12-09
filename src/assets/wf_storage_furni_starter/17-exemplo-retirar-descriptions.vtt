@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.500
+O Baú de Mobis Inicial contém um Pato de Borracha. O campo de quantidade mostra 1, e o usuário pressiona Retirar.
+
+00:00:01.500 --> 00:00:04.550
+O Pato de Borracha deixa o baú. A capacidade usada volta a zero e aparece uma notificação de retirada concluída.
