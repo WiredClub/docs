@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.500
+O Baú de Mobis Inicial está vazio. O usuário pressiona Iniciar depósito para abrir o inventário.
+
+00:00:01.500 --> 00:00:03.500
+No inventário, o usuário escolhe um Pato de Borracha e o coloca na oferta. O botão Aceitar Troca fica disponível.
+
+00:00:03.500 --> 00:00:07.500
+O usuário aceita a troca, aguarda a contagem de confirmação e pressiona Confirmar.
+
+00:00:07.500 --> 00:00:10.683
+O Pato de Borracha aparece no baú. A capacidade usada passa de zero para um mobi e surge uma notificação de depósito realizado.
