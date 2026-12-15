@@ -42,6 +42,7 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 import { Aside } from '@astrojs/starlight/components';
+import PacoteDeBaus from "@assets/wf_storage_furni/05-pacote-de-baus-de-mobis.png";
 
 <Infobox />
 
@@ -53,9 +54,23 @@ Ele **não é vendido separadamente**. Ele vem como unidade adicional na compra 
 
 O valor de 250 créditos corresponde ao **pacote inteiro**, não a esta unidade adicional.
 
+Na loja, o pacote aparece com o nome **Furni Chest Pack**.
+
+<img
+  src={PacoteDeBaus.src}
+  alt="Loja do Habbo com o Furni Chest Pack selecionado por 250 créditos e baús de mobis avulsos por 50 créditos."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
 ## Como esse mobi funciona?
 
+Ao clicar uma vez no Baú de Mobis, aparece uma janela de informações. No topo, o nome do mobi é sempre **Baú de Mobis**. Logo abaixo, aparece o valor salvo no campo **Nome do baú**, se você o preencheu. No rodapé, **Mobis no Baú** informa a quantidade de mobis guardados. Um ícone de **cadeado** indica que o baú está trancado, e um **W** indica que ele recebeu a melhoria para **Baú Wired**. Os dois ícones podem aparecer ao mesmo tempo.
+
+![Janela de informações com o nome fixo Baú de Mobis, nome personalizado, contador de mobis, cadeado de baú trancado e ícone W de Baú Wired.](@assets/wf_storage_furni/09-informacoes-do-mobi.png)
+
 Clique duas vezes no baú para abrir a janela **Baú de Mobis**. Você pode guardar mobis negociáveis, retirar os itens armazenados, definir uma capacidade, controlar a tranca e consultar os registros de transação. O baú é colocado no quarto **trancado por padrão**.
+
+![Janela do Baú de Mobis vazio com ícones de sino e engrenagem, opções de tranca, campo de capacidade e botões de depósito e registros.](@assets/wf_storage_furni/04-janela-do-mobi.png)
 
 Os ícones no topo abrem duas janelas de configuração:
 
@@ -69,6 +84,8 @@ O **Nome do baú** aceita até 30 caracteres e a **Descrição do baú**, até 1
 ### Transações Wired
 
 Para usar os mobis guardados em transações Wired, abra a **engrenagem** e, na seção **Transações Wired**, clique em **Faça upgrade para um Baú Wired**. A melhoria é **gratuita**; confirme em **Comprar**. A janela avisa que usuários com direito de modificar Wired podem depositar e retirar recursos de Baús Wired.
+
+![Seção Transações Wired com o botão Faça upgrade para um Baú Wired.](@assets/wf_storage_furni/02-secao-transacoes-wired.png)
 
 ![Janela de melhoria gratuita para Baú Wired com aviso sobre as permissões de depósito e retirada.](@assets/wf_storage_furni/01-aviso-faca-um-upgrade-para-bau-wired.png)
 
@@ -90,7 +107,9 @@ Com a capacidade definida como **0**, não é possível depositar nem doar mobis
 
 ![Aviso à direita do jogo informando que a transação falhou porque o baú ultrapassaria sua capacidade.](@assets/wf_storage_furni/08-aviso-ultrapassar-capacidade-do-bau.png)
 
-O botão **+** abre a compra de capacidade extra. Cada unidade acrescenta **1.000** à capacidade máxima e custa **10 créditos e 10 diamantes**; a janela permite selecionar de **1 a 9** unidades. Este custo é separado tanto do preço do pacote quanto da melhoria gratuita para transações Wired. A [página do `wf_storage_furni1`](/referencia/outros/baus/wf_storage_furni1/#tranca-e-capacidade) mostra a janela e explica as opções de tranca automática.
+O botão **+** abre a compra de capacidade extra. Cada unidade acrescenta **1.000** à capacidade máxima e custa **10 créditos e 10 diamantes**; a janela permite selecionar de **1 a 9** unidades. Este custo é separado tanto do preço do pacote quanto da melhoria gratuita para transações Wired. Para saber mais sobre a tranca automática, consulte a [página do `wf_storage_furni1`](/referencia/outros/baus/wf_storage_furni1/#tranca-e-capacidade).
+
+![Animação da janela Upgrade de Baú mostrando como a quantidade altera a capacidade máxima e o preço.](@assets/wf_storage_furni/03-quantidades-de-upgrade-do-bau.gif)
 
 ## Registros de transação
 
