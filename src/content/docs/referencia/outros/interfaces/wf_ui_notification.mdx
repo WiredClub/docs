@@ -20,11 +20,28 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
-import { Aside } from "@astrojs/starlight/components";
+import AccessibleVideo from "@components/AccessibleVideo.astro";
+import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
+import ExemploSemGrupoDeJanelas from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas.mp4";
+import ExemploSemGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas-descriptions.vtt?url";
+import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas-descriptions.vtt?raw";
+import ExemploComGrupoDeJanelas from "@assets/wf_ui_notification/03-exemplo-com-grupo-de-janelas.mp4";
+import ExemploComGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_notification/03-exemplo-com-grupo-de-janelas-descriptions.vtt?url";
+import ExemploComGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_notification/03-exemplo-com-grupo-de-janelas-descriptions.vtt?raw";
 
 A **Interface Wired: Notificação** permite preparar uma janela com título, mensagem e botão. Depois de configurá-la, você pode exibi-la aos jogadores com o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/).
 
 <Infobox />
+
+## Aviso de segurança do quarto
+
+Se você ainda não viu o aviso desde que fez login no Habbo, a janela **Segurança do quarto** aparece quando você adiciona este Wired ao quarto ou entra em um quarto que já o contém. O lembrete é exibido apenas uma vez por sessão e informa:
+
+> Este quarto usa janelas personalizadas criadas por jogadores. Quem constrói o quarto escreve os textos e decide o que cada botão faz. Cuidado com golpistas! Você só verá este lembrete uma vez por sessão.
+
+O botão **Entendi** fica disponível para clique após alguns segundos.
+
+![Janela Segurança do quarto com o aviso sobre janelas criadas por jogadores e o botão Entendi temporariamente desativado.](@assets/wf_ui/01-janela-seguranca-do-quarto.png)
 
 ## Como esse mobi funciona?
 
@@ -48,6 +65,39 @@ Essa seção começa recolhida. Ao abri-la, você encontra a explicação **“O
 
 Se você escrever `grupo1` nesta notificação e em outra **Interface Wired: Notificação**, as duas passarão a fazer parte do mesmo grupo.
 
-<Aside type="tip" title="Duas notificações na mesma pilha">
-Imagine uma pilha com dois **Efeitos: Abrir Interface**, cada um configurado para abrir uma notificação diferente. Sem um grupo em comum, as duas janelas aparecem uma sobre a outra quando a pilha é acionada. Se as notificações estiverem no mesmo **Grupo de Janelas**, apenas uma delas será aberta por vez, escolhida aleatoriamente.
-</Aside>
+#### Sistema sem utilizar o Grupo de Janelas
+
+Coloque dois **Efeitos: Abrir Interface** na mesma pilha e selecione uma notificação diferente em cada um. Deixe o campo **Grupo de Janelas** vazio nas duas interfaces. Use o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) para acionar a pilha.
+
+<PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeiro Wired Interface Notificação
+  - Abrir Interface: Segundo Wired Interface Notificação
+`} />
+
+<AccessibleVideo
+  id="notificacao-sem-grupo-de-janelas"
+  src={ExemploSemGrupoDeJanelas}
+  title="Duas notificações sem Grupo de Janelas aparecem uma sobre a outra"
+  descriptionsSrc={ExemploSemGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploSemGrupoDeJanelasDescriptionsRaw}
+/>
+
+Ao clicar no mobi configurado no ativador, as duas notificações são abertas. A janela da frente cobre a outra; quando você a fecha, a segunda fica visível.
+
+#### Sistema utilizando o Grupo de Janelas
+
+Mantenha a mesma pilha e o mesmo PseudoWired. Agora, abra cada **Interface Wired: Notificação**, preencha **Grupo de Janelas** com `grupo1` nas duas e salve as configurações.
+
+<AccessibleVideo
+  id="notificacao-com-grupo-de-janelas"
+  src={ExemploComGrupoDeJanelas}
+  title="Duas notificações com o mesmo Grupo de Janelas aparecem uma de cada vez"
+  descriptionsSrc={ExemploComGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploComGrupoDeJanelasDescriptionsRaw}
+/>
+
+Com as interfaces no mesmo grupo, apenas uma notificação é aberta por vez. Quando os dois efeitos tentam abri-las na mesma execução, a escolha de qual aparece primeiro é aleatória.

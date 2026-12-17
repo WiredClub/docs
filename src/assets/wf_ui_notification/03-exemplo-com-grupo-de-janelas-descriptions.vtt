@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+O campo Grupo de Janelas é preenchido com o mesmo nome nas duas Interfaces Wired: Notificação.
+
+00:00:07.000 --> 00:00:20.000
+Dois Efeitos: Abrir Interface são configurados na pilha. Cada efeito seleciona uma das notificações.
+
+00:00:20.000 --> 00:00:25.000
+O Ativador: Habbo Clica no Mobi é configurado para acionar a pilha ao clicar na caixa Wired.
+
+00:00:25.000 --> 00:00:31.509
+Ao acionar a pilha, as notificações Wired Club - Janela 1 e Wired Club - Janela 2 são mostradas uma de cada vez, sem ficarem sobrepostas.
