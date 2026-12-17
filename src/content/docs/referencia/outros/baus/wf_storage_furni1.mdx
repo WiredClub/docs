@@ -43,6 +43,11 @@ infobox:
 import Infobox from "@components/Infobox.astro"
 import { Aside, Steps } from '@astrojs/starlight/components';
 import PacoteDeBaus from "@assets/wf_storage_furni/05-pacote-de-baus-de-mobis.png";
+import NotificacaoBauCheio from "@assets/wf_storage/03-notificacao-bau-cheio.png";
+import NotificacaoDoacao from "@assets/wf_storage/02-notificacao-de-doacao.png";
+import NotificacaoRetirada from "@assets/wf_storage_furni/11-notificacao-retirou-do-bau.png";
+import NotificacaoBauVazio from "@assets/wf_storage_furni/12-notificacao-bau-vazio.png";
+import NotificacaoTransacaoWired from "@assets/wf_storage_furni/13-notificacao-transacao-wired.png";
 
 <Infobox />
 
@@ -64,9 +69,52 @@ Clique duas vezes no baú para abrir a janela **Baú de Mobis**. Nela, você vê
 
 ### Configurações de notificação
 
-Clique no **sino** para escolher quais avisos deseja receber. As notificações podem aparecer quando o baú ficar cheio ou alguém fizer uma doação. A janela também oferece avisos para retirada, baú vazio e qualquer transação Wired; estes três se aplicam aos **Baús Wired**.
+Clique no **sino** para abrir a janela **Configurações Baú de Mobis** dedicada às notificações. Ela explica que você pode clicar em uma notificação para visitar o quarto onde está o baú. Se você estiver fora do Habbo, até **cinco notificações** poderão chegar quando você voltar. Dar um nome ao baú ajuda a reconhecê-lo nesses avisos.
 
-Em **Notifique-me quando**, escolha **Sempre** ou **Apenas quando eu não estiver no quarto**. Você pode clicar em uma notificação para visitar o quarto do baú. Se estiver desconectado, até cinco notificações poderão chegar quando entrar novamente no Habbo. Dê um nome ao baú para reconhecê-lo mais facilmente nesses avisos. Clique em **Pronto** para salvar ou em **Cancelar** para descartar as alterações.
+![Janela de notificações do Baú de Mobis com as duas opções gerais e as três opções para Baús Wired marcadas.](@assets/wf_storage_furni/10-janela-de-notificacoes.png)
+
+Em **Notificações para ativar**, as duas primeiras opções são gerais. As outras três pertencem à seção **Apenas para Baús Wired** e se aplicam ao baú depois da melhoria para Baú Wired. Os avisos aparecem à direita do jogo:
+
+<table style={{ width: "100%", tableLayout: "fixed" }}>
+  <thead>
+    <tr>
+      <th scope="col" style={{ width: "25%" }}>Opção</th>
+      <th scope="col" style={{ width: "45%" }}>Explicação</th>
+      <th scope="col" style={{ width: "30%" }}>Imagem da notificação</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Notifique-me quando o baú estiver cheio</th>
+      <td>Avisa quando o baú atingir a capacidade definida.</td>
+      <td><img src={NotificacaoBauCheio.src} alt="Notificação informando que o Baú de Mobis está cheio." style={{ width: "230px", maxWidth: "100%", height: "auto" }} /></td>
+    </tr>
+    <tr>
+      <th scope="row">Notifique-me quando alguém fizer uma doação</th>
+      <td>Avisa quando outro jogador doar um mobi ao baú. Para receber doações, a opção <strong>Qualquer um pode doar para o baú</strong> também precisa estar marcada nas configurações de acesso.</td>
+      <td><img src={NotificacaoDoacao.src} alt="Notificação informando que outro jogador fez uma doação ao Baú de Mobis." style={{ width: "230px", maxWidth: "100%", height: "auto" }} /></td>
+    </tr>
+    <tr>
+      <th scope="row">Notifique-me quando alguém retirar do baú</th>
+      <td>Avisa quando alguém retirar mobis.</td>
+      <td><img src={NotificacaoRetirada.src} alt="Notificação informando que um usuário retirou itens do Baú de Mobis." style={{ width: "230px", maxWidth: "100%", height: "auto" }} /></td>
+    </tr>
+    <tr>
+      <th scope="row">Notifique-me quando o baú estiver vazio</th>
+      <td>Avisa quando os mobis guardados acabarem.</td>
+      <td><img src={NotificacaoBauVazio.src} alt="Notificação informando que o Baú de Mobis acabou de ficar vazio." style={{ width: "230px", maxWidth: "100%", height: "auto" }} /></td>
+    </tr>
+    <tr>
+      <th scope="row">Notifique-me quando houver qualquer transação Wired</th>
+      <td>Avisa quando uma transação Wired mudar os itens do baú.</td>
+      <td><img src={NotificacaoTransacaoWired.src} alt="Notificação informando que uma transação Wired mudou os itens do Baú de Mobis." style={{ width: "230px", maxWidth: "100%", height: "auto" }} /></td>
+    </tr>
+  </tbody>
+</table>
+
+Em **Modo de notificação**, a lista **Notifique-me quando** oferece **Sempre**, para receber avisos a qualquer momento, e **Apenas quando eu não estiver no quarto**, para recebê-los somente quando estiver fora do quarto onde o baú está. Pressione **Pronto** para salvar ou **Cancelar** para descartar as alterações.
+
+![Lista Modo de notificação aberta, com as opções Sempre e Apenas quando eu não estiver no quarto.](@assets/wf_storage/04-secao-modo-de-notificacao.png)
 
 ### Acesso, nome e descrição
 
