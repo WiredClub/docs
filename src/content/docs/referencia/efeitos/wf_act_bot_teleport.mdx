@@ -44,6 +44,51 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Teletransportar Bot ao Mobi** teletransporta o Bot escolhido para um dos mobis selecionados.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você informa o nome do Bot e escolhe os mobis de destino.
+
+![Janela do Efeito Teletransportar Bot ao Mobi com o campo Nome do Bot vazio, a seleção de até 20 mobis, o Atraso em 0, a fonte do mobi em Use mobis escolhidos e o Bot fonte em Use o bot especificado pelo nome.](@assets/wf_act_bot_teleport/01-janela-do-wired.png)
+
+### Nome do Bot
+
+Digite neste campo o nome do Bot que será teletransportado. Ele é usado quando o Bot fonte está em **Use o bot especificado pelo nome**, a opção padrão.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de teletransportar o Bot. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+**Selecione Bot fonte:**
+
+- Use o bot especificado pelo nome
+- Usar usuários do seletor
+- Usar usuários do Sinal
+- Use o usuário acionador

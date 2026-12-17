@@ -44,6 +44,47 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Mover Mobi a Mobi** move um mobi selecionado até outro mobi selecionado.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe quais mobis serão movidos e até quais mobis eles vão. As duas fontes aparecem direto na janela.
+
+![Janela do Efeito Mover Mobi a Mobi com o Atraso em 0, os móveis em movimento em Use o item de ativação e os mobis alvo em Use mobis escolhidos [0/20].](@assets/wf_act_furni_to_furni/01-janela-do-wired.png)
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover os mobis. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Os móveis em movimento
+
+Os mobis que serão movidos. Por padrão, a fonte é **Use o item de ativação**. As opções são:
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+### Os mobis alvo
+
+Os mobis até onde os outros serão movidos. Por padrão, a fonte é **Use mobis escolhidos**. As opções são:
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
