@@ -66,6 +66,7 @@ export function getCategoryLabel(id: string): string {
 				if (leaf === 'configuradores') return 'Referência • Configuradores';
 				if (leaf === 'tabelas-de-classificacao') return 'Referência • Tabelas de Classificação';
 				if (leaf === 'utilitarios') return 'Referência • Utilitários';
+				if (leaf === 'interfaces') return 'Referência • Interfaces';
 				return 'Referência • Outros';
 			}
 		}
