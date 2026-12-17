@@ -19,4 +19,36 @@ infobox:
 
 import Infobox from "@components/Infobox.astro";
 
+O **Ativador: Entrada de Interface Recebida** aciona uma pilha quando um usuário responde a uma das [Interfaces Wired](/referencia/outros/interfaces/visao-geral/) selecionadas, por exemplo ao clicar em um botão de uma confirmação ou ao apertar uma tecla em um teclado.
+
 <Infobox />
+
+A interface é mostrada ao usuário pelo [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/). Este ativador fica responsável por reagir ao que o usuário fizer nela.
+
+## Configurações
+
+### Entradas
+
+Na lista **Selecione uma entrada**, escolha o tipo de interface e, em seguida, a entrada que deve acionar o Wired. Depois, clique em **Adicionar entrada**. Para remover a entrada escolhida, use o botão **X** ao lado da lista.
+
+![Janela de configuração do Ativador Entrada de Interface Recebida, com a lista Selecione uma entrada, o botão Adicionar entrada e a seleção de até 20 interfaces Wired em Use mobis escolhidos.](@assets/wf_trg_ui_input/01-janela-do-wired.png)
+
+Cada tipo de interface tem as suas próprias entradas:
+
+| Interface | Entradas |
+| --- | --- |
+| `confirmation` ([Confirmação](/referencia/outros/interfaces/wf_ui_confirmation/)) | `close`, `primary`, `secondary` |
+| `keyboard` ([Teclado](/referencia/outros/interfaces/wf_ui_keyboard/)) | `key_left`, `key_right`, `key_up`, `key_down`, `key_space` |
+| `notification` ([Notificação](/referencia/outros/interfaces/wf_ui_notification/)) | `close`, `primary` |
+| `warning` ([Aviso](/referencia/outros/interfaces/wf_ui_warning/)) | `close`, `primary` |
+
+As entradas `key_left`, `key_right`, `key_up` e `key_down` correspondem às setas do teclado, e `key_space` à barra de espaço.
+
+![Lista Selecione uma entrada aberta, com os tipos confirmation, keyboard, notification e warning e o submenu de keyboard mostrando key_left, key_right, key_up, key_down e key_space.](@assets/wf_trg_ui_input/02-lista-de-entradas.png)
+
+### Selecione uma interface Wired
+
+Nesta seção, escolha até 20 mobis de interface que poderão acionar o Wired. As setas trocam a fonte desses mobis:
+
+- Use mobis escolhidos
+- Usar mobis do seletor
