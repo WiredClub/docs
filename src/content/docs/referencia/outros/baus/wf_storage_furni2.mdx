@@ -41,8 +41,13 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import AccessibleVideo from "@components/AccessibleVideo.astro";
 import { Aside } from '@astrojs/starlight/components';
 import PacoteDeBaus from "@assets/wf_storage_furni/05-pacote-de-baus-de-mobis.png";
+import BauAbertoAoObservar from "@assets/wf_storage/10-bau-aberto-quando-alguem-observar-por-dentro.png";
+import ExemploDoacao from "@assets/wf_storage/06-exemplo-de-doacao.mp4";
+import ExemploDoacaoDescriptionsUrl from "@assets/wf_storage/06-exemplo-de-doacao-descriptions.vtt?url";
+import ExemploDoacaoDescriptionsRaw from "@assets/wf_storage/06-exemplo-de-doacao-descriptions.vtt?raw";
 import NotificacaoBauCheio from "@assets/wf_storage/03-notificacao-bau-cheio.png";
 import NotificacaoDoacao from "@assets/wf_storage/02-notificacao-de-doacao.png";
 import NotificacaoRetirada from "@assets/wf_storage_furni/11-notificacao-retirou-do-bau.png";
@@ -83,8 +88,6 @@ Os ícones no topo abrem duas janelas de configuração:
 | :--- | :--- |
 | **Sino** | Avisos de baú cheio, doações e, após a melhoria para Baú Wired, retiradas, baú vazio e transações Wired. Você também escolhe se quer recebê-los sempre ou apenas quando estiver fora do quarto. |
 | **Engrenagem** | Quem pode abrir ou doar ao baú, o nome e a descrição exibidos na janela, a aparência do baú e a melhoria para transações Wired. |
-
-O **Nome do baú** aceita até 30 caracteres e a **Descrição do baú**, até 152. Na aparência, você pode mantê-lo aberto ou fechado, abri-lo quando alguém olhar seu conteúdo ou usar **Controle com Wired**. Também pode escolher quais itens aparecem sobre o baú aberto e uma quantidade de pré-visualização de **1 a 4**. Veja [todas as opções de aparência](/referencia/outros/baus/wf_storage_furni1/#aparência-do-baú) na página do outro modelo.
 
 ### Configurações de notificação
 
@@ -135,7 +138,84 @@ Em **Modo de notificação**, a lista **Notifique-me quando** oferece **Sempre**
 
 ![Lista Modo de notificação aberta, com as opções Sempre e Apenas quando eu não estiver no quarto.](@assets/wf_storage/04-secao-modo-de-notificacao.png)
 
-### Transações Wired
+### Configurações do baú
+
+Clique na **engrenagem** da janela principal para abrir a outra janela **Configurações Baú de Mobis**. Ela reúne as permissões de acesso, o nome e a descrição exibidos na janela do baú, a aparência e a melhoria para transações Wired.
+
+![Janela de configurações do Baú de Mobis com as opções de acesso extra, os campos de nome e descrição e o início das configurações de aparência.](@assets/wf_storage/05-icone-de-engrenagem-janela-configuracoes-bau-de-mobis.png)
+
+#### Configurações de acesso extra
+
+As duas caixas desta seção podem ser marcadas separadamente:
+
+* **Qualquer um pode abrir o baú:** permite que outros jogadores abram a janela e vejam o conteúdo. Se a opção estiver desmarcada, quem tentar acessar o conteúdo verá o aviso **“Ah, não! Os conteúdos desse baú são privados!”**.
+
+![Janela de aviso informando que os conteúdos do baú são privados.](@assets/wf_storage/07-janela-conteudos-privados-do-bau.png)
+
+* **Qualquer um pode doar para o baú:** permite que outros jogadores usem **Doar** para escolher um mobi negociável do inventário e entregá-lo ao baú. Se estiver desmarcada, o botão **Doar** fica desabilitado para eles.
+
+O vídeo mostra uma jogadora doando um **Pato de Borracha**. Após a confirmação da troca, o mobi aparece no baú.
+
+<AccessibleVideo
+  id="exemplo-doacao-bau-de-mobis-2"
+  src={ExemploDoacao}
+  title="Doação de um mobi ao Baú de Mobis"
+  descriptionsSrc={ExemploDoacaoDescriptionsUrl}
+  descriptionsContent={ExemploDoacaoDescriptionsRaw}
+/>
+
+#### Informações do baú
+
+Você pode preencher os campos **Nome do Baú** e **Descrição do Baú** para identificar o baú. O nome aceita até **30 caracteres** e aparece no título da janela principal; a descrição aceita até **152 caracteres** e aparece logo abaixo. Se os campos não forem preenchidos, a janela usa **Baú de Mobis** como nome e uma descrição padrão do Habbo.
+
+Depois de escrever, pressione **Pronto** para salvar. A imagem abaixo mostra onde o nome e a descrição aparecem:
+
+![Configurações de nome e descrição do baú ao lado da janela principal, que exibe os textos salvos.](@assets/wf_storage/08-bau-com-nome-e-descricao.png)
+
+#### Configurações de aparência
+
+As listas desta seção determinam se o baú fica aberto no quarto e quais mobis aparecem sobre ele quando está aberto.
+
+![Seção Configurações de Aparência com listas para estado do baú, pré-visualização dos itens e quantidade de itens de pré-visualização.](@assets/wf_storage/09-secao-configuracoes-de-aparencia.png)
+
+##### Estado do Baú
+
+| Opção | Comportamento |
+| :--- | :--- |
+| **Aberto quando alguém observar por dentro** | O baú abre enquanto alguém está visualizando seu conteúdo. |
+| **Sempre aberto** | O baú permanece aberto no quarto. |
+| **Sempre fechado** | O baú permanece fechado no quarto. |
+| **Controle com Wired** | Permite controlar a abertura e o fechamento com Wireds, como **Mudar Estado do Mobi** ou **Mudar Valor Variável**. Para participar de transações Wired, o baú precisa da melhoria explicada abaixo. |
+
+Nas opções **Aberto quando alguém observar por dentro** ou **Sempre aberto**, o baú pode mostrar uma prévia dos mobis guardados enquanto está aberto:
+
+<img
+  src={BauAbertoAoObservar.src}
+  alt="Baú de Mobis aberto no quarto, mostrando um Pato de Borracha acima dele."
+  style={{ width: "35%" }}
+/>
+
+##### Pré-visualizar itens quando aberto
+
+Escolha quais mobis guardados aparecerão acima do baú quando ele estiver aberto:
+
+| Opção | O que aparece |
+| :--- | :--- |
+| **Nenhuma** | Nenhum mobi é mostrado na prévia. |
+| **Itens aleatórios** | Mobis escolhidos aleatoriamente entre os itens guardados. |
+| **Itens aleatórios (*)** | Mobis escolhidos aleatoriamente, com preferência por tipos diferentes. |
+| **Itens mais recentes** | Os mobis depositados mais recentemente. |
+| **Itens mais recentes (*)** | Os mobis mais recentes, com preferência por tipos diferentes. |
+| **Itens mais antigos** | Os mobis depositados há mais tempo. |
+| **Itens mais antigos (*)** | Os mobis mais antigos, com preferência por tipos diferentes. |
+
+O asterisco **(*)** indica preferência por mostrar **tipos diferentes de mobis**. A quantidade exibida depende da opção escolhida em **Quantidade de itens de pré-visualização**.
+
+##### Quantidade de itens de pré-visualização
+
+Selecione um número de **1 a 4** para definir quantos mobis poderão aparecer acima do baú aberto. Se você escolher **2** e houver dois Patos de Borracha guardados, ambos poderão aparecer quando a prévia permitir itens repetidos.
+
+#### Transações Wired
 
 Para usar os mobis guardados em transações Wired, abra a **engrenagem** e, na seção **Transações Wired**, clique em **Faça upgrade para um Baú Wired**. A melhoria é **gratuita**; confirme em **Comprar**. A janela avisa que usuários com direito de modificar Wired podem depositar e retirar recursos de Baús Wired.
 
