@@ -72,7 +72,7 @@ const typePlural = (type: string) => {
 			}
 			let classname = infobox.classname;
 			let name = infobox.name;
-			let description = infobox.description ?? "Documentação em preparação.";
+			let description = infobox.description;
 			let revision = infobox.revision;
 			let iconUrl = getFurniIcon(classname, revision);
 			const linkClassname = classname.replace('*', '-');
