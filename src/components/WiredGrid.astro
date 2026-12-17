@@ -51,6 +51,7 @@ const typePlural = (type: string) => {
 		baú: "outros/baus",
 		"tabela de classificação": "outros/tabelas-de-classificacao",
 		utilitário: "outros/utilitarios",
+		interface: "outros/interfaces",
 		configurador: "outros/configuradores",
 	})[type.toLowerCase()];
 
@@ -71,7 +72,7 @@ const typePlural = (type: string) => {
 			}
 			let classname = infobox.classname;
 			let name = infobox.name;
-			let description = infobox.description;
+			let description = infobox.description ?? "Documentação em preparação.";
 			let revision = infobox.revision;
 			let iconUrl = getFurniIcon(classname, revision);
 			const linkClassname = classname.replace('*', '-');
