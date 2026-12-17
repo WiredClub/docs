@@ -44,6 +44,43 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Move e Gira Usuário** move e gira um usuário conforme a configuração definida.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe para onde o usuário vai se mover e para onde ele vai virar. Assim como no [Efeito: Mover e Rotacionar Mobi](/referencia/efeitos/wf_act_move_rotate/), as duas configurações são independentes.
+
+![Janela do Efeito Move e Gira Usuário com Nenhum movimento e Nenhuma rotação selecionados, o Atraso em 0 e os usuários fonte em Use o usuário acionador.](@assets/wf_act_move_rotate_user/01-janela-do-wired.png)
+
+### Mover usuário
+
+A opção **Nenhum movimento** vem selecionada por padrão. As outras oito opções aparecem como setas, uma para cada direção.
+
+### Girar usuário
+
+A opção **Nenhuma rotação** vem selecionada por padrão. Em seguida, há oito setas, uma para cada direção, e duas setas circulares para girar no sentido horário e no sentido anti-horário.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover ou girar os usuários. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

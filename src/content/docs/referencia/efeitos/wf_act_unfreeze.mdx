@@ -44,6 +44,35 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Descongelar Habbo** descongela um usuário, permitindo que ele volte a se mover. Ele desfaz o [Efeito: Congelar Habbo](/referencia/efeitos/wf_act_freeze/).
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+A janela tem apenas o atraso e a escolha dos usuários que serão descongelados.
+
+![Janela do Efeito Descongelar Habbo com o Atraso em 0 e os usuários fonte em Use o usuário acionador.](@assets/wf_act_unfreeze/01-janela-do-wired.png)
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de descongelar os usuários. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

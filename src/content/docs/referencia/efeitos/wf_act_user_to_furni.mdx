@@ -44,6 +44,50 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Move Usuário ao Mobi** move um usuário até um mobi.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe os mobis que servirão de alvo, os usuários que serão movidos e o que acontece se o usuário estiver andando no momento do efeito.
+
+![Janela do Efeito Move Usuário ao Mobi com Continuar andando se for movido para junto do alvo selecionado, a seleção de até 20 mobis, o Atraso em 0, os mobis alvo em Use mobis escolhidos e o usuário em movimento em Use o usuário acionador.](@assets/wf_act_user_to_furni/01-janela-do-wired.png)
+
+### Se o usuário estivesse andando
+
+- **Continuar andando se for movido para junto do alvo:** opção selecionada por padrão.
+- **Continuar andando**
+- **Parar de andar**
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover os usuários. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Os mobis alvo
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+### O usuário em movimento
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

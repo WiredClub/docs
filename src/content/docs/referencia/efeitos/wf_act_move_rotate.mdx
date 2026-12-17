@@ -44,6 +44,51 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Mover e Rotacionar Mobi** move e rotaciona os mobis selecionados.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe para onde os mobis vão se mover e como vão girar. As duas configurações são independentes: é possível apenas mover, apenas girar ou fazer as duas coisas.
+
+![Janela do Efeito Mover e Rotacionar Mobi com Nenhum movimento e Nenhuma rotação selecionados, a seleção de até 20 mobis, o Atraso em 0 e a fonte do mobi em Use mobis escolhidos.](@assets/wf_act_move_rotate/01-janela-do-wired.png)
+
+### Mover Mobi
+
+A opção **Nenhum movimento** vem selecionada por padrão. As demais opções aparecem como setas: as duas primeiras linhas mostram as oito direções, e a última linha tem três opções desenhadas com setas de duas pontas e em forma de X.
+
+### Girar Mobi
+
+- **Nenhuma rotação:** opção selecionada por padrão.
+- **Rotacionar no sentido horário**
+- **Rotacionar no sentido anti horário**
+- **Para direções aleatórias**
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover ou girar os mobis. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
