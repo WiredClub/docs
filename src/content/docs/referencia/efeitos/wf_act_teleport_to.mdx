@@ -44,6 +44,50 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Teleportar para Mobi** teleporta um usuário para um dos mobis selecionados. Se você selecionar mais de um mobi, o usuário é teleportado aleatoriamente para um deles.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe os mobis de destino e os usuários que serão teleportados.
+
+![Janela do Efeito Teleportar para Mobi com a opção Teletransporte rápido desmarcada, a seleção de até 20 mobis, o Atraso em 0, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador.](@assets/wf_act_teleport_to/01-janela-do-wired.png)
+
+### Opções de Tele
+
+Esta seção tem a opção **Teletransporte rápido**, que vem desmarcada por padrão.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de teleportar os usuários. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
