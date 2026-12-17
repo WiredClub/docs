@@ -44,6 +44,48 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Entrar na Equipe** coloca o usuário na equipe definida na janela do Wired.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a cor da equipe e o tipo de equipe. Para tirar o usuário da equipe, use o [Efeito: Sair da Equipe](/referencia/efeitos/wf_act_leave_team/).
+
+![Janela do Efeito Entrar na Equipe com o time Vermelho e o tipo Wired selecionados, o Atraso em 0 e os usuários fonte em Use o usuário acionador.](@assets/wf_act_join_team/01-janela-do-wired.png)
+
+### Escolha um time
+
+- **Vermelho:** opção selecionada por padrão.
+- **Verde**
+- **Azul**
+- **Amarelo**
+
+### Escolha o tipo
+
+- **Wired:** opção selecionada por padrão.
+- **Battle Banzai**
+- **Freeze**
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de colocar os usuários na equipe. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

@@ -58,7 +58,7 @@ Seu funcionamento independe da interação de usuários e mobis, portanto não p
 
 ## Configurações
 
-**Configurar intervalo**: permite configurar o intervalo de tempo para o acionamento do wired, com valores que variam de 50 a 500ms.
+**Configurar intervalo**: permite configurar o intervalo de tempo para o acionamento do wired, com valores que variam de 50 a 500ms. Por padrão, o intervalo é de 200ms.
 
 <Aside type="caution" title="Cuidado com o tempo">
 Esse wired pode ativar uma pilha a cada 50 milissegundos no mínimo! Dependendo do sistema, o quarto pode travar um pouco ou muito. Considere usar somente em casos que a velocidade para aplicar um efeito seja necessário. **Não é comum usar esse wired.**
@@ -67,6 +67,8 @@ Esse wired pode ativar uma pilha a cada 50 milissegundos no mínimo! Dependendo 
 <Aside type="note" title="Saiba a diferença">
 O que difere ele dos wireds [Repetir Efeito](/referencia/ativadores/wf_trg_periodically) e [Duração periódica](/referencia/ativadores/wf_trg_period_long) é que na sua configuração de tempo é usado milissegundos.
 </Aside>
+
+![Janela de configuração do Ativador Repetir Efeito (curto), com a barra Configurar intervalo em 200 milissegundos.](@assets/wf_trg_period_short/01-janela-do-wired.png)
 
 ## Dicas de uso 
 - Sempre que precisar ativar uma pilha repetidamente sem a intervenção de um usuário ou mobi, use esse wired.
