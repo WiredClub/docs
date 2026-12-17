@@ -25,6 +25,13 @@
       "avatar_url": "https://github.com/Tioxavierpedro.png",
       "profile": "https://github.com/Tioxavierpedro",
       "contributions": ["doc"]
+    }, 
+    {
+      "login": "leonardobm19",
+      "name": "Leo Barros",
+      "avatar_url": "https://github.com/leonardobm19.png",
+      "profile": "https://github.com/leonardobm19",
+      "contributions": ["doc"]
     }
   ],
   "linkToUsage": false
