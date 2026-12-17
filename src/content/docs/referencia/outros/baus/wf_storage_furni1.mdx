@@ -48,6 +48,15 @@ import BauAbertoAoObservar from "@assets/wf_storage/10-bau-aberto-quando-alguem-
 import ExemploDoacao from "@assets/wf_storage/06-exemplo-de-doacao.mp4";
 import ExemploDoacaoDescriptionsUrl from "@assets/wf_storage/06-exemplo-de-doacao-descriptions.vtt?url";
 import ExemploDoacaoDescriptionsRaw from "@assets/wf_storage/06-exemplo-de-doacao-descriptions.vtt?raw";
+import IniciarDeposito from "@assets/wf_storage_furni/15-exemplo-iniciar-deposito.mp4";
+import IniciarDepositoDescriptionsUrl from "@assets/wf_storage_furni/15-exemplo-iniciar-deposito-descriptions.vtt?url";
+import IniciarDepositoDescriptionsRaw from "@assets/wf_storage_furni/15-exemplo-iniciar-deposito-descriptions.vtt?raw";
+import RetirarMobiEspecifico from "@assets/wf_storage_furni/16-exemplo-retirar.mp4";
+import RetirarMobiEspecificoDescriptionsUrl from "@assets/wf_storage_furni/16-exemplo-retirar-descriptions.vtt?url";
+import RetirarMobiEspecificoDescriptionsRaw from "@assets/wf_storage_furni/16-exemplo-retirar-descriptions.vtt?raw";
+import ExemploRetirarTudo from "@assets/wf_storage_furni/17-exemplo-retirar-tudo.mp4";
+import ExemploRetirarTudoDescriptionsUrl from "@assets/wf_storage_furni/17-exemplo-retirar-tudo-descriptions.vtt?url";
+import ExemploRetirarTudoDescriptionsRaw from "@assets/wf_storage_furni/17-exemplo-retirar-tudo-descriptions.vtt?raw";
 import NotificacaoBauCheio from "@assets/wf_storage/03-notificacao-bau-cheio.png";
 import NotificacaoDoacao from "@assets/wf_storage/02-notificacao-de-doacao.png";
 import NotificacaoRetirada from "@assets/wf_storage_furni/11-notificacao-retirou-do-bau.png";
@@ -204,17 +213,21 @@ O baú precisa de uma melhoria antes de participar de transações Wired. Na se�
 
 ![Seção Transações Wired com o botão Faça upgrade para um Baú Wired.](@assets/wf_storage_furni/02-secao-transacoes-wired.png)
 
-A janela **Upgrade de Baú** informa que usuários com direito de modificar Wired podem depositar e retirar recursos de Baús Wired. O preço mostrado é **Totalmente gratuito!**. Clique em **Comprar** para habilitar as transações.
+A janela **Upgrade de Baú** informa que usuários com direito de modificar Wired podem depositar e retirar recursos de Baús Wired. O preço mostrado é **Totalmente gratuito**. Clique em **Comprar** para habilitar as transações.
 
 ![Janela de melhoria gratuita para Baú Wired com aviso sobre usuários que podem depositar e retirar recursos.](@assets/wf_storage_furni/01-aviso-faca-um-upgrade-para-bau-wired.png)
 
 <Aside type="caution" title="Confira as permissões Wired do quarto">
-Depois da melhoria, quem tem direito de modificar Wired pode movimentar os recursos do baú quando ele estiver destrancado. Use a tranca para impedir transações quando necessário.
+Depois da melhoria, [quem tem direito de modificar Wired](/referencia/ferramentas-do-criador/configuracoes/#quem-pode-modificar-os-wireds) pode movimentar os recursos do baú quando ele estiver destrancado. Use a tranca para impedir transações quando necessário.
 </Aside>
 
 ## Depositar e retirar mobis
 
-Quando o baú está vazio, a janela mostra **Não há nada no baú** e o botão **Retirar** fica desabilitado. Para guardar um mobi negociável:
+Quando o baú está vazio, a janela mostra **Não há nada no baú**. Os botões **Retirar** e **Retirar tudo** ficam desabilitados até que haja mobis guardados.
+
+### Iniciar depósito
+
+Para guardar um mobi negociável, siga as etapas:
 
 <Steps>
 
@@ -224,19 +237,57 @@ Quando o baú está vazio, a janela mostra **Não há nada no baú** e o botão 
 
 </Steps>
 
-O mobi depositado passa a aparecer na janela do baú. Para retirá-lo, selecione o item, indique a quantidade no campo numérico e clique em **Retirar**. Se quiser esvaziar o baú, use **Retirar tudo**.
+O mobi depositado passa a aparecer na janela do baú. O vídeo mostra o depósito de um **Pato de Borracha**:
+
+<AccessibleVideo
+  id="exemplo-iniciar-deposito-bau-de-mobis-1"
+  src={IniciarDeposito}
+  title="Depósito de um Pato de Borracha no Baú de Mobis"
+  descriptionsSrc={IniciarDepositoDescriptionsUrl}
+  descriptionsContent={IniciarDepositoDescriptionsRaw}
+/>
+
+### Retirar
+
+Selecione um mobi guardado, informe no campo numérico ao lado de **Retirar** quantas unidades deseja retirar e pressione o botão. Ele só fica disponível quando há um item selecionado no baú.
+
+<AccessibleVideo
+  id="exemplo-retirar-bau-de-mobis-1"
+  src={RetirarMobiEspecifico}
+  title="Retirada de um Pato de Borracha do Baú de Mobis"
+  descriptionsSrc={RetirarMobiEspecificoDescriptionsUrl}
+  descriptionsContent={RetirarMobiEspecificoDescriptionsRaw}
+/>
+
+### Retirar tudo
+
+Quando o baú contém mobis, pressione **Retirar tudo** para abrir a confirmação **“Tem certeza que deseja retirar todos os conteúdos desse baú?”**. Pressione **Ok** para retirar todos os mobis. O vídeo mostra cinco mobis sendo retirados de uma vez:
+
+<AccessibleVideo
+  id="exemplo-retirar-tudo-bau-de-mobis-1"
+  src={ExemploRetirarTudo}
+  title="Confirmação e retirada de todos os mobis do Baú de Mobis"
+  descriptionsSrc={ExemploRetirarTudoDescriptionsUrl}
+  descriptionsContent={ExemploRetirarTudoDescriptionsRaw}
+/>
 
 ## Tranca e capacidade
 
-No rodapé da janela, **Trancar este baú** permite trancar ou destrancar o baú. Enquanto ele estiver trancado, Wireds de transação não podem interagir com ele, e usuários com direito de modificar Wired não podem depositar ou retirar itens, exceto o dono do baú. Tanto o dono do quarto quanto o dono do baú podem trancá-lo; **somente o dono do baú pode destrancá-lo**.
+No rodapé da janela, **Trancar esse baú** permite trancar ou destrancar o baú. Enquanto ele estiver trancado, Wireds de transação não podem interagir com ele, e usuários com direito de modificar Wired não podem depositar ou retirar itens, exceto o dono do baú. Tanto o dono do quarto quanto o dono do baú podem trancá-lo; **somente o dono do baú pode destrancá-lo**.
 
-Ao desmarcar **Trancar este baú** para destrancá-lo, aparece a janela **Destrancar baú** antes da confirmação. Ela avisa que Wireds e usuários com permissões poderão retirar os mobis do baú. Clique em **Ok** para confirmar ou em **Cancelar** para mantê-lo trancado.
+O ícone de informação ao lado das opções abre a ajuda do **Sistema de Tranca**:
+
+![Opções Trancar esse baú e Trancar automaticamente marcadas, com a ajuda do Sistema de Tranca aberta.](@assets/wf_storage_furni/18-opcoes-de-trancas.png)
+
+Ao desmarcar **Trancar esse baú** para destrancá-lo, aparece a janela **Destrancar baú** antes da confirmação. Ela avisa que Wireds e usuários com permissões poderão retirar os mobis do baú. Clique em **Ok** para confirmar ou em **Cancelar** para mantê-lo trancado.
 
 ![Janela Destrancar baú com aviso sobre a retirada de mobis por Wireds e usuários com permissões, e botões Cancelar e Ok.](@assets/wf_storage_furni/06-aviso-ao-destrancar-bau.png)
 
 Você também pode marcar **Trancar o baú automaticamente quando o dono do baú sair do quarto**. Ao voltar, será necessário destrancá-lo manualmente. A aba [Baús das Ferramentas do Criador](/referencia/ferramentas-do-criador/baus/) permite trancar ou destrancar vários baús do quarto.
 
 O baú começa com **capacidade máxima de 1.000 mobis**. No campo **Capacidade do baú**, você pode definir um limite de **0** até a capacidade máxima atual.
+
+![Campos Capacidade do Baú e Capacidade máxima, ambos com 1.000 mobis, e botão de mais para ampliar o limite.](@assets/wf_storage_furni/14-capacidades-do-bau.png)
 
 Com a capacidade definida como **0**, não é possível depositar nem doar mobis ao baú pela janela. Ao tentar fazer uma dessas ações, aparece à direita do jogo o aviso **“Transação falhou: O baú ultrapassaria sua capacidade.”**
 
