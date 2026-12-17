@@ -53,6 +53,8 @@ Clique duas vezes na **Interface Wired: Notificação** para abrir sua janela de
 
 Ao passar o mouse sobre a prévia, aparece a indicação **Clique duas vezes para editar**. Clique duas vezes no título, na mensagem ou no texto do botão para abrir o campo correspondente e escrever o conteúdo que será exibido.
 
+![Animação da edição dos textos na prévia da Interface Wired: Notificação, com os campos abertos após o clique duplo.](@assets/wf_ui_notification/04-exemplo-editar-janela-criada-por-jogadores.gif)
+
 | Parte da janela | Texto inicial | Limite |
 | --- | --- | --- |
 | **Título** | Notificação | 80 caracteres |
@@ -64,6 +66,10 @@ Ao passar o mouse sobre a prévia, aparece a indicação **Clique duas vezes par
 Essa seção começa recolhida. Ao abri-la, você encontra a explicação **“Opcional: só pode haver uma janela aberta por Grupo de Janelas”** e um campo para dar nome ao grupo. O nome pode ter até **64 caracteres** e não aceita caracteres especiais, como hífen.
 
 Se você escrever `grupo1` nesta notificação e em outra **Interface Wired: Notificação**, as duas passarão a fazer parte do mesmo grupo.
+
+O grupo é útil quando um sistema usa várias janelas e não sabe qual delas o jogador ainda mantém aberta. Em uma configuração simples, na qual você conhece a interface exibida, pode fechá-la diretamente. Em um fluxo mais longo, colocar as interfaces relacionadas no mesmo grupo permite tratá-las como um conjunto e impede que duas delas fiquem abertas ao mesmo tempo.
+
+Pense em uma fila: uma notificação informa a posição do jogador enquanto ela muda, e outra avisa quando chega a vez dele. Se a primeira janela continuar aberta, o grupo evita que o aviso de chamada apareça por cima dela. Assim, a lógica da fila não precisa acompanhar separadamente qual dessas notificações está aberta.
 
 #### Sistema sem utilizar o Grupo de Janelas
 
