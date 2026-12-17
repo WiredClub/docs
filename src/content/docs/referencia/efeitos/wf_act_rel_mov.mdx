@@ -44,6 +44,48 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Movimento Relativo do Mobi** move o mobi selecionado em relação à posição e à direção atuais dele.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define quantos quadrados o mobi anda no eixo X e no eixo Y, e em que sentido.
+
+![Janela do Efeito Movimento Relativo do Mobi com a primeira direção selecionada nos eixos X e Y, os dois movimentos em 0 quadrados, a seleção de até 20 mobis, o Atraso em 0 e a fonte do mobi em Use mobis escolhidos.](@assets/wf_act_rel_mov/01-janela-do-wired.png)
+
+### Eixo X
+
+Escolha uma das duas setas para definir o sentido. Em **Mover 0 quadrados na direção**, use as setas para definir quantos quadrados o mobi vai andar. Por padrão, a primeira seta vem selecionada e o valor é 0.
+
+### Eixo Y
+
+Funciona da mesma forma que o eixo X. Por padrão, a primeira seta vem selecionada e o valor é 0.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover os mobis. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
