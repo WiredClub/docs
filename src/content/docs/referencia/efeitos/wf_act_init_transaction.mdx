@@ -45,5 +45,68 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import Atraso from "@assets/wf_act/02-atraso.gif"
+
+O **Efeito: Iniciar Transação** inicia uma transação com base no [Contrato](/referencia/contratos/visao-geral/) selecionado.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o tipo de transação, o tempo limite, os baús, os contratos e os usuários envolvidos. As fontes aparecem direto na janela.
+
+![Janela do Efeito Iniciar Transação com o tipo Normal, a seleção de multiplicador em 10 desativada, a opção de cancelar quando o tempo acabar desmarcada com 300 segundos, o Atraso em 0, os baús em Use mobis escolhidos [0/20], os contratos em Escolha de mobis secundários [0/20] e os usuários fonte em Use o usuário acionador.](@assets/wf_act_init_transaction/01-janela-do-wired.png)
+
+### Tipo de transação
+
+- Normal
+- Multiplicador
+- Multiplicador automático
+
+Por padrão, a opção **Normal** vem marcada.
+
+### Seleção de multiplicador
+
+Por padrão, o valor é **10**. Com o tipo **Normal**, o campo fica desativado.
+
+### Tempo acabou
+
+Marque **Cancelar negociação automaticamente depois que o tempo acabar** para definir um tempo limite. O campo **Tempo acabou (segundos)** só fica ativo com essa opção marcada e vem com **300** por padrão.
+
+Por padrão, essa opção vem desmarcada.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de iniciar a transação. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Baús
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+### Contratos
+
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+
+Nas fontes que usam mobis escolhidos, aparece um botão **Habilitar escolha de mobis** ao lado do título da seção. Clique nele para que os mobis que você clicar no quarto sejam selecionados para aquela seção. O botão aceso indica qual seção está recebendo a seleção.
+
+### Selecionar usuários fonte
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
