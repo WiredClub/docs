@@ -46,4 +46,48 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Membro da Equipe** passa quando o usuário faz parte da equipe escolhida.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe qual equipe a condição verifica. Os usuários verificados e a forma de comparar ficam nas configurações avançadas.
+
+![Janela da Condição Membro da Equipe com Qualquer Equipe selecionada, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_actor_in_team/01-janela-do-wired.png)
+
+### Escolha um time
+
+- Qualquer Equipe
+- Vermelho
+- Verde
+- Azul
+- Amarelo
+
+Por padrão, a opção **Qualquer Equipe** vem marcada. Os usuários entram em uma equipe pelo efeito [Entrar na Equipe](/referencia/efeitos/wf_act_join_team/).
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **NÃO é membro da equipe**, inverte a lógica: ela passa quando o usuário não faz parte da equipe escolhida. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não
+- Nenhum dos usuários coincide
+
+Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+
+![Janela da Condição NÃO é membro da equipe com Qualquer Equipe selecionada, a condição de correspondência em Qualquer um dos usuários não e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_actor_in_team/02-janela-da-versao-negativa.png)

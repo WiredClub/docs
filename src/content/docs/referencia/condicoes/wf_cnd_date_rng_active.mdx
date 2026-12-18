@@ -46,4 +46,18 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Data e Hora** passa quando a data e a hora atuais estão dentro do período configurado.
+
+Este wired faz parte do [Arquivo Wired](/referencia/arquivo-wired/): ele continua funcionando, mas não é mais recomendado para novas pilhas.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define o começo e o fim do período. A condição passa quando a data e a hora atuais estão entre a **Data de início** e a **Data do final**.
+
+![Janela da Condição Data e Hora com os campos Data de início e Data do final preenchidos com 1969/12/31 21:00.](@assets/wf_cnd_date_rng_active/01-janela-do-wired.png)
+
+### Data de início e Data do final
+
+Digite a data e a hora no mesmo formato que aparece nos campos: ano/mês/dia hora:minuto, como em **1969/12/31 21:00**. O horário usado é o de Brasília (GMT-3).

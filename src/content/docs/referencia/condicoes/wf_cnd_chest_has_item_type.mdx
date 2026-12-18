@@ -46,4 +46,54 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Baú Contém Tipo de Mobi** passa quando o baú selecionado contém o tipo de mobi configurado.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe os tipos de mobi procurados, os baús verificados e como a quantidade encontrada é comparada com o **Comparar valor**. As fontes aparecem direto na janela.
+
+![Janela da Condição Baú Contém Tipo de Mobi com o tipo > selecionado, o valor de comparação em 0, a condição de correspondência em Todos os mobis coincidem, os tipos de mobis para checar em Use mobis escolhidos [0/20] e os baús em Escolha de mobis secundários [0/20].](@assets/wf_cnd_chest_has_item_type/01-janela-do-wired.png)
+
+### Escolha o tipo
+
+- **>** maior que
+- **≥** maior ou igual a
+- **=** igual a
+- **≤** menor ou igual a
+- **&lt;** menor que
+- **≠** diferente de
+
+Por padrão, a opção **>** vem marcada.
+
+### Comparar valor
+
+Por padrão, o valor é **0**. O ícone **Escolha uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
+
+### Condição de correspondência se
+
+- Todos os mobis coincidem
+- Qualquer um dos mobis coincide
+
+Por padrão, a opção **Todos os mobis coincidem** vem marcada.
+
+### Tipos de Mobis para checar
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+### Baús
+
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+
+Nas fontes que usam mobis escolhidos, aparece um botão **Habilitar escolha de mobis** ao lado do título da seção. Clique nele para que os mobis que você clicar no quarto sejam selecionados para aquela seção. O botão aceso indica qual seção está recebendo a seleção.
+
+Para saber mais sobre os baús, veja a [visão geral dos Baús](/referencia/outros/baus/visao-geral/).

@@ -1,21 +1,21 @@
 ---
-title: "CONDIÇÃO WIRED: Estado do Mobi Coincide"
+title: "CONDIÇÃO WIRED: Altura do Mobi Coincide"
 description: A condição passa se o mobi selecionado estiver na altura configurada.
 sidebar:
-  label: Estado do Mobi Coincide
+  label: Altura do Mobi Coincide
   badge:
     text: RASCUNHO
     variant: note
 infobox:
   # == Infobox ==
   # hide: false # valor padrão
-  title: Estado do Mobi Coincide
+  title: Altura do Mobi Coincide
   # image: # url preenchida automaticamente
 
   # == Dados do Mobi ==
   revision: 69540
   classname: wf_cnd_has_altitude
-  name: Estado do Mobi Coincide
+  name: Altura do Mobi Coincide
   description: A condição passa se o mobi selecionado estiver na altura configurada.
   # product_name: # caso o nome na loja seja diferente do nome do Mobi
   # image_direction: 0 # valor padrão
@@ -46,4 +46,46 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Altura do Mobi Coincide** passa quando o mobi selecionado está na altura configurada.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o tipo de comparação, a altura e os mobis verificados. A forma de comparar e a fonte dos mobis ficam nas configurações avançadas.
+
+![Janela da Condição Altura do Mobi Coincide com Menor que selecionado, a altura em 0, a seleção de até 20 mobis, a condição de correspondência em Todos os mobis coincidem e a fonte do mobi em Use mobis escolhidos.](@assets/wf_cnd_has_altitude/01-janela-do-wired.png)
+
+### Escolha o tipo
+
+- Menor que
+- Igual
+- Maior que
+
+Por padrão, a opção **Menor que** vem marcada.
+
+### Selecionar altura
+
+Digite a altura no campo ou ajuste pelas setas e pelo controle deslizante. O valor vai de **0 a 80**.
+
+Por padrão, o valor é **0**.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os mobis coincidem
+- Qualquer um dos mobis coincide
+
+Por padrão, a opção **Todos os mobis coincidem** vem marcada.
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
