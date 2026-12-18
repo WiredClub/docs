@@ -43,6 +43,64 @@ infobox:
     classname: wf_act_neg_send_signal
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Mandar Sinal** envia um sinal para antenas configuradas para recebê-lo. O sinal ativa as pilhas que usam o [Ativador: Recebe Sinal](/referencia/ativadores/wf_trg_recv_signal/) nessas antenas e pode levar junto mobis e usuários.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe as antenas que vão receber o sinal e, nas configurações avançadas, quais mobis e usuários vão junto com ele.
+
+![Janela do Efeito Mandar Sinal com as duas opções de sinal desmarcadas, a seleção de até 20 mobis, o Atraso em 0, as antenas em Use mobis escolhidos [0/20], os mobis para enviar em Usar mobis do seletor e os Habbos para enviar em Usar usuários do seletor.](@assets/wf_act_send_signal/01-janela-do-wired.png)
+
+### Opções de sinal
+
+As duas opções vêm desmarcadas por padrão:
+
+- **Enviar sinal para cada mobi**
+- **Enviar sinal para cada usuário**
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de enviar o sinal. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Antenas:**
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+**Mobis para enviar:**
+
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+
+**Habbos para enviar:**
+
+- Usar usuários do seletor
+- Usar usuários do Sinal
+- Use o usuário acionador
+
+Nas fontes que usam mobis escolhidos, aparece um botão **Habilitar escolha de mobis** ao lado do título da seção. Clique nele para que os mobis que você clicar no quarto sejam selecionados para aquela seção. O botão aceso indica qual seção está recebendo a seleção.
