@@ -22,6 +22,7 @@ infobox:
 import Infobox from "@components/Infobox.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
+import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
 import ExemploSemGrupoDeJanelas from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas.mp4";
 import ExemploSemGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas-descriptions.vtt?url";
 import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas-descriptions.vtt?raw";
@@ -73,16 +74,7 @@ Pense em uma fila: uma notificação informa a posição do jogador enquanto ela
 
 #### Sistema sem utilizar o Grupo de Janelas
 
-Coloque dois **Efeitos: Abrir Interface** na mesma pilha e selecione uma notificação diferente em cada um. Deixe o campo **Grupo de Janelas** vazio nas duas interfaces. Use o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) para acionar a pilha.
-
-<PseudoWiredCodeBlock code={`
-QUANDO
-  - Habbo Clica no Mobi: Habbo Clica no Mobi
-
-ENTÃO
-  - Abrir Interface: Primeiro Wired Interface Notificação
-  - Abrir Interface: Segundo Wired Interface Notificação
-`} />
+Neste exemplo, o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) aciona dois **Efeitos: Abrir Interface** na mesma pilha. Cada efeito abre uma notificação diferente, e o campo **Grupo de Janelas** fica vazio nas duas.
 
 <AccessibleVideo
   id="notificacao-sem-grupo-de-janelas"
@@ -91,6 +83,26 @@ ENTÃO
   descriptionsSrc={ExemploSemGrupoDeJanelasDescriptionsUrl}
   descriptionsContent={ExemploSemGrupoDeJanelasDescriptionsRaw}
 />
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Coloque duas **Interfaces Wired: Notificação** no quarto. Configure os textos de cada janela e deixe **Grupo de Janelas** vazio nas duas.
+2. No **Ativador: Habbo Clica no Mobi**, selecione a própria caixa do ativador para acionar a pilha ao clicar nela.
+3. Coloque dois **Efeitos: Abrir Interface** na pilha. No primeiro, selecione a primeira notificação; no segundo, selecione a outra.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeiro Wired Interface Notificação
+  - Abrir Interface: Segundo Wired Interface Notificação
+`} />
+  </TabItem>
+</Tabs>
 
 Ao clicar no mobi configurado no ativador, as duas notificações são abertas. A janela da frente cobre a outra; quando você a fecha, a segunda fica visível.
 
@@ -105,5 +117,25 @@ Mantenha a mesma pilha e o mesmo PseudoWired. Agora, abra cada **Interface Wired
   descriptionsSrc={ExemploComGrupoDeJanelasDescriptionsUrl}
   descriptionsContent={ExemploComGrupoDeJanelasDescriptionsRaw}
 />
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Mantenha as duas notificações, o ativador e os dois efeitos configurados como no exemplo anterior.
+2. Abra cada **Interface Wired: Notificação** e escreva `grupo1` no campo **Grupo de Janelas** das duas.
+3. Salve a configuração de cada interface.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeiro Wired Interface Notificação
+  - Abrir Interface: Segundo Wired Interface Notificação
+`} />
+  </TabItem>
+</Tabs>
 
 Com as interfaces no mesmo grupo, apenas uma notificação é aberta por vez. Quando os dois efeitos tentam abri-las na mesma execução, a escolha de qual aparece primeiro é aleatória.
