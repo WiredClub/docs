@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+A Interface Wired: Teclado recebe o título Girar Usuário e mostra apenas as setas para a direita e para a esquerda selecionadas.
+
+00:00:05.000 --> 00:00:23.000
+Duas pilhas usam o clique na Interface Wired: Teclado. Uma fecha a janela quando ela está aberta; a outra abre a janela quando ela não está aberta.
+
+00:00:23.000 --> 00:00:35.000
+Dois Ativadores: Entrada de Interface Recebida são configurados, um para keyboard > key_right e outro para keyboard > key_left.
+
+00:00:35.000 --> 00:00:41.000
+O Efeito: Move e Gira Usuário é configurado para girar o personagem sem movê-lo de piso.
+
+00:00:41.000 --> 00:00:53.888
+Ao clicar no mobi, o jogador abre o teclado Girar Usuário. Ele usa as setas para a direita e para a esquerda, e seu personagem gira no lugar.
