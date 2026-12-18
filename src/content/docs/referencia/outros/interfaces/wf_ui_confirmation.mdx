@@ -1,16 +1,17 @@
 ---
 title: "Interface Wired: Confirmação"
-description: "Ficha preliminar do mobi WIRED INTERFACE: Confirmação."
+description: Configure o título, a mensagem, os botões e o Grupo de Janelas de uma confirmação Wired.
 sidebar:
   label: "Confirmação"
   badge:
-    text: RASCUNHO
+    text: NOVO
     variant: note
 infobox:
   title: "Confirmação"
   revision: 76351
   classname: wf_ui_confirmation
   name: "WIRED INTERFACE: Confirmação"
+  description: Permite configurar os textos de uma janela de confirmação com dois botões e definir seu Grupo de Janelas.
   release_date: 2026-12-17
   availability: No catálogo e CA
   type: Interface
@@ -19,5 +20,111 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import AccessibleVideo from "@components/AccessibleVideo.astro";
+import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
+import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
+import ExemploSemGrupoDeJanelas from "@assets/wf_ui_confirmation/03-exemplo-sem-grupo-de-janela.mp4";
+import ExemploSemGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_confirmation/03-exemplo-sem-grupo-de-janela-descriptions.vtt?url";
+import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_confirmation/03-exemplo-sem-grupo-de-janela-descriptions.vtt?raw";
+import ExemploComGrupoDeJanelas from "@assets/wf_ui_confirmation/04-exemplo-com-grupo-de-janela.mp4";
+import ExemploComGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_confirmation/04-exemplo-com-grupo-de-janela-descriptions.vtt?url";
+import ExemploComGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_confirmation/04-exemplo-com-grupo-de-janela-descriptions.vtt?raw";
+
+A **Interface Wired: Confirmação** permite preparar uma janela com título, mensagem e dois botões. Depois de configurá-la, você pode mostrá-la aos jogadores com o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/).
 
 <Infobox />
+
+Em quartos que contêm esta interface, pode aparecer o aviso **Segurança do quarto**. Veja quando ele é exibido e o que informa na [página da Interface Wired: Notificação](/referencia/outros/interfaces/wf_ui_notification/#aviso-de-seguranca-do-quarto).
+
+## Como esse mobi funciona?
+
+Clique duas vezes na **Interface Wired: Confirmação** para abrir sua janela de configuração. No **Editor de Janelas**, você altera os textos diretamente na prévia chamada **Janela criada por jogadores**. Abaixo dela, o campo **Grupo de Janelas** permite relacionar esta confirmação a outras interfaces.
+
+![Janela de configuração da Interface Wired: Confirmação, com a prévia da mensagem, os botões Cancelar e Confirmar e o campo Grupo de Janelas.](@assets/wf_ui_confirmation/01-janela-do-wired.png)
+
+### Janela criada por jogadores
+
+Ao passar o mouse sobre a prévia, aparece a indicação **Clique duas vezes para editar**. Clique duas vezes no título, na mensagem ou no texto de um dos botões para abrir o campo correspondente e escrever o conteúdo que será exibido.
+
+![Animação da edição do título, da mensagem e dos textos dos dois botões da Interface Wired: Confirmação.](@assets/wf_ui_confirmation/02-editando-campos-da-interface.gif)
+
+| Parte da janela | Texto inicial | Limite |
+| --- | --- | --- |
+| **Título** | Confirmação | 80 caracteres |
+| **Mensagem** | Clique duas vezes aqui para escrever sua mensagem | 2.000 caracteres |
+| **Botão à esquerda** | Cancelar | 40 caracteres |
+| **Botão à direita** | Confirmar | 40 caracteres |
+
+### Grupo de Janelas
+
+Essa seção começa recolhida. Ao abri-la, você encontra a explicação **“Opcional: só pode haver uma janela aberta por Grupo de Janelas”** e um campo para dar nome ao grupo. O nome pode ter até **64 caracteres** e não aceita caracteres especiais, como hífen.
+
+Se você escrever `grupo3` nesta confirmação e em outra interface, as duas passarão a fazer parte do mesmo grupo. Isso é útil quando um sistema pode abrir diferentes janelas e não sabe qual delas o jogador ainda mantém aberta: apenas uma janela desse conjunto pode ficar aberta por vez.
+
+#### Sistema sem utilizar o Grupo de Janelas
+
+Neste exemplo, o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) aciona dois **Efeitos: Abrir Interface** na mesma pilha. Cada efeito abre uma confirmação diferente, e o campo **Grupo de Janelas** fica vazio nas duas.
+
+<AccessibleVideo
+  id="confirmacao-sem-grupo-de-janelas"
+  src={ExemploSemGrupoDeJanelas}
+  title="Duas janelas de confirmação sem Grupo de Janelas aparecem uma sobre a outra"
+  descriptionsSrc={ExemploSemGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploSemGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Coloque duas **Interfaces Wired: Confirmação** no quarto. Configure os textos de cada janela e deixe **Grupo de Janelas** vazio nas duas.
+2. No **Ativador: Habbo Clica no Mobi**, selecione a própria caixa do ativador para acionar a pilha ao clicar nela.
+3. Coloque dois **Efeitos: Abrir Interface** na pilha. No primeiro, selecione a primeira confirmação; no segundo, selecione a outra.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeira Interface Wired de Confirmação
+  - Abrir Interface: Segunda Interface Wired de Confirmação
+`} />
+  </TabItem>
+</Tabs>
+
+Ao clicar na caixa do ativador, as duas janelas são abertas. A da frente cobre a outra; quando você a fecha, a segunda fica visível.
+
+#### Sistema utilizando o Grupo de Janelas
+
+Mantenha a mesma pilha e o mesmo PseudoWired. Agora, preencha **Grupo de Janelas** com `grupo3` nas duas **Interfaces Wired: Confirmação**.
+
+<AccessibleVideo
+  id="confirmacao-com-grupo-de-janelas"
+  src={ExemploComGrupoDeJanelas}
+  title="Apenas uma janela de confirmação é aberta quando as duas pertencem ao mesmo Grupo de Janelas"
+  descriptionsSrc={ExemploComGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploComGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Mantenha as duas confirmações, o ativador e os dois efeitos configurados como no exemplo anterior.
+2. Abra cada **Interface Wired: Confirmação** e escreva `grupo3` no campo **Grupo de Janelas** das duas.
+3. Salve a configuração de cada interface.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeira Interface Wired de Confirmação
+  - Abrir Interface: Segunda Interface Wired de Confirmação
+`} />
+  </TabItem>
+</Tabs>
+
+Com as interfaces no mesmo grupo, apenas uma confirmação é aberta por vez. Quando os dois efeitos tentam abri-las na mesma execução, a escolha de qual aparece é aleatória.
