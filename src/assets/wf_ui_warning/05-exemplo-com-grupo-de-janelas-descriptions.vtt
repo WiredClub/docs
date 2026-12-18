@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+O mesmo nome é preenchido em Grupo de Janelas nas duas Interfaces Wired: Aviso.
+
+00:00:08.000 --> 00:00:19.000
+Dois Efeitos: Abrir Interface são configurados na pilha, cada um com uma das janelas de aviso selecionada.
+
+00:00:19.000 --> 00:00:23.000
+O Ativador: Habbo Clica no Mobi é configurado para acionar a pilha ao clicar na própria caixa Wired.
+
+00:00:23.000 --> 00:00:29.056
+Após o clique, as duas janelas de aviso são mostradas uma de cada vez, sem ficarem sobrepostas.
