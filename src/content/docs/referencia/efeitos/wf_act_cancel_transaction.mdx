@@ -45,5 +45,54 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import Atraso from "@assets/wf_act/02-atraso.gif"
+
+O **Efeito: Cancelar Transação** cancela um pagamento ou uma negociação em andamento. Você pode cancelar a transação de um contrato específico ou qualquer transação que esteja em andamento.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe qual transação será cancelada e os mobis usados pelo efeito. As fontes ficam nas configurações avançadas.
+
+![Janela do Efeito Cancelar Transação com as informações de uso, a opção Contrato especificado marcada, a seleção de até 20 mobis, o Atraso em 0, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador.](@assets/wf_act_cancel_transaction/01-janela-do-wired.png)
+
+### Cancelar transação
+
+- Contrato especificado
+- Qualquer transação em andamento
+
+Por padrão, a opção **Contrato especificado** vem marcada.
+
+Para substituir uma transação existente de forma suave, empilhe o [Efeito: Iniciar Transação](/referencia/efeitos/wf_act_init_transaction/) sobre esta caixa. Assim, a janela de troca não precisa ser fechada e reaberta.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de cancelar a transação. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
