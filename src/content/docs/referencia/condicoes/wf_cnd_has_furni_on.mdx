@@ -46,4 +46,43 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Ter Mobi em cima** passa quando os mobis selecionados têm outro mobi em cima.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe se basta um dos mobis ter algo em cima ou se todos precisam ter, e seleciona os mobis verificados. A fonte dos mobis fica nas configurações avançadas.
+
+![Janela da Condição Ter Mobi em cima com a opção Se um dos Mobis selecionados tem Mobi em cima marcada, a seleção de até 20 mobis e a fonte do mobi em Use mobis escolhidos.](@assets/wf_cnd_has_furni_on/01-janela-do-wired.png)
+
+### Permite ativação se
+
+- Se um dos Mobis selecionados tem Mobi em cima
+- Todos os Mobis selecionados têm Mobi em cima
+
+Por padrão, a opção **Se um dos Mobis selecionados tem Mobi em cima** vem marcada.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+## Configurações avançadas
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **NÃO há Mobis em cima**, inverte a lógica: ela passa quando os mobis selecionados não têm outro mobi em cima. A janela é a mesma, mas a seção **Permite ativação se** tem outras opções:
+
+- Se um ou mais mobis selecionados NÃO têm mobis em cima
+- Todos os mobis selecionados NÃO têm outros mobis em cima
+
+Por padrão, a opção **Se um ou mais mobis selecionados NÃO têm mobis em cima** vem marcada.
+
+![Janela da Condição NÃO há Mobis em cima com a opção Se um ou mais mobis selecionados NÃO têm mobis em cima marcada, a seleção de até 20 mobis e a fonte do mobi em Use mobis escolhidos.](@assets/wf_cnd_has_furni_on/02-janela-da-versao-negativa.png)

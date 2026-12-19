@@ -46,4 +46,26 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Número de usuários no quarto** passa quando a quantidade de usuários no quarto está entre os limites configurados.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define o mínimo e o máximo de usuários no quarto. Ajuste cada valor pelas setas e pelo controle deslizante.
+
+![Janela da Condição Número de usuários no quarto com Ao menos 1 pessoas e Não mais de 50 pessoas.](@assets/wf_cnd_user_count_in/01-janela-do-wired.png)
+
+### Ao menos
+
+O valor vai de **0 a 125**. Por padrão, o valor é **1**.
+
+### Não mais de
+
+O valor vai de **0 a 125**. Por padrão, o valor é **50**.
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **NÃO há usuários suficientes no quarto**, inverte a lógica: ela passa quando a quantidade de usuários no quarto está fora dos limites configurados. A janela é a mesma.
+
+![Janela da Condição NÃO há usuários suficientes no quarto com Ao menos 1 pessoas e Não mais de 50 pessoas.](@assets/wf_cnd_user_count_in/02-janela-da-versao-negativa.png)
