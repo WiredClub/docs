@@ -49,6 +49,7 @@
     "wf_act_neg_call_stacks",
     "wf_test_var",
     "wf_cnd_neg_has_var",
-    "wf_act_neg_log"
+    "wf_act_neg_log",
+    "wf_cnd_ui_not_open"
   ]
 }
