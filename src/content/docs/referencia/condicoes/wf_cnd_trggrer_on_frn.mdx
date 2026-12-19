@@ -46,4 +46,49 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Habbo Ativador está no Mobi** passa quando o usuário está em cima de um dos mobis selecionados.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você seleciona os mobis verificados. A forma de comparar, a fonte dos mobis e os usuários verificados ficam nas configurações avançadas.
+
+![Janela da Condição Habbo Ativador está no Mobi com a seleção de até 20 mobis, a condição de correspondência em Todos os usuários coincidem, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_trggrer_on_frn/01-janela-do-wired.png)
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **Ativador NÃO está no Mobi**, inverte a lógica: ela passa quando o usuário não está em cima dos mobis selecionados. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não
+- Nenhum dos usuários coincide
+
+Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+
+![Janela da Condição Ativador NÃO está no Mobi com a seleção de até 20 mobis, a condição de correspondência em Qualquer um dos usuários não, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_trggrer_on_frn/02-janela-da-versao-negativa.png)

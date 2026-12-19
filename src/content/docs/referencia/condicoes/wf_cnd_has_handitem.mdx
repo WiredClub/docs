@@ -46,4 +46,42 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Usuário tem item de mão** passa quando o usuário está segurando o item de mão selecionado.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o item de mão verificado. A forma de comparar e os usuários verificados ficam nas configurações avançadas.
+
+![Janela da Condição Usuário tem item de mão com o item Suco, o botão Copiar meu item de mão, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_has_handitem/01-janela-do-wired.png)
+
+### Item de mão
+
+- Nenhum
+- Suco
+- Leite
+- Água
+- Café
+- Café Descafeinado
+- Café com leite
+- Chá Árabe
+
+Por padrão, o item selecionado é **Suco**.
+
+O botão **Copiar meu item de mão** seleciona na lista o item que o seu avatar está segurando.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

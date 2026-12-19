@@ -45,4 +45,79 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Habbo faz ação** passa quando o usuário está fazendo a ação selecionada.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a ação verificada. A forma de comparar e os usuários verificados ficam nas configurações avançadas.
+
+![Janela da Condição Habbo faz ação com a ação Acenar, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_user_performs_action/01-janela-do-wired.png)
+
+### Ação
+
+- Acenar
+- Mandar um beijo
+- Rir
+- Curti!
+- Acordar
+- Inativo
+- Sentar
+- Levantar
+- Deitar
+- Sinais
+- Dançar
+- 67 (temporary)
+
+Por padrão, a ação selecionada é **Acenar**.
+
+### Dança
+
+Com a ação **Dançar**, aparece a seção **Dança**. Marque **Filtrar por Dança** para escolher uma dança específica na lista **Selecionar dança**:
+
+- Hap-Hop
+- Pogo Mogo
+- Duck Funk
+- Rollie
+
+### Sinais
+
+Com a ação **Sinais**, aparece a seção **Sinais**. Marque **Fitrar por sinal** para escolher um sinal específico na lista **Selecionar sinal**:
+
+- 0 a 10
+- Coração
+- Caveira
+- !
+- Futebol
+- :)
+- Cartão vermelho
+- Cartão Amarelo
+
+O coração e a caveira aparecem na lista como ícones.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **Habbo não faz NENHUMA ação**, inverte a lógica: ela passa quando o usuário não está fazendo a ação selecionada. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não
+- Nenhum dos usuários coincide
+
+Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+
+![Janela da Condição Habbo não faz NENHUMA ação com a ação Acenar, a condição de correspondência em Qualquer um dos usuários não e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_user_performs_action/02-janela-da-versao-negativa.png)
