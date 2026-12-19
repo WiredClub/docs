@@ -15,6 +15,10 @@ infobox:
   availability: No catálogo e CA
   type: Condição
   price: 4
+  negative_version:
+    name: Interface NÃO está Aberta
+    revision: 76351
+    classname: wf_cnd_ui_not_open
 ---
 
 import Infobox from "@components/Infobox.astro";
@@ -57,4 +61,11 @@ Por padrão, a opção **Todos os mobis coincidem** vem marcada.
 
 ## Versão negativa
 
-A versão negativa desta condição é a [Interface NÃO está Aberta](/referencia/condicoes/wf_cnd_ui_not_open/).
+A versão negativa desta condição, chamada **Interface NÃO está Aberta**, inverte a lógica: ela passa quando a interface Wired selecionada não está aberta. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Algum dos mobis não coincide
+- Nenhum dos mobis coincide
+
+Por padrão, a opção **Algum dos mobis não coincide** vem marcada.
+
+![Janela da Condição Interface NÃO está Aberta com a seção Grupo de Janelas aberta e a caixa desmarcada, a condição de correspondência em Algum dos mobis não coincide, a interface em Use mobis escolhidos [0/20] e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_ui_is_open/02-janela-da-versao-negativa.png)
