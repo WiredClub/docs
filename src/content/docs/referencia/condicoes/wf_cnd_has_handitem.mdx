@@ -37,11 +37,10 @@ infobox:
   # execution_limit_per_user: 100 # valor padrão
 
   # == Dados da Condição ==
-  # negative_version: # se aplicável
-  #   name: # nome para exibição
-  #   description: # descrição para exibição
-  #   revision: # revisão técnica
-  #   classname: # classname técnico
+  negative_version:
+    name: Habbo NÃO tem item de mão
+    revision: 69021
+    classname: wf_cnd_not_has_handitem
 ---
 
 import Infobox from "@components/Infobox.astro"
@@ -85,3 +84,14 @@ Por padrão, a opção **Todos os usuários coincidem** vem marcada.
 - Use o usuário acionador
 - Usar usuários do seletor
 - Usar usuários do Sinal
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **Habbo NÃO tem item de mão**, inverte a lógica: ela passa quando o usuário não está segurando o item de mão selecionado. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não
+- Nenhum dos usuários coincide
+
+Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+
+![Janela da Condição Habbo NÃO tem item de mão com o item Suco, o botão Copiar meu item de mão, a condição de correspondência em Qualquer um dos usuários não e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_has_handitem/02-janela-da-versao-negativa.png)
