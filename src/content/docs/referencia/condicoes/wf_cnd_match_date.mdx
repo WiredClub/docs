@@ -46,4 +46,40 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Data coincide** passa quando a data atual coincide com a data configurada.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você filtra o dia da semana, o dia, o mês e o ano, e escolhe o fuso horário.
+
+![Janela da Condição Data coincide com todos os dias da semana e todos os meses marcados, Dia e Ano em Não filtrar e o fuso horário em Europe/Lisbon.](@assets/wf_cnd_match_date/01-janela-do-wired.png)
+
+### Dia da semana
+
+Marque os dias da semana aceitos, de **Segunda-Feira** a **Domingo**. Por padrão, todos vêm marcados.
+
+### Dia
+
+- Não filtrar
+- Exato
+- Período
+
+Por padrão, a opção **Não filtrar** vem marcada. Com **Exato**, digite o dia no campo. Com **Período**, digite o primeiro e o último dia do intervalo nos dois campos.
+
+### Mês
+
+Marque os meses aceitos, de **Jan.** a **Dez.** Por padrão, todos vêm marcados.
+
+### Ano
+
+- Não filtrar
+- Exato
+- Período
+
+Por padrão, a opção **Não filtrar** vem marcada. Com **Exato**, digite o ano no campo. Com **Período**, digite o primeiro e o último ano do intervalo nos dois campos.
+
+### Selecione o fuso horário
+
+Escolha na lista o fuso horário usado pela condição. A lista tem fusos como **Brazil/East** e **America/Sao_Paulo**. Por padrão, o fuso é **Europe/Lisbon**.

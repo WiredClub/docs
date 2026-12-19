@@ -46,4 +46,51 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Equipe marcou ponto** passa quando a pontuação da equipe escolhida atende à comparação configurada.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a equipe, o tipo de comparação e a pontuação. A forma de comparar e os usuários verificados ficam nas configurações avançadas.
+
+![Janela da Condição Equipe marcou ponto com Ativador da equipe e Menor que selecionados, a pontuação em 0, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_team_has_score/01-janela-do-wired.png)
+
+### Escolha um time
+
+- Ativador da equipe
+- Vermelho
+- Verde
+- Azul
+- Amarelo
+
+Por padrão, a opção **Ativador da equipe** vem marcada.
+
+### Escolha o tipo
+
+- Menor que
+- Igual
+- Maior que
+
+Por padrão, a opção **Menor que** vem marcada.
+
+### Equipe tem que marcar
+
+Digite a pontuação no campo ou ajuste pelas setas e pelo controle deslizante. O valor vai de **0 a 1000**.
+
+Por padrão, o valor é **0**.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
