@@ -46,4 +46,80 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Idade Variável** passa quando a idade da variável selecionada coincide com o valor configurado.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a variável, qual data dela é comparada, o tipo de comparação, o tempo, a forma de comparar e a origem da variável. Tudo aparece direto na janela.
+
+![Janela da Condição Idade Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, Data de criação e Menor que selecionados, o tempo em 0 Segundos, a condição de correspondência em Todas as variáveis correspondem e a origem da variável em Use o usuário acionador.](@assets/wf_cnd_var_age_match/01-janela-do-wired.png)
+
+### Selecione uma variável
+
+Os quatro ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/), [Global](/referencia/variaveis/wf_var_room/) ou [Contexto](/referencia/variaveis/wf_var_context/). Por padrão, o tipo Usuário vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
+
+### Comparar valor
+
+- Data de criação
+- Data da última modificação
+
+Por padrão, a opção **Data de criação** vem marcada.
+
+### Escolha o tipo
+
+- Menor que
+- Maior que
+
+Por padrão, a opção **Menor que** vem marcada.
+
+### Selecionar tempo
+
+Digite o tempo no campo. O ícone **Escolha uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
+
+A unidade fica na lista ao lado do campo:
+
+- Milissegundos
+- Segundos
+- Minutos
+- Horas
+- Dias
+- Semanas
+- Meses
+- Anos
+
+Por padrão, o tempo é **0** e a unidade é **Segundos**.
+
+### Condição de correspondência se
+
+- Todas as variáveis correspondem
+- Qualquer uma das variáveis corresponde
+
+Por padrão, a opção **Todas as variáveis correspondem** vem marcada.
+
+### Origem da variável
+
+As opções desta seção mudam conforme o tipo de variável escolhido.
+
+**Variável de mobi:**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Variável de usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+**Variável global:**
+
+- Variáveis globais
+
+**Variável de contexto:**
+
+- Variáveis de contexto
