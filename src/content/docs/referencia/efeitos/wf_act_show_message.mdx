@@ -45,5 +45,79 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import Atraso from "@assets/wf_act/02-atraso.gif"
+
+O **Efeito: Mostrar mensagem** mostra uma mensagem na sala para um usuário ou para todos.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escreve a mensagem, escolhe quem vai vê-la e como ela aparece. Os usuários que recebem a mensagem ficam nas configurações avançadas.
+
+![Janela do Efeito Mostrar mensagem com as informações de uso, a caixa de mensagem vazia, a visibilidade em Somente o usuário, o estilo Notificação azul, a largura Preferência do usuário, o Atraso em 0 e os usuários fonte em Use o usuário acionador.](@assets/wf_act_show_message/01-janela-do-wired.png)
+
+### Mensagem
+
+Escreva o texto que será mostrado. Você pode usar tags como `[red]text[/red]`, `[b]bold[/b]` ou `[blue]info[/blue]` para adicionar cor ou estilo.
+
+### Visibilidade da mensagem
+
+- Somente o usuário
+- Todos
+
+Por padrão, a opção **Somente o usuário** vem marcada.
+
+### Estilo de notificação
+
+- Notificação padrão
+- Notificação vermelha
+- Notificação verde
+- Notificação azul
+- Alerta
+- Informação
+- Atenção
+- Errado
+- Errado (círculo)
+- Correto
+- Correto (círculo)
+- Ponto de interrogação
+- Ponto de interrogação (círculo)
+- Seta para cima
+- Seta para cima (círculo)
+- Seta para baixo
+- Seta para baixo (círculo)
+- Caveira
+- Caveira 2
+- Lupa
+
+Por padrão, vem selecionada a **Notificação azul**.
+
+### Largura Balão de Fala
+
+- Preferência do usuário
+- Largo
+- Normal
+- Fino
+
+Por padrão, vem selecionada a **Preferência do usuário**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mostrar a mensagem. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

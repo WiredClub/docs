@@ -49,7 +49,7 @@ import RenomearVariavelDescriptionsRaw from "@assets/wf_var_room/05-renomear-a-v
 import ConsultarValor from "@assets/wf_var_room/03-consultar-o-valor-da-variavel.gif";
 import AlterarValorPelaInspecao from "@assets/wf_var_room/04-alterar-valor-variavel-pelo-inspecionar.gif";
 
-O **Wired Variável: Variável Global** permite guardar informações relacionadas ao quarto inteiro. Quer contar quantas partidas já aconteceram, guardar a pontuação coletiva de uma equipe ou indicar a fase atual de uma atividade? Você pode utilizar uma variável global para isso.
+O **Wired Variável: Global** permite guardar informações relacionadas ao quarto inteiro. Quer contar quantas partidas já aconteceram, guardar a pontuação coletiva de uma equipe ou indicar a fase atual de uma atividade? Você pode utilizar uma variável global para isso.
 
 <Infobox />
 
@@ -93,13 +93,13 @@ Esta seção define por quanto tempo o valor é mantido e se a variável pode se
 | :--- | :--- |
 | **Enquanto o quarto está ativo** | O valor é mantido enquanto o quarto está ativo. Quando ele é descarregado, esse valor é perdido. |
 | **Permanente** | O valor é mantido mesmo depois que o quarto é descarregado. |
-| **Permanente, compartilhado entre quartos** | Além de manter o valor, permite acessar a variável em outros quartos por meio do [Wired Variável: De Outro Quarto](/referencia/variaveis/wf_var_reference/). |
+| **Permanente, compartilhado entre quartos** | Além de manter o valor, permite acessar a variável em outros quartos por meio do [Wired Variável: De outro quarto](/referencia/variaveis/wf_var_reference/). |
 
 Um quarto com jogadores dentro é considerado **ativo**. Quando ele é descarregado, passa a estar **inativo**. A opção **Enquanto o quarto está ativo** acompanha esse funcionamento do quarto, e não a permanência de um jogador específico nele.
 
 Por exemplo, uma contagem de partidas que só precisa existir enquanto o quarto está ativo pode utilizar a primeira opção. Já um total de partidas que você quer conservar para as próximas visitas pode utilizar **Permanente**.
 
-Se uma atividade ocupa vários quartos e todos precisam consultar a mesma pontuação coletiva, você pode utilizar **Permanente, compartilhado entre quartos**. Os demais quartos acessam essa informação pelo **[Wired Variável: De Outro Quarto](/referencia/variaveis/wf_var_reference/)**.
+Se uma atividade ocupa vários quartos e todos precisam consultar a mesma pontuação coletiva, você pode utilizar **Permanente, compartilhado entre quartos**. Os demais quartos acessam essa informação pelo **[Wired Variável: De outro quarto](/referencia/variaveis/wf_var_reference/)**.
 
 <Aside type="note" title="Compartilhamento apenas no próprio quarto">
 A opção **Permanente, compartilhado entre quartos** só pode ser configurada em um quarto do qual você é dono. Se você colocar este Wired no quarto de grupo de um amigo e tentar salvar com essa opção selecionada, aparecerá a mensagem **“Você só pode definir variáveis como compartilhadas em seu próprio quarto.”**, e a configuração não será salva.
@@ -153,7 +153,7 @@ Nesse caso, o número digitado substitui o valor armazenado. Por exemplo, se o c
 
 ## Renomear a variável
 
-Para alterar o nome de uma variável já criada, clique duas vezes no **Wired Variável: Variável Global**, edite o campo **Nome da variável** e confirme a alteração.
+Para alterar o nome de uma variável já criada, clique duas vezes no **Wired Variável: Global**, edite o campo **Nome da variável** e confirme a alteração.
 
 Depois de confirmar, o novo nome passa a aparecer nos locais das **Ferramentas do Criador** que fazem referência a essa variável, como a lista da aba **Variáveis** e a tabela da aba **Inspeção**.
 
@@ -177,73 +177,4 @@ Se você quer apenas reiniciar um contador, altere seu valor para **0**. Excluir
 
 ## Variáveis internas do quarto
 
-O Habbo disponibiliza automaticamente informações sobre o quarto, como a quantidade de jogadores, seu identificador e o tempo atual. Essas são as **variáveis internas**, que você pode consultar selecionando o alvo **Global** nas Ferramentas do Criador.
-
-| Variável | O que representa |
-| :--- | :--- |
-| `@furni_count` | A quantidade de mobis no quarto. |
-| `@user_count` | A quantidade de jogadores no quarto. |
-| `@wired_timer` | A quantidade de pulsos desde a inicialização do quarto ou a reinicialização do temporizador. Cada pulso corresponde a **0,5 segundo**. Confira o tópico [Temporizador do quarto](#temporizador-do-quarto) para mais detalhes |
-| `@room_id` | O identificador numérico único do quarto. Confira o tópico [Identificador do quarto](#identificador-do-quarto) para mais detalhes |
-| `@group_id` | O identificador numérico único do grupo do quarto. Se o quarto não possui grupo, o valor é **0**. |
-| `@current_time` | O tempo atual em milissegundos, contado a partir de **1970**, com precisão de **1 milissegundo**. Confira o tópico [Tempo atual](#tempo-atual) para mais detalhes |
-
-### Temporizador do quarto
-
-A variável `@wired_timer` conta os pulsos do temporizador: a cada **0,5 segundo**, seu valor aumenta em **1**. Por exemplo, **10 pulsos** correspondem a **5 segundos**.
-
-O **Efeito Wired: Reiniciar Tempo** permite reiniciar esse contador. Você pode conferir um exemplo de consulta e uso dessa variável na página do [Ativador Wired: No Tempo Escolhido](/referencia/ativadores/wf_trg_at_given_time/).
-
-### Identificador do quarto
-
-A variável `@room_id` guarda o número que identifica o quarto. Esse mesmo número aparece no endereço copiado pela opção **Link para este quarto**.
-
-No Habbo BR/PT, o endereço segue o formato `https://www.habbo.com.br/room/NUMERO_DO_QUARTO`. A parte `NUMERO_DO_QUARTO` corresponde ao valor de `@room_id`.
-
-### Informações dos times
-
-O quarto também possui **subvariáveis internas**, que organizam informações mais específicas em nomes separados por pontos. As subvariáveis de times permitem consultar a pontuação e a quantidade de participantes de cada equipe de **Battle Ball** ou **Freeze**.
-
-| Time | Pontuação atual | Quantidade de usuários |
-| :--- | :--- | :--- |
-| **Vermelho** | `@teams.red.score` | `@teams.red.size` |
-| **Verde** | `@teams.green.score` | `@teams.green.size` |
-| **Azul** | `@teams.blue.score` | `@teams.blue.size` |
-| **Amarelo** | `@teams.yellow.score` | `@teams.yellow.size` |
-
-Por exemplo, `@teams.red.score` informa os pontos do time vermelho, enquanto `@teams.red.size` informa quantos usuários fazem parte dele.
-
-### Tempo atual
-
-A variável `@current_time` representa o tempo atual como uma quantidade de milissegundos contada a partir de **1970**. Sua precisão é de **1 milissegundo**.
-
-Esse número é grande demais para ser exibido na inspeção do cliente **Clássico (Flash)**. Por isso, aparece como **Oculto**, embora o valor continue disponível para o sistema Wired. Confira a explicação em [Valores que a variável pode armazenar](/referencia/variaveis/visao-geral/#valores-que-a-variável-pode-armazenar).
-
-Para consultar partes específicas da data ou do horário, utilize as subvariáveis:
-
-| Subvariável | O que representa |
-| :--- | :--- |
-| `@current_time.milliseconds_of_seconds` | A parte dos milissegundos dentro do segundo atual. |
-| `@current_time.seconds_of_minute` | Os segundos dentro do minuto atual. |
-| `@current_time.minute_of_hour` | Os minutos dentro da hora atual. |
-| `@current_time.hour_of_day` | A hora do dia. |
-| `@current_time.day_of_week` | O dia da semana, de **1** a **7**. |
-| `@current_time.day_of_month` | O dia do mês. |
-| `@current_time.day_of_year` | O dia do ano. |
-| `@current_time.week_of_year` | A semana do ano. |
-| `@current_time.month_of_year` | O mês do ano. |
-| `@current_time.year` | O ano. |
-
-#### Dia da semana
-
-A subvariável `@current_time.day_of_week` possui textos associados aos seus valores numéricos:
-
-| Valor | Dia da semana |
-| :--- | :--- |
-| **1** | Segunda-feira. |
-| **2** | Terça-feira. |
-| **3** | Quarta-feira. |
-| **4** | Quinta-feira. |
-| **5** | Sexta-feira. |
-| **6** | Sábado. |
-| **7** | Domingo. |
+O Habbo também disponibiliza informações automáticas sobre o quarto, como a quantidade de usuários, os times e o tempo atual. Consulte [Variáveis internas globais](/referencia/variaveis/internas/global/) para conhecer seus nomes e valores.

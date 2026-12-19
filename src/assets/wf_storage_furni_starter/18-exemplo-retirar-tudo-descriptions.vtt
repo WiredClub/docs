@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.000
+O baú contém cinco mobis. A janela Retirar tudo pergunta se o usuário deseja retirar todos os conteúdos do baú, e ele pressiona Ok.
+
+00:00:02.000 --> 00:00:04.133
+Os cinco mobis são retirados. O baú volta a mostrar a mensagem Não há nada no baú, a capacidade usada fica em zero e surge uma notificação de sucesso.

@@ -145,6 +145,10 @@ const UtilityInfoboxBaseSchema = WiredInfoboxBaseSchema.extend({
 	type: z.literal("Utilitário").describe("Tipo do Wired: Utilitário"),
 });
 
+const InterfaceInfoboxBaseSchema = WiredInfoboxBaseSchema.extend({
+	type: z.literal("Interface").describe("Tipo do Wired: Interface"),
+});
+
 const ConfiguratorInfoboxBaseSchema = WiredInfoboxBaseSchema.extend({
 	type: z.literal("Configurador").describe("Tipo do Wired: Configurador"),
 });
@@ -162,6 +166,7 @@ export const WiredInfoboxSchema = z.discriminatedUnion("type", [
 	ContractInfoboxBaseSchema,
 	StorageInfoboxBaseSchema,
 	UtilityInfoboxBaseSchema,
+	InterfaceInfoboxBaseSchema,
 	ConfiguratorInfoboxBaseSchema,
 ]).describe("Esquema para infoboxes de Wired, com campos específicos para cada tipo");
 

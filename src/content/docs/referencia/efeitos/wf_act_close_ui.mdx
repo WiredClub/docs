@@ -1,0 +1,62 @@
+---
+title: "Efeito Wired: Fechar Interface"
+description: "Ficha preliminar do mobi WIRED EFEITO: Fechar Interface."
+sidebar:
+  label: "Fechar Interface"
+  badge:
+    text: RASCUNHO
+    variant: note
+infobox:
+  title: "Fechar Interface"
+  revision: 76351
+  classname: wf_act_close_ui
+  name: "WIRED EFEITO: Fechar Interface"
+  release_date: 2026-12-17
+  availability: No catálogo e CA
+  type: Efeito
+  price: 6
+---
+
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Fechar Interface** fecha uma [Interface Wired](/referencia/outros/interfaces/visao-geral/) para os usuários escolhidos.
+
+<Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a interface que será fechada e os usuários que terão a janela fechada. As duas fontes aparecem direto na janela.
+
+![Janela do Efeito Fechar Interface com a opção Fechar a janela do mesmo grupo de janelas desmarcada, o Atraso em 0, a interface em Use mobis escolhidos [0/20] e os usuários fonte em Use o usuário acionador.](@assets/wf_act_close_ui/01-janela-do-wired.png)
+
+### Grupo de Janelas
+
+Cada Interface Wired tem um campo opcional chamado **Grupo de Janelas**, e só pode haver uma janela aberta por grupo. Com a opção **Fechar a janela do mesmo grupo de janelas** marcada, o efeito fecha a janela que estiver aberta no mesmo grupo da interface selecionada.
+
+Por padrão, essa opção vem desmarcada.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de fechar a interface. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Selecione uma interface Wired
+
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+### Selecionar usuários fonte
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

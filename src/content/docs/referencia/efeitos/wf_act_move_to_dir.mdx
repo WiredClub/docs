@@ -44,6 +44,58 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Mudar Direção Mobi** muda a direção do mobi. Quando o movimento é bloqueado, o mobi troca de direção de acordo com a configuração. Se houver um usuário perto do mobi, o [Ativador: Batida](/referencia/ativadores/wf_trg_collision/) será ativado.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a direção inicial do mobi, o que ele faz quando o movimento é bloqueado e o que acontece quando ele colide com um usuário.
+
+![Janela do Efeito Mudar Direção Mobi com a primeira direção de início selecionada, Esperar selecionado, Bloquear movimentos de mobis marcado, a seleção de até 20 mobis, o Atraso em 0 e a fonte do mobi em Use mobis escolhidos.](@assets/wf_act_move_to_dir/01-janela-do-wired.png)
+
+### Direção de Início
+
+As oito opções aparecem como setas, uma para cada direção. A primeira vem selecionada por padrão.
+
+### Quando o movimento é bloqueado
+
+- **Esperar:** opção selecionada por padrão.
+- **Girar à direita 45 graus**
+- **Girar à direita 90 graus**
+- **Girar à esquerda 45 graus**
+- **Girar à esquerda 90 graus**
+- **Voltar para trás**
+- **Girar em direção aleatória**
+
+### Ao colidir com o usuário
+
+Esta seção tem a opção **Bloquear movimentos de mobis**, que vem marcada por padrão.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mudar a direção dos mobis. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação

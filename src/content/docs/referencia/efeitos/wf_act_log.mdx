@@ -43,6 +43,38 @@ infobox:
     classname: wf_act_neg_log
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Escrever nos logs** escreve uma mensagem nos logs de Wired, para testes e depuração.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o nível do registro e escreve a mensagem. No topo da janela há o link **Visualizar registros**.
+
+![Janela do Efeito Escrever nos logs com o link Visualizar registros, o Nível de registro em INFO, o campo Mensagem de registro vazio e o Atraso em 0.](@assets/wf_act_log/01-janela-do-wired.png)
+
+### Nível de registro
+
+- **INFO:** opção selecionada por padrão.
+- **WARN**
+- **ERROR**
+- **DEBUG**
+
+### Mensagem de registro
+
+O texto que será escrito no registro. Por padrão, o campo vem vazio.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de escrever no registro. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>

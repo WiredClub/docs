@@ -45,5 +45,96 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import Atraso from "@assets/wf_act/02-atraso.gif"
+
+O **Efeito: Mudar Valor Variável** altera o valor de uma variável selecionada.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a variável, a operação, o valor usado na operação e de onde vem a variável que será alterada.
+
+![Janela do Efeito Mudar Valor Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a operação Atribuir, o Valor referência em 0, o Atraso em 0 e a variável de destino em Use o usuário acionador.](@assets/wf_act_change_var_val/01-janela-do-wired.png)
+
+### Selecione uma variável
+
+Os quatro ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/), [Global](/referencia/variaveis/wf_var_room/) ou [Contexto](/referencia/variaveis/wf_var_context/). Por padrão, o tipo Usuário vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
+
+### Operação
+
+Por padrão, vem selecionada a operação **Atribuir**. A lista começa com as operações básicas:
+
+- Atribuir
+- Somar
+- Subtrair
+- Multiplicar
+- Dividir
+- Potência
+- Módulo
+
+Ao escolher **... mostrar avançado**, no fim da lista, aparecem também estas operações:
+
+- Configurar mínimo
+- Configurar máximo
+- Aleatório com limite superior
+- Valor absoluto
+- Bitwise AND
+- Bitwise OR
+- Bitwise XOR
+- Bitwise NOT
+- Deslocamento à esquerda (&lt;&lt;)
+- Deslocamento à direita (>>)
+- Bit count
+- Get Bit
+- Set Bit
+- Clear Bit
+- Toggle Bit
+- Next Low Bit (Inclusive)
+- Next High Bit (Inclusive)
+- Previous Low Bit (Inclusive)
+- Previous High Bit (Inclusive)
+- Next Low Bit (Exclusive)
+- Next High Bit (Exclusive)
+- Previous Low Bit (Exclusive)
+- Previous High Bit (Exclusive)
+
+### Valor referência
+
+É o valor usado na operação. Por padrão, ele vem em **0**. O ícone **Escolher uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mudar o valor. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Variável de destino
+
+As opções desta seção mudam conforme o tipo de variável escolhido.
+
+**Variável de mobi:**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Variável de usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+**Variável global ou de contexto:**
+
+- Variáveis globais
+
+Nas fontes que usam mobis escolhidos, aparece um botão **Habilitar escolha de mobis** ao lado do título da seção. Clique nele para que os mobis que você clicar no quarto sejam selecionados para aquela seção. O botão aceso indica qual seção está recebendo a seleção.

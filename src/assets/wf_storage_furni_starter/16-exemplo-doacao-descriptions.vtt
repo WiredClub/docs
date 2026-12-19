@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.200
+Uma jogadora abre um Baú de Mobis vazio. O botão Doar está disponível na parte inferior da janela, e ela o utiliza para abrir o inventário.
+
+00:00:02.200 --> 00:00:05.000
+No inventário, a jogadora seleciona um Pato de Borracha e o coloca na oferta da doação. O botão Aceitar Troca fica disponível.
+
+00:00:05.000 --> 00:00:09.300
+Ela aceita a troca e aguarda a contagem de confirmação. A doação é concluída.
+
+00:00:09.300 --> 00:00:12.800
+O Pato de Borracha aparece no baú. A capacidade usada passa de 0 para 1 de 100 mobis.

@@ -44,6 +44,43 @@ infobox:
   #   classname: # classname técnico
 ---
 
-import Infobox from "@components/Infobox.astro"
+import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Pontuação recebida** dá pontos para a equipe definida na janela do Wired.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define quantos pontos dar, se eles são somados ou tirados e qual equipe os recebe. Para dar pontos ao usuário em vez de a uma equipe, use o [Efeito: Dar Pontos](/referencia/efeitos/wf_act_give_score/).
+
+![Janela do Efeito Pontuação recebida com a pontuação em 5, Adicionar pontos e o time Vermelho selecionados e o Atraso em 0.](@assets/wf_act_give_score_tm/01-janela-do-wired.png)
+
+### Configurar pontuação
+
+Define a quantidade de pontos. Você pode digitar o valor ou usar as setas. Por padrão, o valor é 5.
+
+### Tipo de efeito
+
+- **Adicionar pontos:** opção selecionada por padrão.
+- **Remover pontos**
+
+### Escolha um time
+
+- **Vermelho:** opção selecionada por padrão.
+- **Verde**
+- **Azul**
+- **Amarelo**
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de dar os pontos. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>

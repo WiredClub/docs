@@ -161,6 +161,11 @@ export default defineConfig({
                   collapsed: true,
                 },
                 {
+                  label: "Interfaces",
+                  items: [{ autogenerate: { directory: "referencia/outros/interfaces" } }],
+                  collapsed: true,
+                },
+                {
                   label: "Configuradores",
                   items: [{ autogenerate: { directory: "referencia/outros/configuradores" } }],
                   collapsed: true,
@@ -214,7 +219,18 @@ export default defineConfig({
       lastUpdated: true,
       plugins: [
         starlightThemeWiredClub(),
-        starlightSidebarLabelSort(),
+        starlightSidebarLabelSort({
+          pinned: [
+            "visao-geral",
+            "visão geral",
+            "overview",
+            "index",
+            "introducao",
+            "introdução",
+            "internas",
+            "inteligentes",
+          ],
+        }),
         starlightLlmsTxt(),
         starlightPageReader({ pages: true }),
         starlightSeo({

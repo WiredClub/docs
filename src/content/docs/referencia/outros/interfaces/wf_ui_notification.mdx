@@ -1,0 +1,141 @@
+---
+title: "Interface Wired: Notificação"
+description: Configure o título, a mensagem, o botão e o grupo de uma janela de notificação Wired.
+sidebar:
+  label: "Notificação"
+  badge:
+    text: NOVO
+    variant: note
+infobox:
+  title: "Notificação"
+  revision: 76351
+  classname: wf_ui_notification
+  name: "WIRED INTERFACE: Notificação"
+  description: Permite configurar os textos de uma janela de notificação e definir seu Grupo de Janelas.
+  release_date: 2026-12-17
+  availability: No catálogo e CA
+  type: Interface
+  image_not_animated: true
+  price: 4
+---
+
+import Infobox from "@components/Infobox.astro";
+import AccessibleVideo from "@components/AccessibleVideo.astro";
+import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
+import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
+import ExemploSemGrupoDeJanelas from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas.mp4";
+import ExemploSemGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas-descriptions.vtt?url";
+import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_notification/02-exemplo-sem-grupo-de-janelas-descriptions.vtt?raw";
+import ExemploComGrupoDeJanelas from "@assets/wf_ui_notification/03-exemplo-com-grupo-de-janelas.mp4";
+import ExemploComGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_notification/03-exemplo-com-grupo-de-janelas-descriptions.vtt?url";
+import ExemploComGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_notification/03-exemplo-com-grupo-de-janelas-descriptions.vtt?raw";
+
+A **Interface Wired: Notificação** permite preparar uma janela com título, mensagem e botão. Depois de configurá-la, você pode exibi-la aos jogadores com o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/).
+
+<Infobox />
+
+## Aviso de segurança do quarto
+
+Se você ainda não viu o aviso desde que fez login no Habbo, a janela **Segurança do quarto** aparece quando você adiciona este Wired ao quarto ou entra em um quarto que já o contém. O lembrete é exibido apenas uma vez por sessão e informa:
+
+> Este quarto usa janelas personalizadas criadas por jogadores. Quem constrói o quarto escreve os textos e decide o que cada botão faz. Cuidado com golpistas! Você só verá este lembrete uma vez por sessão.
+
+O botão **Entendi** fica disponível para clique após alguns segundos.
+
+![Janela Segurança do quarto com o aviso sobre janelas criadas por jogadores e o botão Entendi temporariamente desativado.](@assets/wf_ui/01-janela-seguranca-do-quarto.png)
+
+## Como esse mobi funciona?
+
+Clique duas vezes na **Interface Wired: Notificação** para abrir sua janela de configuração. Nela, o **Editor de Janelas** orienta você a editar os textos diretamente na prévia chamada **Janela criada por jogadores**. A seção **Grupo de Janelas**, abaixo da prévia, permite relacionar esta notificação a outras janelas.
+
+![Janela de configuração da Interface Wired: Notificação, com a prévia da notificação e o campo Grupo de Janelas.](@assets/wf_ui_notification/01-janela-do-wired.png)
+
+### Janela criada por jogadores
+
+Ao passar o mouse sobre a prévia, aparece a indicação **Clique duas vezes para editar**. Clique duas vezes no título, na mensagem ou no texto do botão para abrir o campo correspondente e escrever o conteúdo que será exibido.
+
+![Animação da edição dos textos na prévia da Interface Wired: Notificação, com os campos abertos após o clique duplo.](@assets/wf_ui_notification/04-exemplo-editar-janela-criada-por-jogadores.gif)
+
+| Parte da janela | Texto inicial | Limite |
+| --- | --- | --- |
+| **Título** | Notificação | 80 caracteres |
+| **Mensagem** | Clique duas vezes aqui para escrever sua mensagem | 2.000 caracteres |
+| **Botão** | OK | 40 caracteres |
+
+### Grupo de Janelas
+
+Essa seção começa recolhida. Ao abri-la, você encontra a explicação **“Opcional: só pode haver uma janela aberta por Grupo de Janelas”** e um campo para dar nome ao grupo. O nome pode ter até **64 caracteres** e não aceita caracteres especiais, como hífen.
+
+Se você escrever `grupo1` nesta notificação e em outra **Interface Wired: Notificação**, as duas passarão a fazer parte do mesmo grupo.
+
+O grupo é útil quando um sistema usa várias janelas e não sabe qual delas o jogador ainda mantém aberta. Em uma configuração simples, na qual você conhece a interface exibida, pode fechá-la diretamente. Em um fluxo mais longo, colocar as interfaces relacionadas no mesmo grupo permite tratá-las como um conjunto e impede que duas delas fiquem abertas ao mesmo tempo.
+
+Pense em uma fila: uma notificação informa a posição do jogador enquanto ela muda, e outra avisa quando chega a vez dele. Se a primeira janela continuar aberta, o grupo evita que o aviso de chamada apareça por cima dela. Assim, a lógica da fila não precisa acompanhar separadamente qual dessas notificações está aberta.
+
+#### Sistema sem utilizar o Grupo de Janelas
+
+Neste exemplo, o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) aciona dois **Efeitos: Abrir Interface** na mesma pilha. Cada efeito abre uma notificação diferente, e o campo **Grupo de Janelas** fica vazio nas duas.
+
+<AccessibleVideo
+  id="notificacao-sem-grupo-de-janelas"
+  src={ExemploSemGrupoDeJanelas}
+  title="Duas notificações sem Grupo de Janelas aparecem uma sobre a outra"
+  descriptionsSrc={ExemploSemGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploSemGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Coloque duas **Interfaces Wired: Notificação** no quarto. Configure os textos de cada janela e deixe **Grupo de Janelas** vazio nas duas.
+2. No **Ativador: Habbo Clica no Mobi**, selecione a própria caixa do ativador para acionar a pilha ao clicar nela.
+3. Coloque dois **Efeitos: Abrir Interface** na pilha. No primeiro, selecione a primeira notificação; no segundo, selecione a outra.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeiro Wired Interface Notificação
+  - Abrir Interface: Segundo Wired Interface Notificação
+`} />
+  </TabItem>
+</Tabs>
+
+Ao clicar no mobi configurado no ativador, as duas notificações são abertas. A janela da frente cobre a outra; quando você a fecha, a segunda fica visível.
+
+#### Sistema utilizando o Grupo de Janelas
+
+Mantenha a mesma pilha e o mesmo PseudoWired. Agora, abra cada **Interface Wired: Notificação**, preencha **Grupo de Janelas** com `grupo1` nas duas e salve as configurações.
+
+<AccessibleVideo
+  id="notificacao-com-grupo-de-janelas"
+  src={ExemploComGrupoDeJanelas}
+  title="Duas notificações com o mesmo Grupo de Janelas aparecem uma de cada vez"
+  descriptionsSrc={ExemploComGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploComGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Mantenha as duas notificações, o ativador e os dois efeitos configurados como no exemplo anterior.
+2. Abra cada **Interface Wired: Notificação** e escreva `grupo1` no campo **Grupo de Janelas** das duas.
+3. Salve a configuração de cada interface.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeiro Wired Interface Notificação
+  - Abrir Interface: Segundo Wired Interface Notificação
+`} />
+  </TabItem>
+</Tabs>
+
+Com as interfaces no mesmo grupo, apenas uma notificação é aberta por vez. Quando os dois efeitos tentam abri-las na mesma execução, a escolha de qual aparece primeiro é aleatória.

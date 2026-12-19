@@ -3,9 +3,6 @@ title: "Efeito WIRED: Colocar Móbi Temporário"
 description: Coloque mobis temporários no quarto e escolha sua posição, altitude, deslocamentos e variáveis.
 sidebar:
   label: Colocar Móbi Temporário
-  badge:
-    text: NOVO
-    variant: note
 infobox:
   # == Infobox ==
   # hide: false # valor padrão
@@ -140,7 +137,7 @@ Esta opção define a altitude em que o novo mobi ficará no quarto. Ela não mu
   descriptionsContent={AltitudePersonalizadaDescriptionsRaw}
 />
 
-As variáveis `@height` e `@altitude` estão explicadas na página [Mobi Variável](/referencia/variaveis/wf_var_furni/#variáveis-internas-de-mobi).
+As variáveis `@height` e `@altitude` estão explicadas na página [Variáveis internas de mobi](/referencia/variaveis/internas/mobi/).
 
 ### Deslocamentos
 
@@ -168,7 +165,7 @@ No vídeo, os três deslocamentos são usados juntos: **X = 2**, **Y = 1** e **A
 
 ![Seção Gerar com variável com a caixa desmarcada e os campos Selecione uma variável e Gerar com valor desativados.](@assets/wf_act_place_furni/05-gerar-com-variavel.png)
 
-Marque **Gerar com variável** se quiser vincular uma variável ao mobi temporário no momento em que ele for colocado. Em **Selecione uma variável**, abra a lista **Buscar uma variável** para escolher uma variável de mobi. Se não houver nenhuma que você possa selecionar, crie uma com o [Wired Variável: Mobi Variável](/referencia/variaveis/wf_var_furni/).
+Marque **Gerar com variável** se quiser vincular uma variável ao mobi temporário no momento em que ele for colocado. Em **Selecione uma variável**, abra a lista **Buscar uma variável** para escolher uma variável de mobi. Se não houver nenhuma que você possa selecionar, crie uma com o [Wired Variável: Mobi](/referencia/variaveis/wf_var_furni/).
 
 Depois de escolher a variável, **Gerar com valor** fica disponível se a variável escolhida possibilitar ter seu valor alterado. Você pode digitar um valor no campo ou usar o ícone **Escolha uma variável** para abrir **Origem da variável** e obter o valor de outra variável. Veja como essa escolha funciona em [Origem da variável](/referencia/configurando-wireds/#origem-da-variável).
 
@@ -292,7 +289,7 @@ No vídeo, o Extra: Física do Movimento já está configurado com **Mover atrav
 
 ### Como reconhecer um mobi temporário
 
-Clique no mobi gerado para abrir sua caixa de informações. Ela aparece em azul e mostra **Mobi Temporário**. Outra forma de reconhecê-lo é consultar sua variável interna `@type`: o valor **2** indica um mobi temporário. Saiba mais em [Tipo do mobi](/referencia/variaveis/wf_var_furni/#tipo-do-mobi).
+Clique no mobi gerado para abrir sua caixa de informações. Ela aparece em azul e mostra **Mobi Temporário**. Outra forma de reconhecê-lo é consultar sua variável interna `@type`: o valor **2** indica um mobi temporário. Saiba mais em [Tipo do mobi](/referencia/variaveis/internas/mobi/#tipo-do-mobi).
 
 ![Caixa de informações azul de um Token Banzai Azul gerado pelo efeito, com a indicação Mobi Temporário.](@assets/wf_act_place_furni/02-mobi-temporario.png)
 
