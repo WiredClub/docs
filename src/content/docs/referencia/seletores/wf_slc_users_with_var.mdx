@@ -42,4 +42,44 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Seletor: Usuários com Variável** seleciona os usuários que possuírem a variável configurada.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a variável.
+
+![Janela do Seletor Usuários com Variável sem variável escolhida, com Selecionar por valor, os tipos de comparação e o Valor referência desativados (> marcado e valor 0) e as opções Filtrar seleção existente e Inverter desmarcadas.](@assets/wf_slc_users_with_var/01-janela-do-wired.png)
+
+### Selecione uma variável
+
+Escolha a variável na lista **Buscar uma variável**. A seção [Seleção de Variável](/referencia/configurando-wireds/#seleção-de-variável) explica essa lista.
+
+### Escolha o tipo
+
+- Selecionar por valor
+
+Sem uma variável escolhida, essa caixa e os campos abaixo dela ficam desativados. Ela vem desmarcada.
+
+Na segunda seção **Escolha o tipo**, ficam as opções de comparação:
+
+- **>** maior que
+- **≥** maior ou igual a
+- **=** igual a
+- **≤** menor ou igual a
+- **&lt;** menor que
+- **≠** diferente de
+
+A opção **>** vem marcada.
+
+### Valor referência
+
+O valor começa em **0**. O ícone **Escolha uma variável**, dentro do campo, abre a janela **Origem da variável**, explicada em [Origem da variável](/referencia/configurando-wireds/#origem-da-variável).
+
+### Opções do seletor
+
+- **Filtrar seleção existente:** o seletor deixa de adicionar novos usuários e passa a atuar como um filtro, mantendo apenas os usuários da seleção que também correspondem a ele.
+- **Inverter:** o seletor seleciona os usuários que **não** correspondem aos critérios definidos.
+
+As duas opções vêm desmarcadas. A [Visão Geral dos Seletores](/referencia/seletores/visao-geral/#combinando-múltiplos-seletores) mostra como combinar seletores com essas opções.
