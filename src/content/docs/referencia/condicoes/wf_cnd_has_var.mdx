@@ -45,4 +45,55 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Tem Variável** passa quando a variável selecionada existe.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o tipo e a variável verificada, a forma de comparar e a origem da variável. Tudo aparece direto na janela.
+
+![Janela da Condição Tem Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a condição de correspondência em Todas as variáveis correspondem e a origem da variável em Use o usuário acionador.](@assets/wf_cnd_has_var/01-janela-do-wired.png)
+
+### Selecione uma variável
+
+Os três ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/) ou [Contexto](/referencia/variaveis/wf_var_context/). Por padrão, o tipo Usuário vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
+
+### Condição de correspondência se
+
+- Todas as variáveis correspondem
+- Qualquer uma das variáveis corresponde
+
+Por padrão, a opção **Todas as variáveis correspondem** vem marcada.
+
+### Origem da variável
+
+As opções desta seção mudam conforme o tipo de variável escolhido.
+
+**Variável de mobi:**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Variável de usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+**Variável de contexto:**
+
+- Variáveis de contexto
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **NÃO tem Variável**, inverte a lógica: ela passa quando a variável selecionada não existe. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer uma das variáveis NÃO
+- Nenhuma das variáveis corresponde
+
+Por padrão, a opção **Qualquer uma das variáveis NÃO** vem marcada.
+
+![Janela da Condição NÃO tem Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a condição de correspondência em Qualquer uma das variáveis NÃO e a origem da variável em Use o usuário acionador.](@assets/wf_cnd_has_var/02-janela-da-versao-negativa.png)
