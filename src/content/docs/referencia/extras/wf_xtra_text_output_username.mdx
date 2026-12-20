@@ -42,4 +42,37 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Campo Nome de Usuário** insere o nome de um usuário em campos de texto dos Wireds.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você dá um nome ao espaço. Nos textos dos Wireds da pilha, o nome do usuário aparece onde você escrever o nome do espaço dentro de `$( )`. A seção [Campo de Texto](/referencia/configurando-wireds/#2-campo-de-texto) mostra as marcações que os campos de texto aceitam.
+
+![Janela do Texto Extra Campo Nome de Usuário com o Nome do Espaço vazio, Tipo de Espaço em Usuário único e o link Mostrar configurações avançadas.](@assets/wf_xtra_text_output_username/01-janela-do-wired.png)
+
+### Nome do Espaço
+
+O campo vem vazio. O texto abaixo dele lembra que o espaço é usado digitando `$()` no texto do Wired.
+
+### Tipo de Espaço
+
+- Usuário único
+- Múltiplos usuários
+
+A opção **Usuário único** vem marcada, e com ela o campo **Selecionar delimitador** aparece desativado.
+
+No [Efeito: Enviar Mensagem na Rede](/referencia/efeitos/wf_act_send_message/#adicionar-campo), o botão **Adicionar campo** lista os espaços criados por este Extra. O [Efeito: Enviar Dataframe na Rede](/referencia/efeitos/wf_act_send_dataframe/#mensagem-personalizada) também usa um espaço deste Extra.
+
+## Configurações avançadas
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.
+
+![Configurações avançadas do Texto Extra Campo Nome de Usuário com Selecionar usuários fonte em Use o usuário acionador.](@assets/wf_xtra_text_output_username/02-configuracoes-avancadas.png)

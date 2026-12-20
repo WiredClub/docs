@@ -42,4 +42,61 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra Variável: Utilitários de Tempo** oferece utilitários para calcular e manipular valores de tempo.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Como os outros Extras de Variável, este Extra fica junto da variável que ele modifica. A [Visão Geral das Variáveis](/referencia/variaveis/visao-geral/#relação-com-extras-de-variável) explica essa relação.
+
+Na janela, você escolhe o tipo e marca as subvariáveis que serão criadas.
+
+![Janela do Extra Variável Utilitários de Tempo com Escolha o tipo em Data de criação, as dez subvariáveis de Criar subvariáveis desmarcadas e a seção Subvariáveis avançadas recolhida.](@assets/wf_xtra_var_time_util/01-janela-do-wired.png)
+
+### Escolha o tipo
+
+- Valor
+- Data de criação
+- Data da última modificação
+
+A opção **Data de criação** vem selecionada.
+
+### Criar subvariáveis
+
+Cada opção tem uma caixa de marcação, que vem desmarcada, e um campo para o nome da subvariável, com um texto em cinza.
+
+| Opção | Texto em cinza |
+| :--- | :--- |
+| Milissegundos | `milliseconds_of_seconds` |
+| Segundo | `seconds_of_minute` |
+| Minuto | `minute_of_hour` |
+| Hora | `hour_of_day` |
+| Dia da semana | `day_of_week` |
+| Dia do mês | `day_of_month` |
+| Dia do ano | `day_of_year` |
+| Semana do ano | `week_of_year` |
+| Mês do ano | `month_of_year` |
+| Ano | `year` |
+
+Os dois primeiros nomes aparecem cortados na janela.
+
+### Subvariáveis avançadas
+
+Essa seção começa recolhida. O texto dela informa que essas subvariáveis contam desde 1970 e podem ser usadas para comparar a quantidade de unidades de tempo entre duas marcas de tempo.
+
+![Janela do Extra Variável Utilitários de Tempo com a seção Subvariáveis avançadas aberta, mostrando o texto de ajuda e as sete subvariáveis desmarcadas.](@assets/wf_xtra_var_time_util/02-subvariaveis-avancadas.png)
+
+| Opção | Texto em cinza |
+| :--- | :--- |
+| Milissegundos | `millisecond` |
+| Segundo | `second` |
+| Minuto | `minute` |
+| Hora | `hour` |
+| Dia | `day` |
+| Semana | `week` |
+| Mês | `month` |
+
+## Outros exemplos no projeto
+
+No [Extra Variável: Placar](/referencia/variaveis/wf_xtra_var_leaderboard/#exemplo-de-filtragem), este Extra fica sobre uma variável Eco de `@current_time`, com **Escolha o tipo** em **Valor** e **Dia** marcado em **Subvariáveis avançadas**. Essa configuração disponibiliza `tempo_atual.value.day`, que o placar usa para mostrar a pontuação do dia atual.

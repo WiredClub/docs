@@ -42,4 +42,34 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Campo Nome de Mobi** insere o nome de um mobi em campos de texto dos Wireds.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você dá um nome ao espaço e escolhe a fonte dos mobis. Nos textos dos Wireds da pilha, o nome do mobi aparece onde você escrever o nome do espaço dentro de `$( )`. A seção [Campo de Texto](/referencia/configurando-wireds/#2-campo-de-texto) mostra as marcações que os campos de texto aceitam.
+
+![Janela do Texto Extra Campo Nome de Mobi com o Nome do Espaço vazio, Tipo de Espaço em Mobi único e a fonte do mobi em Use o item de ativação.](@assets/wf_xtra_text_output_furni_name/01-janela-do-wired.png)
+
+### Nome do Espaço
+
+O campo vem vazio. O texto abaixo dele lembra que o espaço é usado digitando `$()` no texto do Wired.
+
+### Tipo de Espaço
+
+- Mobi único
+- Vários mobis
+
+A opção **Mobi único** vem marcada, e com ela o campo **Selecionar delimitador** aparece desativado.
+
+### Selecione a fonte do Mobi
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+A fonte começa em **Use o item de ativação**. A seção [Fonte de Usuário ou Mobi](/referencia/configurando-wireds/#fonte-de-usuário-ou-mobi) explica cada fonte.
+
+No [Efeito: Enviar Mensagem na Rede](/referencia/efeitos/wf_act_send_message/#adicionar-campo), o botão **Adicionar campo** lista os espaços criados por este Extra.
