@@ -7,10 +7,37 @@ sidebar:
 ---
 
 import WiredGrid from "@components/WiredGrid.astro";
+import { Aside } from '@astrojs/starlight/components';
 
 ## Interfaces Wired
 
-Os mobis desta categoria são identificados como **WIRED INTERFACE** no Habbo.
+Identificados como **WIRED INTERFACE**, esses mobis **abrem janelas visuais na tela** que pode exibir mensagens ou controles ao jogador, são ideais para mostrar avisos de erro, pedidos de confirmação ou interagir com o teclado por exemplo.
+
+<Aside type="note" title="Mensagem para usuários">
+Antes dessa categoria existir, a única forma de exibir textos na tela do usuário era enviando balões de fala com o [EFEITO WIRED: Mostrar mensagem](https://docs.wiredclub.com.br/referencia/efeitos/wf_act_show_message/).
+</Aside>
+
+Confira os modelos disponíveis e a função de cada um na [Lista completa](#lista-completa).
+
+## Grupo de Janelas
+
+Cada mobi **WIRED INTERFACE** possui o campo opcional **Grupo de Janelas**. Ele impede que duas ou mais interfaces do mesmo grupo fiquem abertas ao mesmo tempo na tela do jogador: se outra janela do grupo tentar abrir enquanto uma já estiver ativa, a nova é bloqueada.
+
+Para liberar a abertura de uma próxima janela do grupo, a janela atual precisa ser fechada pelo próprio jogador ou via wired de duas formas:
+
+* **[EFEITO WIRED: Fechar Interface](https://docs.wiredclub.com.br/referencia/efeitos/wf_act_close_ui/):** fecha todas as janelas de interface que você selecionou, incluindo as que pertencem ao mesmo grupo.
+* **[EFEITO WIRED: Abrir Interface](https://docs.wiredclub.com.br/referencia/efeitos/wf_act_open_ui/):** ative a opção **Fechar a janela existente** para encerrar automaticamente a interface ativa e abrir a nova no lugar.
+
+### Como configurar
+
+Informe o **mesmo nome de grupo** em todas as interfaces que devem compartilhar esse bloqueio. Você pode criar vários grupos diferentes no mesmo quarto.
+
+**Regras de nomenclatura:** Não é possível usar pontuações e espaços em branco são convertidos automaticamente em `_` (underline).
+
+### Exemplos de uso
+
+* **Evitar spam de confirmação:** Coloque janelas de confirmação críticas no grupo `confirmacao`. Se o jogador já tiver um diálogo aberto, novos gatilhos não empilham pedidos na tela até ele responder ou o wired fechar a janela.
+* **Aviso prioritário durante partida:** Use o grupo `alertas` para que um aviso importante não seja atropelado por outros enquanto o jogador não fechar a janela ou o sistema não encerrar o ciclo.
 
 ## Aviso de segurança do quarto
 
