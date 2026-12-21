@@ -42,4 +42,24 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Efeito Aleatório** ativa aleatoriamente um ou mais Efeitos da pilha.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define quantos Efeitos são escolhidos e se os efeitos das últimas execuções devem ser evitados. Este Extra escolhe quais Efeitos da pilha serão ativados e não altera diretamente o estado de um mobi. A página do [Efeito: Alterar mobi para estado aleatório](/referencia/efeitos/wf_act_toggle_to_rnd/#efeito-vs-estado) explica a diferença entre os dois.
+
+![Janela do Extra Efeito Aleatório com Selecione 1 efeitos e Evitar os efeitos das últimas 0 execuções.](@assets/wf_xtra_random/01-janela-do-wired.png)
+
+### Selecione 1 efeitos
+
+Escolha o valor nas setas ou no controle deslizante. Ele aparece no título da seção e vai de **1 a 100**.
+
+O valor começa em **1**.
+
+### Evitar os efeitos das últimas 0 execuções
+
+Escolha o valor nas setas ou no controle deslizante. Ele aparece no título da seção e vai de **0 a 100**.
+
+O valor começa em **0**.

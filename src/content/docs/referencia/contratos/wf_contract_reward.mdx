@@ -42,4 +42,24 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Contrato de Recompensa** define a recompensa entregue quando a transação é concluída. A [Visão Geral dos Contratos](/referencia/contratos/visao-geral/) explica o papel dos contratos e a relação deles com os baús.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define as recompensas e o texto do pop-up de recompensas. Use o contrato com o [Efeito: Iniciar Transação](/referencia/efeitos/wf_act_init_transaction/). Nos [registros de transação do quarto](/referencia/ferramentas-do-criador/baus/#tipos-de-transação), as transações dele aparecem com o tipo `CONTRACT_REWARD`.
+
+![Janela Contrato de Recompensa com o quadro Recompensas vazio, a caixa Pop-up de recompensas com o texto de exemplo, Mostrar pop-up por padrão marcada e a seção Categoria de lucros desativada.](@assets/wf_contract_reward/01-janela-do-wired.png)
+
+### O usuário recebe
+
+O quadro **Recompensas** tem um botão **+**.
+
+### Pop-up de recompensas
+
+A caixa vem vazia e mostra em cinza o exemplo "Parabenize ao usuário e/ou conte-os o que eles fizeram para ganhar essa recompensa". **Mostrar pop-up por padrão** vem marcado.
+
+### Categoria de lucros
+
+Essa seção começa recolhida e aparece desativada ao abrir a janela.

@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Mascote anda até o Mobi"
-description: "Ficha preliminar do mobi WIRED EFEITO: Mascote anda até o Mobi."
+description: Este efeito faz o mascote indicado andar até os mobis selecionados.
 sidebar:
   label: "Mascote anda até o Mobi"
   badge:
@@ -11,9 +11,56 @@ infobox:
   revision: 76351
   classname: wf_act_pet_move
   name: "WIRED EFEITO: Mascote anda até o Mobi"
+  description: Este efeito faz o mascote indicado andar até os mobis selecionados.
+  release_date: 2026-12-18
+  availability: No catálogo e CA
   type: Efeito
+  price: 8
 ---
 
 import Infobox from "@components/Infobox.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Mascote anda até o Mobi** faz o mascote indicado andar até os mobis selecionados.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você indica o mascote, o atraso e a fonte dos mobis. As fontes aparecem direto na janela.
+
+![Janela do Efeito Mascote anda até o Mobi com o Nome do mascote vazio, o Atraso em 0, a fonte do mobi em Use mobis escolhidos [0/20] e a origem dos mascotes em Usar o mascote indicado pelo nome.](@assets/wf_act_pet_move/01-janela-do-wired.png)
+
+### Nome do mascote
+
+Escreva o nome do mascote. O campo vem vazio.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover o mascote. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Selecione a fonte do Mobi
+
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+A fonte começa em **Use mobis escolhidos [0/20]**.
+
+### Selecione a origem dos mascotes
+
+- Usar o mascote indicado pelo nome
+- Usar usuários do seletor
+- Usar usuários do Sinal
+- Use o usuário acionador
+
+A origem começa em **Usar o mascote indicado pelo nome**.

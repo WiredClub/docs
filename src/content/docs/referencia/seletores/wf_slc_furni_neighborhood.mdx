@@ -42,4 +42,48 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Seletor: Mobis na Vizinhança** seleciona os mobis que estiverem na vizinhança dos mobis configurados.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você desenha na grade os pisos que formam a vizinhança e escolhe a referência em **Perto de**.
+
+![Janela do Seletor Mobis na Vizinhança com a grade de pisos vizinhos destacada em azul, x e y em 0, as opções Filtrar seleção existente e Inverter desmarcadas e Perto de em Use o usuário acionador.](@assets/wf_slc_furni_neighborhood/01-janela-do-wired.png)
+
+### Selecionar Pisos Vizinhos
+
+Na grade, os pisos em azul formam a vizinhança. Os botões acima da grade mudam o que um clique na grade faz:
+
+- **Botão verde (+):** acrescenta o piso clicado à vizinhança.
+- **Botão vermelho (×):** tira o piso clicado da vizinhança.
+- **Botão azul:** move o piso marcado com contorno branco. Os campos **x** e **y** também mudam.
+
+O botão no canto superior direito da seção amplia a janela e mostra uma grade maior. Clique nele de novo para voltar ao tamanho normal.
+
+Os campos **x** e **y** aceitam valores de **-64 a 64**. Os dois começam em **0**.
+
+A seção [Seleção de Vizinhança](/referencia/configurando-wireds/#seleção-de-vizinhança) também fala desse componente.
+
+### Opções do seletor
+
+- **Filtrar seleção existente:** o seletor deixa de adicionar novos mobis e passa a atuar como um filtro, mantendo apenas os mobis da seleção que também correspondem a ele.
+- **Inverter:** o seletor seleciona os mobis que **não** correspondem aos critérios definidos.
+
+As duas opções vêm desmarcadas. A [Visão Geral dos Seletores](/referencia/seletores/visao-geral/#combinando-múltiplos-seletores) mostra como combinar seletores com essas opções.
+
+### Perto de
+
+Os dois ícones ao lado do título alternam entre **Mobi** e **Usuário**. **Usuário** vem selecionado, com a fonte **Use o usuário acionador**.
+
+**Usuário:**
+
+- Use o usuário acionador
+- Usar usuários do Sinal
+
+**Mobi:**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Usar mobis do sinal

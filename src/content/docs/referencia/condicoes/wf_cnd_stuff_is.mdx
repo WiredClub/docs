@@ -46,4 +46,52 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Tipo de Mobis coincidem** passa quando os mobis comparados são os mesmos mobis escolhidos ou do mesmo tipo deles.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe os mobis que serão comparados e os mobis usados como referência. As fontes aparecem direto na janela.
+
+![Janela da Condição Tipo de Mobis coincidem com a seleção de até 20 mobis, a condição de correspondência em Todos os mobis coincidem, os mobis para combinar em Use o item de ativação e os mobis para comparar em Use mobis escolhidos [0/20].](@assets/wf_cnd_stuff_is/01-janela-do-wired.png)
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+### Condição de correspondência se
+
+- Todos os mobis coincidem
+- Qualquer um dos mobis coincide
+
+Por padrão, a opção **Todos os mobis coincidem** vem marcada.
+
+### Os mobis para combinar
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+### Mobis para comparar com
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+Nas fontes que usam mobis escolhidos, aparece um botão **Habilitar escolha de mobis** ao lado do título da seção. Clique nele para que os mobis que você clicar no quarto sejam selecionados para aquela seção. O botão aceso indica qual seção está recebendo a seleção.
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **Mobi NÃO coincide**, inverte a lógica: ela passa quando os mobis comparados não são os mobis escolhidos nem do mesmo tipo deles. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Algum dos mobis não coincide
+- Nenhum dos mobis coincide
+
+Por padrão, a opção **Algum dos mobis não coincide** vem marcada.
+
+![Janela da Condição Mobi NÃO coincide com a seleção de até 20 mobis, a condição de correspondência em Algum dos mobis não coincide, os mobis para combinar em Use o item de ativação e os mobis para comparar em Use mobis escolhidos [0/20].](@assets/wf_cnd_stuff_is/02-janela-da-versao-negativa.png)

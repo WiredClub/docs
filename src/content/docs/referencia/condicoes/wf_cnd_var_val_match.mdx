@@ -46,4 +46,64 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Valor Variável** passa quando o valor da variável selecionada coincide com o configurado.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a variável, o tipo de comparação, o valor de referência, a forma de comparar e a origem da variável. Tudo aparece direto na janela.
+
+![Janela da Condição Valor Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, o tipo > selecionado, o Valor referência em 0, a condição de correspondência em Todas as variáveis correspondem e a origem da variável em Use o usuário acionador.](@assets/wf_cnd_var_val_match/01-janela-do-wired.png)
+
+### Selecione uma variável
+
+Os quatro ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/), [Global](/referencia/variaveis/wf_var_room/) ou [Contexto](/referencia/variaveis/wf_var_context/). Por padrão, o tipo Usuário vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
+
+### Escolha o tipo
+
+- **>** maior que
+- **≥** maior ou igual a
+- **=** igual a
+- **≤** menor ou igual a
+- **&lt;** menor que
+- **≠** diferente de
+
+Por padrão, a opção **>** vem marcada.
+
+### Valor referência
+
+Por padrão, o valor é **0**. O ícone **Escolha uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
+
+### Condição de correspondência se
+
+- Todas as variáveis correspondem
+- Qualquer uma das variáveis corresponde
+
+Por padrão, a opção **Todas as variáveis correspondem** vem marcada.
+
+### Origem da variável
+
+As opções desta seção mudam conforme o tipo de variável escolhido.
+
+**Variável de mobi:**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Variável de usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+**Variável global:**
+
+- Variáveis globais
+
+**Variável de contexto:**
+
+- Variáveis de contexto

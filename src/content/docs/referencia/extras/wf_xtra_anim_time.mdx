@@ -41,5 +41,24 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside } from '@astrojs/starlight/components';
+
+O **Extra: Tempo de Animação** ajusta a duração da animação executada por Efeitos de movimento.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define o tempo da animação em milissegundos.
+
+![Janela do Extra Tempo de Animação com o campo Tempo de animação em 500 milissegundos.](@assets/wf_xtra_anim_time/01-janela-do-wired.png)
+
+### Tempo de animação (ms)
+
+Digite o valor no campo ou ajuste pelas setas e pelo controle deslizante. O valor vai de **50 a 2000**.
+
+O valor começa em **500**.
+
+<Aside type="note">
+Até o momento, este Extra não altera a duração da transição do [Efeito: Definir Visibilidade](/referencia/efeitos/wf_act_set_visibility/).
+</Aside>
