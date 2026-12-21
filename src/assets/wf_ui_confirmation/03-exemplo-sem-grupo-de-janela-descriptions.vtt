@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Dois Efeitos: Abrir Interface estão na mesma pilha. Cada um é configurado para abrir uma Interface Wired: Confirmação diferente.
+
+00:00:06.000 --> 00:00:13.500
+O Ativador: Habbo Clica no Mobi é configurado para acionar a pilha ao clicar na própria caixa Wired.
+
+00:00:13.500 --> 00:00:17.770
+Após o clique, a janela de Confirmação 2 aparece na frente da janela de Confirmação 1. Ao fechar a da frente, a outra continua aberta.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:10.000
+O campo Grupo de Janelas é preenchido com grupo3 nas duas Interfaces Wired: Confirmação.
+
+00:00:10.000 --> 00:00:19.000
+Dois Efeitos: Abrir Interface são configurados na mesma pilha. Cada um seleciona uma das janelas de confirmação.
+
+00:00:19.000 --> 00:00:24.000
+O Ativador: Habbo Clica no Mobi é configurado para acionar a pilha ao clicar na própria caixa Wired.
+
+00:00:24.000 --> 00:00:32.021
+Depois do acionamento, apenas a janela Wired Club - Janela de Confirmação 1 aparece. A janela de Confirmação 2 não se sobrepõe a ela.
