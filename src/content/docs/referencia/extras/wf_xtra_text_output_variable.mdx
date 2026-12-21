@@ -42,4 +42,69 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Campo Variável** insere o valor de uma variável em campos de texto dos Wireds.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você dá um nome ao espaço e escolhe a variável que ele mostra. Nos textos dos Wireds da pilha, o valor aparece onde você escrever o nome do espaço dentro de `$( )`. A seção [Campo de Texto](/referencia/configurando-wireds/#2-campo-de-texto) mostra as marcações que os campos de texto aceitam.
+
+![Janela do Texto Extra Campo Variável com o Nome do Espaço vazio, o tipo de variável Usuário marcado, Tipo de exibição variável em Numérica, Tipo de Espaço em Único e Origem da variável em Use o usuário acionador.](@assets/wf_xtra_text_output_variable/01-janela-do-wired.png)
+
+### Nome do Espaço
+
+O campo vem vazio. O texto abaixo dele lembra que o espaço é usado digitando `$()` no texto do Wired.
+
+### Selecione uma variável
+
+Os quatro ícones ao lado do título escolhem o tipo de variável: **Mobi**, **Usuário**, **Global** e **Contexto**. **Usuário** vem selecionado.
+
+Escolha a variável na lista **Buscar uma variável**. A seção [Seleção de Variável](/referencia/configurando-wireds/#seleção-de-variável) explica essa lista.
+
+### Tipo de exibição variável
+
+- Numérica
+- Textual
+
+A opção **Numérica** vem marcada. A opção **Textual** aparece desativada, com a nota "Em combinação com "Extra Variável: COnector de Texto"". Ela trabalha junto com o [Extra Variável: Conector de Texto](/referencia/variaveis/wf_xtra_var_text_connector/).
+
+### Tipo de Espaço
+
+- Único
+- Múltiple
+
+A segunda opção aparece com o nome **Múltiple** (erro de digitação, deveria ser "Múltiplo"). A opção **Único** vem marcada, e com ela o campo **Selecionar delimitador** aparece desativado. Com o tipo de variável **Global**, a opção **Múltiple** também aparece desativada.
+
+### Origem da variável
+
+As opções mudam conforme o tipo de variável escolhido.
+
+**Usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+**Mobi:**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Global:**
+
+- Variáveis globais
+
+**Contexto:**
+
+- Variáveis de contexto
+
+A origem começa em **Use o usuário acionador**.
+
+## Outros exemplos no projeto
+
+- No [Wired Variável: Contexto](/referencia/variaveis/wf_var_context/#mostrando-a-resposta), o Extra mostra o resultado de uma conta na mensagem.
+- No [Extra Variável: Importar](/referencia/variaveis/wf_xtra_var_import/), ele mostra o texto associado ao valor da variável, com o tipo de exibição **Textual**.
+- No [Ativador: Receber Dataframe da Rede](/referencia/ativadores/wf_trg_receive_dataframe/#exemplo-de-uso-calcular-a-próxima-rodada), ele mostra o número da próxima rodada.

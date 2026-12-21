@@ -42,4 +42,26 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Variável Extra: Conector de Texto** conecta textos e valores de uma variável para criar resultados dinâmicos.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Como os outros Extras de Variável, este Extra fica junto da variável que ele modifica. A [Visão Geral das Variáveis](/referencia/variaveis/visao-geral/#relação-com-extras-de-variável) explica essa relação.
+
+Na janela, você associa cada valor da variável a um texto.
+
+![Janela da Variável Extra Conector de Texto com a caixa Conectar texto a variável vazia, mostrando o exemplo 0=text0, 1=text1 e 2=... em cinza.](@assets/wf_xtra_var_text_connector/01-janela-do-wired.png)
+
+### Conectar texto a variável
+
+Escreva uma associação por linha, no formato `valor=texto`. A caixa vem vazia e mostra em cinza o exemplo `0=text0`, `1=text1` e `2=...`.
+
+A seção [Múltiplas Linhas](/referencia/configurando-wireds/#múltiplas-linhas) mostra uma janela deste Extra preenchida.
+
+## Outros exemplos no projeto
+
+- No [Wired Variável: Contexto](/referencia/variaveis/wf_var_context/#criando-as-variáveis), o Conector de Texto associa os sinais de uma conta a números.
+- No [Wired Variável: Eco](/referencia/variaveis/wf_var_echo/#exemplo-prático-nomes-para-as-cores-de-um-piso), ele associa as cores de um piso a nomes.
+- Os textos de um Conector podem ser levados para outros quartos com o [Extra Variável: Compartilhar](/referencia/variaveis/wf_xtra_var_share/) e o [Extra Variável: Importar](/referencia/variaveis/wf_xtra_var_import/).
