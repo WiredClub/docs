@@ -42,4 +42,31 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Captura Variável** captura um texto digitado e o armazena na variável configurada.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você dá um nome à captura e escolhe a variável que recebe o valor. No texto de entrada do Wired, a parte capturada fica onde você escrever esse nome dentro de `#( )`. A seção [Campo de Texto](/referencia/configurando-wireds/#2-campo-de-texto) mostra as marcações que os campos de texto aceitam.
+
+![Janela do Texto Extra Captura Variável com o Nome gravado vazio, nenhuma variável escolhida e Tipo de entrada variável em Numérica.](@assets/wf_xtra_text_input_variable/01-janela-do-wired.png)
+
+### Nome gravado
+
+O campo vem vazio. O texto abaixo dele lembra que o nome é usado digitando `#()` no texto do Wired.
+
+### Selecione uma variável
+
+Escolha a variável na lista **Buscar uma variável**. A seção [Seleção de Variável](/referencia/configurando-wireds/#seleção-de-variável) explica essa lista.
+
+### Tipo de entrada variável
+
+- Numérica
+- Textual
+
+A opção **Numérica** vem marcada. A opção **Textual** aparece desativada, com a nota "Em combinação com "Extra Variável: Conector de Texto"". Ela trabalha junto com o [Extra Variável: Conector de Texto](/referencia/variaveis/wf_xtra_var_text_connector/).
+
+## Outros exemplos no projeto
+
+No [Wired Variável: Contexto](/referencia/variaveis/wf_var_context/#capturando-a-conta), três Extras Captura Variável guardam as partes de uma conta digitada no chat. A parte do sinal usa a entrada **Textual**, junto com um Conector de Texto.

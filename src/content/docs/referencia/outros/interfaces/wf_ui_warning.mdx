@@ -1,16 +1,17 @@
 ---
 title: "Interface Wired: Aviso"
-description: "Ficha preliminar do mobi WIRED INTERFACE: Aviso."
+description: Configure uma janela de aviso com título, mensagem, até dois botões e um Grupo de Janelas.
 sidebar:
   label: "Aviso"
   badge:
-    text: RASCUNHO
+    text: NOVO
     variant: note
 infobox:
   title: "Aviso"
   revision: 76351
   classname: wf_ui_warning
   name: "WIRED INTERFACE: Aviso"
+  description: Permite configurar os textos e os botões de uma janela de aviso criada por jogadores.
   release_date: 2026-12-17
   availability: No catálogo e CA
   type: Interface
@@ -19,5 +20,123 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import AccessibleVideo from "@components/AccessibleVideo.astro";
+import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
+import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
+import ExemploSemGrupoDeJanelas from "@assets/wf_ui_warning/04-exemplo-sem-grupo-de-janelas.mp4";
+import ExemploSemGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_warning/04-exemplo-sem-grupo-de-janelas-descriptions.vtt?url";
+import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_warning/04-exemplo-sem-grupo-de-janelas-descriptions.vtt?raw";
+import ExemploComGrupoDeJanelas from "@assets/wf_ui_warning/05-exemplo-com-grupo-de-janelas.mp4";
+import ExemploComGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_warning/05-exemplo-com-grupo-de-janelas-descriptions.vtt?url";
+import ExemploComGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_warning/05-exemplo-com-grupo-de-janelas-descriptions.vtt?raw";
+
+A **Interface Wired: Aviso** permite preparar uma janela com título, mensagem e um botão. Se precisar, você pode acrescentar um segundo botão. Depois de configurar a janela, use o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/) para mostrá-la aos jogadores.
 
 <Infobox />
+
+Em quartos que contêm esta interface, pode aparecer o aviso **Segurança do quarto**. Veja quando ele é exibido e o que informa na [visão geral das Interfaces Wired](/referencia/outros/interfaces/visao-geral/#aviso-de-seguranca-do-quarto).
+
+## Como esse mobi funciona?
+
+Clique duas vezes na **Interface Wired: Aviso** para abrir sua janela de configuração. No **Editor de Janelas**, você altera os textos diretamente na prévia chamada **Janela criada por jogadores**. Abaixo dela, o campo **Grupo de Janelas** permite relacionar este aviso a outras interfaces.
+
+![Janela de configuração da Interface Wired: Aviso, com a prévia do aviso, o botão Continuar e o campo Grupo de Janelas.](@assets/wf_ui_warning/01-janela-do-wired.png)
+
+### Janela criada por jogadores
+
+O editor orienta você a clicar duas vezes no título, na mensagem ou no texto de um botão para editá-lo. Ao passar o mouse sobre a prévia, aparece a indicação **Clique duas vezes para editar**.
+
+![Animação da edição do título, da mensagem e do texto do botão na prévia da Interface Wired: Aviso.](@assets/wf_ui_warning/02-editando-campos.gif)
+
+Os textos iniciais e os limites de cada campo são:
+
+| Parte da janela | Texto inicial | Limite |
+| --- | --- | --- |
+| **Título** | Atenção | 80 caracteres |
+| **Mensagem** | Clique duas vezes aqui para escrever sua mensagem | 2.000 caracteres |
+| **Botão à direita** | Continuar | 40 caracteres |
+| **Segundo botão, à esquerda** | Cancelar, após ser adicionado | 40 caracteres |
+
+No canto inferior esquerdo da prévia, passe o mouse sobre o ícone **+** para ver a indicação **Adicionar um segundo botão**. Clique nele para mostrar o botão **Cancelar**. Você também pode alterar o texto desse botão com um clique duplo.
+
+Para remover o segundo botão, passe o mouse sobre ele. Um ícone **X** aparecerá no canto superior direito do botão; ao passar o mouse sobre esse ícone, você verá **Remover este botão**. Clique no **X** para retirá-lo da janela.
+
+![Animação do botão adicional sendo colocado, editado e removido na Interface Wired: Aviso.](@assets/wf_ui_warning/03-adicionando-botao-secundario.gif)
+
+### Grupo de Janelas
+
+Essa seção começa recolhida. Ao abri-la, você encontra a explicação **“Opcional: só pode haver uma janela aberta por Grupo de Janelas”** e um campo para dar nome ao grupo. O nome pode ter até **64 caracteres** e não aceita caracteres especiais, como hífen.
+
+Se você escrever `grupo2` neste aviso e em outra interface, as duas passarão a fazer parte do mesmo grupo.
+
+O grupo é útil quando um sistema usa várias janelas e não sabe qual delas o jogador ainda mantém aberta. Em uma configuração simples, na qual você conhece a interface exibida, pode fechá-la diretamente. Em um fluxo mais longo, colocar as interfaces relacionadas no mesmo grupo permite tratá-las como um conjunto e impede que duas delas fiquem abertas ao mesmo tempo.
+
+Pense em uma fila: uma notificação informa a posição do jogador enquanto ela muda, e outra avisa quando chega a vez dele. Se a primeira janela continuar aberta, o grupo evita que o aviso de chamada apareça por cima dela. Assim, a lógica da fila não precisa acompanhar separadamente qual dessas notificações está aberta.
+
+#### Sistema sem utilizar o Grupo de Janelas
+
+Neste exemplo, o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) aciona dois **Efeitos: Abrir Interface** na mesma pilha. Cada efeito abre um aviso diferente, e o campo **Grupo de Janelas** fica vazio nos dois.
+
+<AccessibleVideo
+  id="aviso-sem-grupo-de-janelas"
+  src={ExemploSemGrupoDeJanelas}
+  title="Dois avisos sem Grupo de Janelas aparecem um sobre o outro"
+  descriptionsSrc={ExemploSemGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploSemGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Coloque duas **Interfaces Wired: Aviso** no quarto. Configure os textos de cada janela e deixe **Grupo de Janelas** vazio nas duas.
+2. No **Ativador: Habbo Clica no Mobi**, selecione a própria caixa do ativador para acionar a pilha ao clicar nela.
+3. Coloque dois **Efeitos: Abrir Interface** na pilha. No primeiro, selecione o primeiro aviso; no segundo, selecione o outro.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeira Interface Wired de Aviso
+  - Abrir Interface: Segunda Interface Wired de Aviso
+`} />
+  </TabItem>
+</Tabs>
+
+Ao clicar na caixa do ativador, os dois avisos são abertos. O aviso da frente cobre o outro; quando você o fecha, o segundo fica visível.
+
+#### Sistema utilizando o Grupo de Janelas
+
+Mantenha a mesma pilha e o mesmo PseudoWired. Agora, preencha **Grupo de Janelas** com `grupo2` nas duas **Interfaces Wired: Aviso**.
+
+<AccessibleVideo
+  id="aviso-com-grupo-de-janelas"
+  src={ExemploComGrupoDeJanelas}
+  title="Dois avisos com o mesmo Grupo de Janelas aparecem um de cada vez"
+  descriptionsSrc={ExemploComGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploComGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Mantenha os dois avisos, o ativador e os dois efeitos configurados como no exemplo anterior.
+2. Abra cada **Interface Wired: Aviso** e escreva `grupo2` no campo **Grupo de Janelas** das duas.
+3. Salve a configuração de cada interface.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Primeira Interface Wired de Aviso
+  - Abrir Interface: Segunda Interface Wired de Aviso
+`} />
+  </TabItem>
+</Tabs>
+
+Com as interfaces no mesmo grupo, apenas um aviso é aberto por vez. Quando os dois efeitos tentam abri-los na mesma execução, a escolha de qual aparece primeiro é aleatória.

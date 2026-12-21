@@ -46,4 +46,52 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Estado e Posição do Mobi combinam** passa quando os mobis selecionados estão como foram salvos na condição.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você marca quais características dos mobis precisam combinar e seleciona os mobis. A condição compara os mobis com o estado em que eles estavam quando você salvou a configuração. A forma de comparar e a fonte dos mobis ficam nas configurações avançadas.
+
+![Janela da Condição Estado e Posição do Mobi combinam com os quatro critérios desmarcados, a seleção de até 20 mobis, a condição de correspondência em Todos os mobis coincidem e a fonte do mobi em Use mobis escolhidos.](@assets/wf_cnd_match_snapshot/01-janela-do-wired.png)
+
+### Selecione um critério de Mobi que precisa ser marcado
+
+- Atual estado do Mobi
+- Atual direção
+- Atual posição no Quarto
+- Altura atual
+
+Você pode marcar mais de um critério. Por padrão, nenhum vem marcado.
+
+### Selecionar Mobi
+
+Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode escolher até **20 mobis**.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os mobis coincidem
+- Qualquer um dos mobis coincide
+
+Por padrão, a opção **Todos os mobis coincidem** vem marcada.
+
+**Selecione a fonte do Mobi:**
+
+- Use mobis escolhidos
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **O estado do Mobi NÃO coincide**, inverte a lógica: ela passa quando os mobis não estão como foram salvos. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Algum dos mobis não coincide
+- Nenhum dos mobis coincide
+
+Por padrão, a opção **Algum dos mobis não coincide** vem marcada.
+
+![Janela da Condição O estado do Mobi NÃO coincide com os quatro critérios desmarcados, a seleção de até 20 mobis, a condição de correspondência em Algum dos mobis não coincide e a fonte do mobi em Use mobis escolhidos.](@assets/wf_cnd_match_snapshot/02-janela-da-versao-negativa.png)

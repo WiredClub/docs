@@ -42,4 +42,46 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Contrato de Pagamento** define o pagamento exigido para concluir uma transação Wired. A [Visão Geral dos Contratos](/referencia/contratos/visao-geral/) explica o papel dos contratos e a relação deles com os baús.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o modo de pagamento e os requisitos. Use o contrato com o [Efeito: Iniciar Transação](/referencia/efeitos/wf_act_init_transaction/). Nos [registros de transação do quarto](/referencia/ferramentas-do-criador/baus/#tipos-de-transação), as transações dele aparecem com o tipo `CONTRACT_PAYMENT`.
+
+![Janela Contrato de Pagamento com o modo Qualquer coisa (doação) marcado, o campo O que o usuário recebe vazio, os Requisitos de pagamento desativados e a seção Tipo de layout recolhida.](@assets/wf_contract_payment/01-janela-do-wired.png)
+
+### Modo de pagamento
+
+- Qualquer coisa (doação)
+- Pagamento específico
+
+A opção **Qualquer coisa (doação)** vem marcada.
+
+### O que o usuário recebe? (opcional)
+
+O campo vem vazio.
+
+### Requisitos de pagamento
+
+Essa seção fica desativada com o modo **Qualquer coisa (doação)**. O quadro **Opção de Pagamento 1** tem um botão **+**. Abaixo dele fica o botão **Adicionar outra opção de pagamento**.
+
+O botão **+** abre a janela **Adicionar elemento ao contrato**:
+
+![Janela Adicionar elemento ao contrato com o tipo Créditos marcado, a quantidade em 1 e a tabela de mobis com as colunas Nome do mobi, Código do mobi e Tipo.](@assets/wf_contract_payment/02-adicionar-elemento-ao-contrato.png)
+
+- **Tipo de elemento:** **Créditos** ou **Mobi**. **Créditos** vem marcado.
+- **Quantidade:** o valor começa em **1**.
+- **Seleção do tipo de item:** com **Créditos**, essa seção fica desativada. Ela tem o campo **Código do mobi**, que não é editável, o campo **Buscar** e uma tabela com as colunas **Nome do mobi**, **Código do mobi** e **Tipo**.
+
+### Tipo de layout
+
+Essa seção começa recolhida.
+
+- Genérico
+- Jogos
+
+A opção **Genérico** vem selecionada.
+
+![Janela Contrato de Pagamento com o modo Pagamento específico marcado, a Opção de Pagamento 1 ativa e a lista Tipo de layout aberta com Genérico e Jogos.](@assets/wf_contract_payment/03-tipo-de-layout.png)

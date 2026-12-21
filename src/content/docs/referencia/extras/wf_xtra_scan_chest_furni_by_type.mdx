@@ -42,4 +42,53 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Baú de Tipo** procura nos baús Wired os mobis dos tipos configurados e guarda a quantidade de itens encontrada em uma [variável de contexto](/referencia/variaveis/wf_var_context/).
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a variável que recebe a quantidade, os tipos de mobis e os baús.
+
+![Janela do Extra Baú de Tipo com as informações de uso abertas, nenhuma variável escolhida, as Opções de Escaneamento recolhidas, os tipos de mobis em Use o item de ativação e os baús em Use mobis escolhidos [0/20].](@assets/wf_xtra_scan_chest_furni_by_type/01-janela-do-wired.png)
+
+### Informações de uso
+
+O texto desta seção informa que o Extra escaneia baús Wired em busca de certos tipos de mobis e armazena a quantidade de itens disponíveis dentro de uma variável de contexto escolhida.
+
+### Selecione uma variável
+
+Escolha a variável na lista **Buscar uma variável**. A seção [Seleção de Variável](/referencia/configurando-wireds/#seleção-de-variável) explica essa lista.
+
+### Opções de Escaneamento
+
+Essa seção começa recolhida.
+
+- Escanear todos os itens no Baú
+- Escanear apenas itens pré-visualizados
+
+A opção **Escanear todos os itens no Baú** vem marcada.
+
+![Janela do Extra Baú de Tipo com as Opções de Escaneamento abertas e Escanear todos os itens no Baú marcada.](@assets/wf_xtra_scan_chest_furni_by_type/02-opcoes-de-escaneamento.png)
+
+### Tipos de Mobis para checar
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+A fonte começa em **Use o item de ativação**.
+
+### Baús
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+A fonte começa em **Use mobis escolhidos [0/20]**.
+
+Nas fontes que usam mobis escolhidos, aparece um botão **Habilitar escolha de mobis** ao lado do título da seção. Clique nele para que os mobis que você clicar no quarto sejam selecionados para aquela seção. O botão aceso indica qual seção está recebendo a seleção.

@@ -42,4 +42,56 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Contrato Customizável** pode atuar como contrato de Pagamento, Troca ou Recompensa, dependendo da configuração. A [Visão Geral dos Contratos](/referencia/contratos/visao-geral/#contrato-customizável) explica como ele se diferencia dos contratos tradicionais.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você ativa o pagamento, a recompensa ou os dois e define o tipo e a quantidade de cada um. Nos [registros de transação do quarto](/referencia/ferramentas-do-criador/baus/#tipos-de-transação), as transações deste Extra aparecem com o tipo `CONTRACT_TRADE`.
+
+![Janela do Extra Contrato Customizável com o Alerta de uso aberto, as seções Pagamento e Recompensa recolhidas e o link Mostrar configurações avançadas.](@assets/wf_xtra_custom_contract/01-janela-do-wired.png)
+
+### Alerta de uso
+
+O aviso da janela explica que este contrato pode atuar como contrato de Pagamento, Troca ou Recompensa, dependendo da configuração, e que seus mobis e quantidades podem ser configurados com elementos Wired, como Variáveis e Seletores. O aviso também diz que esta é uma caixa Wired avançada, que só deve ser usada se você realmente sabe o que está fazendo, e pede para testar todos os casos secundários da configuração.
+
+### Pagamento
+
+Essa seção começa recolhida. **Ativar pagamento** vem desmarcado. Marque essa caixa para liberar os campos abaixo.
+
+- **Tipo de elemento:** **Créditos** ou **Mobi**. **Créditos** vem marcado.
+- **Quantidade selecionada:** o valor começa em **1**. O ícone **Escolha uma variável**, dentro do campo, abre a janela **Origem da variável**, explicada em [Origem da variável](/referencia/configurando-wireds/#origem-da-variável).
+
+![Janela do Extra Contrato Customizável com Ativar pagamento marcada, o tipo de elemento Mobi e a quantidade em 1.](@assets/wf_xtra_custom_contract/02-pagamento-com-mobi.png)
+
+### Recompensa
+
+Essa seção começa recolhida. **Ativar recompensa** vem desmarcado. Marque essa caixa para liberar os campos abaixo.
+
+- **Tipo de elemento:** **Créditos** ou **Mobi**. **Créditos** vem marcado.
+- **Quantidade selecionada:** o valor começa em **1**. O ícone **Escolha uma variável**, dentro do campo, abre a janela **Origem da variável**, explicada em [Origem da variável](/referencia/configurando-wireds/#origem-da-variável).
+
+## Configurações avançadas
+
+Com o tipo de elemento **Mobi**, aparecem as fontes dos mobis de cada seção.
+
+**Fonte dos mobis (pagamento)**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Fonte dos mobis (recompensas)**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+As duas fontes começam em **Use o item de ativação**.
+
+![Configurações avançadas do Extra Contrato Customizável com Fonte dos mobis (pagamento) e Fonte dos mobis (recompensas) em Use o item de ativação.](@assets/wf_xtra_custom_contract/03-configuracoes-avancadas.png)

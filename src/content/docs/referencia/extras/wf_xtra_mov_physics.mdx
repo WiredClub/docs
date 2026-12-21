@@ -42,4 +42,58 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Extra: Física do Movimento** ajuda a manter a altura de um mobi ou a fazer com que ele atravesse outros mobis ou usuários enquanto está em movimento.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você marca as opções de física. As fontes de mobis e de usuários ficam nas configurações avançadas.
+
+![Janela do Extra Física do Movimento com Manter a altura do mobi marcada, as outras três opções desmarcadas e o link Mostrar configurações avançadas.](@assets/wf_xtra_mov_physics/01-janela-do-wired.png)
+
+### Selecione as opções
+
+- Manter a altura do mobi
+- Mover através dos mobis
+- Mover através dos Habbos
+- Está bloqueado por mobis
+
+Só **Manter a altura do mobi** vem marcado.
+
+## Configurações avançadas
+
+**Mover através dos mobis:**
+
+- Todos os mobis do quarto
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Bloqueado por mobis:**
+
+- Todos os mobis do quarto
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+**Mover através dos usuários:**
+
+- Todos os usuários no quarto
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+As fontes de mobis começam em **Todos os mobis do quarto** e a fonte de usuários em **Todos os usuários no quarto**. A seção [Fonte de Usuário ou Mobi](/referencia/configurando-wireds/#fonte-de-usuário-ou-mobi) explica cada fonte.
+
+![Configurações avançadas do Extra Física do Movimento com Mover através dos mobis e Bloqueado por mobis em Todos os mobis do quarto e Mover através dos usuários em Todos os usuários no quarto.](@assets/wf_xtra_mov_physics/02-configuracoes-avancadas.png)
+
+## Outros exemplos no projeto
+
+- No [Efeito: Mover Móbis em Grupo](/referencia/efeitos/wf_act_move_furni_as_group/#exemplo-de-uso-mover-mobis-selecionados-pelo-tipo), o Extra é usado com **Manter a altura do mobi** e **Mover através dos mobis**.
+- No [Efeito: Colocar Móbi Temporário](/referencia/efeitos/wf_act_place_furni/#falha-ao-colocar-um-mobi), **Mover através dos mobis** contorna a falha quando o destino está ocupado.
+- No [Extra: Movimento Curva](/referencia/extras/wf_xtra_mov_curve/#exemplo-com-usuários), ele é usado com **Manter a altura do mobi** e **Mover através dos Habbos**.

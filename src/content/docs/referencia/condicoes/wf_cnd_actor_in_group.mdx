@@ -46,4 +46,45 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Membro do Grupo** passa quando o usuário é membro do grupo escolhido.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe qual grupo a condição verifica. Os usuários verificados e a forma de comparar ficam nas configurações avançadas.
+
+![Janela da Condição Membro do Grupo com Grupo atual selecionado, a lista de grupos desativada, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_actor_in_group/01-janela-do-wired.png)
+
+### Escolha o grupo
+
+- **Grupo atual:** o grupo do quarto onde a condição está.
+- **Selecionar da lista:** ativa a lista **Selecione o grupo**, que mostra os grupos dos quais você faz parte.
+
+Por padrão, a opção **Grupo atual** vem marcada.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **NÃO é membro de grupo**, inverte a lógica: ela passa quando o usuário não é membro do grupo escolhido. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não
+- Nenhum dos usuários coincide
+
+Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+
+![Janela da Condição NÃO é membro de grupo com Grupo atual selecionado, a condição de correspondência em Qualquer um dos usuários não e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_actor_in_group/02-janela-da-versao-negativa.png)

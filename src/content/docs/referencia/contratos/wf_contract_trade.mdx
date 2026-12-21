@@ -42,4 +42,20 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+O **Contrato de Troca** define os itens envolvidos em uma transação de troca. A [Visão Geral dos Contratos](/referencia/contratos/visao-geral/) explica o papel dos contratos e a relação deles com os baús.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+A janela deste contrato aparece com o título **Contrato de Negociação**. Nela, você define os requisitos de pagamento e o que o usuário recebe. Use o contrato com o [Efeito: Iniciar Transação](/referencia/efeitos/wf_act_init_transaction/). Nos [registros de transação do quarto](/referencia/ferramentas-do-criador/baus/#tipos-de-transação), as transações dele aparecem com o tipo `CONTRACT_TRADE`.
+
+![Janela Contrato de Negociação com o quadro Opção de Pagamento 1 em Requisitos de pagamento, o botão Adicionar outra opção de pagamento e o quadro Recompensas em O usuário recebe.](@assets/wf_contract_trade/01-janela-do-wired.png)
+
+### Requisitos de pagamento
+
+O quadro **Opção de Pagamento 1** tem um botão **+**. Abaixo dele fica o botão **Adicionar outra opção de pagamento**.
+
+### O usuário recebe
+
+O quadro **Recompensas** tem um botão **+**.

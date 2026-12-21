@@ -1,6 +1,6 @@
 ---
 title: "Extra Wired Global: Item do Menu de Contexto"
-description: "Ficha preliminar do mobi WIRED EXTRA GLOBAL: Item do Menu de Contexto."
+description: Este Extra configura um botão do menu de contexto, com ID e texto próprios.
 sidebar:
   label: "Item do Menu de Contexto"
   badge:
@@ -11,9 +11,73 @@ infobox:
   revision: 76351
   classname: wf_xtra_context_menu_item
   name: "WIRED EXTRA GLOBAL: Item do Menu de Contexto"
+  description: Este Extra configura um botão do menu de contexto, com ID e texto próprios.
+  release_date: 2026-12-18
+  availability: No catálogo e CA
   type: Extra
+  price: 8
 ---
 
 import Infobox from "@components/Infobox.astro";
 
+O **Extra: Item do Menu de Contexto** configura um botão do menu de contexto, com ID e texto próprios.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você define o botão, as restrições de usuários e as condições de visibilidade e de habilitação.
+
+![Janela do Extra Item do Menu de Contexto com o ícone Usuário marcado, os campos ID do botão e Texto do botão vazios, Usuário, Mascote e Bot marcados em Restrições de usuários e as seções Condição de visibilidade e Condição de habilitação em 0/3.](@assets/wf_xtra_context_menu_item/01-janela-do-wired.png)
+
+Os dois ícones ao lado do título são **Mobi** e **Usuário**. **Usuário** vem selecionado.
+
+### ID do botão
+
+O campo vem vazio.
+
+### Texto do botão
+
+O campo vem vazio.
+
+### Restrições de usuários
+
+Cada linha tem uma caixa de marcação. **Usuário**, **Mascote** e **Bot** vêm marcados.
+
+A lista de **Usuário** tem as opções:
+
+- Todos
+- Usuários da mesma equipe
+- Usuários de outras equipes
+- Todos menos eu
+- Somente eu
+
+A opção **Todos** vem selecionada.
+
+![Lista de Usuário aberta em Restrições de usuários, com Todos selecionado.](@assets/wf_xtra_context_menu_item/02-lista-usuario.png)
+
+A lista de **Mascote** tem as opções:
+
+- Todos os mascotes
+- Meus mascotes
+- Mascotes que não são meus
+
+A opção **Todos os mascotes** vem selecionada.
+
+![Lista de Mascote aberta em Restrições de usuários, com Todos os mascotes selecionado.](@assets/wf_xtra_context_menu_item/03-lista-mascote.png)
+
+### Condição de visibilidade
+
+Você pode adicionar até **3** condições. Sem nenhuma, a seção mostra **Sempre mostrar dentro das restrições selecionadas**. O botão **Adicionar condição** abre a janela **Condição de visibilidade**:
+
+![Janela Condição de visibilidade com o ícone Usuário marcado, a lista Buscar uma variável, a fonte em Use o usuário acionador e a comparação em existe.](@assets/wf_xtra_context_menu_item/04-condicao-de-visibilidade.png)
+
+- Em **Variável**, os dois ícones são **Global** e **Usuário**, com **Usuário** já selecionado. A variável é escolhida na lista **Buscar uma variável**.
+- As setas alternam entre **Use o usuário acionador**, o padrão, e **O usuário clicado**.
+- A última lista tem as opções **existe** (padrão), **não existe** e **existe e o valor corresponde**.
+
+Com uma condição adicionada, a seção passa a mostrar **Todas as condições devem ser atendidas** e os botões **Editar condição** e **X**.
+
+### Condição de habilitação
+
+Você pode adicionar até **3** condições. Sem nenhuma, a seção mostra **Sempre habilitado quando visível**, com o botão **Adicionar condição**.

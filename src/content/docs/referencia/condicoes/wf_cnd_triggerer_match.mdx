@@ -45,4 +45,60 @@ infobox:
 
 import Infobox from "@components/Infobox.astro"
 
+A **Condição: Ativador coincide** passa quando o usuário verificado é do tipo e do nome configurados.
+
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o tipo de usuário e se qualquer um serve ou só um nome específico. A forma de comparar e os usuários comparados ficam nas configurações avançadas.
+
+![Janela da Condição Ativador coincide com Habbo e Qualquer Habbo selecionados, a condição de correspondência em Todos os usuários coincidem, os usuários a coincidir em Use o usuário acionador e os usuários para comparar em Use o Habbo especificado pelo nome.](@assets/wf_cnd_triggerer_match/01-janela-do-wired.png)
+
+### Tipo de Usuário
+
+- Habbo
+- Mascote
+- Bot
+
+Por padrão, a opção **Habbo** vem marcada.
+
+### Selecione o nome do ativador
+
+- Qualquer Habbo
+- Especificar Habbo
+
+Por padrão, a opção **Qualquer Habbo** vem marcada. Com **Especificar Habbo**, digite o nome no campo abaixo. Mesmo com **Mascote** ou **Bot** marcado, as opções continuam com os nomes **Qualquer Habbo** e **Especificar Habbo**.
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+
+**Os usuários a coincidir:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+**Usuários para comparar com:**
+
+- Use o Habbo especificado pelo nome
+- Usar usuários do seletor
+- Usar usuários do Sinal
+- Use o usuário acionador
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **Ativador NÃO coincide**, inverte a lógica: ela passa quando o usuário verificado não é do tipo ou do nome configurados. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não
+- Nenhum dos usuários coincide
+
+Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+
+![Janela da Condição Ativador NÃO coincide com Habbo e Qualquer Habbo selecionados, a condição de correspondência em Qualquer um dos usuários não, os usuários a coincidir em Use o usuário acionador e os usuários para comparar em Use o Habbo especificado pelo nome.](@assets/wf_cnd_triggerer_match/02-janela-da-versao-negativa.png)
