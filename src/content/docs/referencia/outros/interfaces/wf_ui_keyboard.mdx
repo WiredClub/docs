@@ -1,16 +1,17 @@
 ---
 title: "Interface Wired: Teclado"
-description: "Ficha preliminar do mobi WIRED INTERFACE: Teclado."
+description: Configure as teclas de uma interface Wired para receber comandos do teclado dos jogadores.
 sidebar:
   label: "Teclado"
   badge:
-    text: RASCUNHO
+    text: NOVO
     variant: note
 infobox:
   title: "Teclado"
   revision: 76351
   classname: wf_ui_keyboard
   name: "WIRED INTERFACE: Teclado"
+  description: Permite escolher as teclas que o usuário poderá pressionar em uma janela aberta por Wired.
   release_date: 2026-12-17
   availability: No catálogo e CA
   type: Interface
@@ -19,5 +20,237 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import AccessibleVideo from "@components/AccessibleVideo.astro";
+import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
+import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
+import JanelaDoWired from "@assets/wf_ui_keyboard/01-janela-do-wired.png";
+import ExemploGirarUsuario from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario.mp4";
+import ExemploGirarUsuarioDescriptionsUrl from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario-descriptions.vtt?url";
+import ExemploGirarUsuarioDescriptionsRaw from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario-descriptions.vtt?raw";
+import ExemploSemGrupoDeJanelas from "@assets/wf_ui_keyboard/08-sem-janela-de-grupos.mp4";
+import ExemploSemGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_keyboard/08-sem-janela-de-grupos-descriptions.vtt?url";
+import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_keyboard/08-sem-janela-de-grupos-descriptions.vtt?raw";
+import ExemploComGrupoDeJanelas from "@assets/wf_ui_keyboard/09-com-janela-de-grupos.mp4";
+import ExemploComGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_keyboard/09-com-janela-de-grupos-descriptions.vtt?url";
+import ExemploComGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_keyboard/09-com-janela-de-grupos-descriptions.vtt?raw";
+import ExemploRepetirAtivacao from "@assets/wf_ui_keyboard/10-exemplo-repetir-a-ativacao-enquanto-pressionada.mp4";
+import ExemploRepetirAtivacaoDescriptionsUrl from "@assets/wf_ui_keyboard/10-exemplo-repetir-a-ativacao-enquanto-pressionada-descriptions.vtt?url";
+import ExemploRepetirAtivacaoDescriptionsRaw from "@assets/wf_ui_keyboard/10-exemplo-repetir-a-ativacao-enquanto-pressionada-descriptions.vtt?raw";
+
+A **Interface Wired: Teclado** mostra uma janela com as teclas que você escolher. Ao pressionar uma delas, o usuário pode acionar o [Ativador: Entrada de Interface Recebida](/referencia/ativadores/wf_trg_ui_input/) e executar uma pilha Wired.
 
 <Infobox />
+
+## Como esse mobi funciona?
+
+Clique duas vezes na **Interface Wired: Teclado** para abrir sua janela de configuração. No **Editor de Janelas**, você escolhe quais teclas aparecerão para o usuário. Depois, use o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/) para mostrar o teclado no quarto.
+
+<img
+  src={JanelaDoWired.src}
+  alt="Janela de configuração da Interface Wired: Teclado com o campo Título, as teclas disponíveis, duas opções marcadas e o Grupo de Janelas."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Título
+
+Escreva no campo **Título** o nome que aparecerá na janela aberta para o usuário. O limite é de **80 caracteres**.
+
+Se você deixar o campo vazio, a janela mostrará o título padrão **Controles do teclado**.
+
+![Interface Wired: Teclado aberta com o título padrão Controles do teclado e as teclas disponíveis para o usuário.](@assets/wf_ui_keyboard/05-janela-controles-do-teclado.png)
+
+### Teclas disponíveis
+
+O editor mostra letras, números, setas, **Espaço** e **Enter**. As teclas **W**, **A**, **S**, **D**, **Espaço** e as quatro setas vêm selecionadas. As teclas selecionadas aparecem com fundo azul; as demais, com fundo cinza claro. Clique em uma tecla para alterar sua seleção.
+
+A letra **T** não pode ser selecionada: ela é reservada para levar o foco à barra de bate-papo, até que a tecla **Enter** seja pressionada.
+
+Ao passar o mouse sobre uma tecla, você vê sua referência. Por exemplo, o número **1** corresponde a `keyboard.key_1`, a letra **Q** a `keyboard.key_q`, a seta para cima a `keyboard.key_up` e **Enter** a `keyboard.key_enter`. Para reagir a um comando em uma pilha, escolha a entrada correspondente no **Ativador: Entrada de Interface Recebida**.
+
+![Animação da edição do título, da seleção de teclas e das opções de associação e repetição da Interface Wired: Teclado.](@assets/wf_ui_keyboard/03-selecionando-teclas.gif)
+
+É necessário manter pelo menos uma tecla compatível selecionada. Se você tentar salvar sem nenhuma, aparecerá o aviso **“Selecione pelo menos uma tecla compatível, sem repetições.”**
+
+![Aviso Falha ao atualizar com a mensagem para selecionar pelo menos uma tecla compatível, sem repetições.](@assets/wf_ui_keyboard/02-janela-falha-ao-atualizar.png)
+
+### Associar as teclas WASD às teclas de seta
+
+Esta opção vem marcada. Com ela, as entradas de **W**, **A**, **S** e **D** são registradas como toques nas setas correspondentes. O usuário pode remapear essas teclas localmente em **Mais configurações** do Habbo.
+
+Para ajustar o mapeamento, abra o menu de configurações do Habbo, entre em **Outras configurações** e escolha o **Layout do teclado**. As opções mostradas são **QWERTY (padrão)**, **AZERTY** e **QWERTZ**.
+
+![Animação do menu de configurações do Habbo: a opção Outras configurações abre Mais Configurações, onde o campo Layout do teclado oferece QWERTY, AZERTY e QWERTZ.](@assets/wf_ui_keyboard/06-opcao-mais-configuracoes.gif)
+
+Ao desmarcá-la, a seleção conjunta de **W**, **A**, **S**, **D** e das setas é desfeita. As letras deixam de ficar associadas às setas, e você pode selecionar cada tecla separadamente.
+
+### Repetir a ativação enquanto pressionada
+
+Esta opção também vem marcada. Enquanto o usuário mantiver uma tecla pressionada, a entrada será ativada repetidamente. Se você a desmarcar, haverá uma ativação por toque, mesmo que a tecla continue pressionada.
+
+No vídeo, observe o que acontece quando o jogador mantém uma das setas pressionada. Com a opção marcada, o Habbo continua girando no mesmo piso. Com a opção desmarcada, ele gira uma vez e só volta a girar quando o jogador pressiona a tecla novamente.
+
+<AccessibleVideo
+  id="teclado-repetir-ativacao"
+  src={ExemploRepetirAtivacao}
+  title="Rotação do Habbo com a repetição da ativação ligada e desligada"
+  descriptionsSrc={ExemploRepetirAtivacaoDescriptionsUrl}
+  descriptionsContent={ExemploRepetirAtivacaoDescriptionsRaw}
+/>
+
+Você encontra a configuração das quatro pilhas e o PseudoWired do sistema no tópico [Exemplo de uso: girar o usuário com as setas](#exemplo-de-uso-girar-o-usuário-com-as-setas).
+
+### Grupo de Janelas
+
+A seção começa recolhida. Ao abri-la, você encontra a explicação **“Opcional: só pode haver uma janela aberta por Grupo de Janelas”** e um campo para dar nome ao grupo. O nome pode ter até **64 caracteres** e não aceita caracteres especiais, como hífen.
+
+Se você escrever `grupo4` em dois mobis **Interface Wired: Teclado**, os dois passarão a fazer parte do mesmo grupo. Isso é útil quando um sistema oferece controles diferentes e você não sabe qual janela o jogador ainda mantém aberta. O grupo permite tratar essas interfaces como um conjunto, sem precisar verificar cada uma separadamente antes de abrir outra.
+
+Nos vídeos a seguir, um teclado controla a rotação do usuário e outro, a altitude. O mesmo clique aciona dois **Efeitos: Abrir Interface**, um para cada teclado. A diferença entre os exemplos está apenas no campo **Grupo de Janelas**.
+
+#### Sistema sem utilizar o Grupo de Janelas
+
+Com o campo vazio nos dois teclados, ambos podem ficar abertos para o jogador ao mesmo tempo.
+
+<AccessibleVideo
+  id="teclados-sem-grupo-de-janelas"
+  src={ExemploSemGrupoDeJanelas}
+  title="Dois teclados Wired são abertos juntos sem Grupo de Janelas"
+  descriptionsSrc={ExemploSemGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploSemGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Configure duas **Interfaces Wired: Teclado** com títulos e teclas diferentes. Deixe o campo **Grupo de Janelas** vazio nas duas.
+2. No **Ativador: Habbo Clica no Mobi**, selecione o mobi que o jogador deverá clicar.
+3. Na mesma pilha, coloque dois **Efeitos: Abrir Interface**. Configure um para abrir o teclado de rotação e o outro para abrir o teclado de altitude. Em ambos, deixe **Fechar a janela existente** desmarcado e escolha **Use o usuário acionador** como fonte.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Interface Wired Teclado
+  - Abrir Interface: Interface Wired Teclado
+`} />
+  </TabItem>
+</Tabs>
+
+Ao clicar no mobi, o jogador vê as duas janelas de teclado abertas.
+
+#### Sistema utilizando o Grupo de Janelas
+
+Mantenha a mesma pilha e o mesmo PseudoWired. Agora, preencha **Grupo de Janelas** com `grupo4` nos dois teclados e salve as configurações.
+
+<AccessibleVideo
+  id="teclados-com-grupo-de-janelas"
+  src={ExemploComGrupoDeJanelas}
+  title="Apenas um dos dois teclados Wired do mesmo Grupo de Janelas permanece aberto"
+  descriptionsSrc={ExemploComGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploComGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Mantenha os dois teclados, o ativador e os dois efeitos configurados como no exemplo anterior.
+2. Abra cada **Interface Wired: Teclado** e escreva `grupo4` no campo **Grupo de Janelas** das duas.
+3. Salve a configuração de cada interface.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Interface Wired Teclado
+  - Abrir Interface: Interface Wired Teclado
+`} />
+  </TabItem>
+</Tabs>
+
+Como os dois teclados pertencem ao mesmo grupo, apenas uma das janelas fica aberta. Quando os dois efeitos tentam abri-las na mesma execução, a escolha de qual aparece é aleatória.
+
+### Janela mostrada ao usuário
+
+Quando a interface é aberta, o usuário vê apenas as teclas que você selecionou. No canto onde outras janelas costumam ter um **X** para fechar, o Teclado tem um botão de transparência: um clique reduz a opacidade da janela, e outro a restaura. Para fechar a janela por Wired, use o [Efeito: Fechar Interface](/referencia/efeitos/wf_act_close_ui/).
+
+![Animação da Interface Wired: Teclado alternando entre a aparência normal e a aparência mais transparente ao clicar no botão do canto superior direito.](@assets/wf_ui_keyboard/07-exemplo-alternando-transparencia.gif)
+
+## Exemplo de uso: girar o usuário com as setas
+
+Neste sistema, o jogador clica na própria **Interface Wired: Teclado** para abrir ou fechar a janela **Girar Usuário**. Com ela aberta, as setas para a direita e para a esquerda giram o personagem sem movê-lo de piso.
+
+<AccessibleVideo
+  id="teclado-girar-usuario"
+  src={ExemploGirarUsuario}
+  title="Sistema Wired que abre um teclado e gira o usuário com as setas para a direita e para a esquerda"
+  descriptionsSrc={ExemploGirarUsuarioDescriptionsUrl}
+  descriptionsContent={ExemploGirarUsuarioDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Na **Interface Wired: Teclado**, escreva **Girar Usuário** em **Título**, mantenha selecionadas as setas para a direita e para a esquerda e salve.
+2. Monte uma pilha com **Habbo Clica no Mobi**, **A Interface está aberta** e **Fechar Interface**. Selecione a própria **Interface Wired: Teclado** no ativador, na condição e no efeito. No efeito, escolha **Use o usuário acionador** para fechar a janela de quem clicou.
+3. Monte outra pilha com **Habbo Clica no Mobi**, **Interface NÃO está Aberta** e **Abrir Interface**. Selecione a mesma interface nos três Wireds e escolha **Use o usuário acionador** no efeito. Assim, o clique abre a janela apenas quando ela ainda não está aberta para esse usuário.
+4. Em uma terceira pilha, configure **Entrada de Interface Recebida** com `keyboard > key_right` e selecione a **Interface Wired: Teclado**. No efeito **Move e Gira Usuário**, escolha **Nenhum movimento** e **Girar usuário: sentido anti-horário**.
+5. Repita a pilha anterior para `keyboard > key_left`, mas escolha **Girar usuário: sentido horário** no efeito. Nas duas pilhas de rotação, escolha **Use o usuário acionador** como fonte.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <p>Primeira pilha: fechar o teclado aberto</p>
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Wired Interface Teclado
+
+SE
+  - A Interface está aberta: Wired Interface Teclado
+
+ENTÃO
+  - Fechar Interface: Wired Interface Teclado
+`} />
+    <p>Segunda pilha: abrir o teclado fechado</p>
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Wired Interface Teclado
+
+SE
+  - Interface NÃO está Aberta: Wired Interface Teclado
+
+ENTÃO
+  - Abrir Interface: Wired Interface Teclado
+`} />
+    <p>Terceira pilha: seta para a direita</p>
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Entrada de Interface Recebida:
+    keyboard > key_right
+    Wired Interface Teclado
+
+ENTÃO
+  - Move e Gira Usuário:
+    Mover usuário: Nenhum movimento
+    Girar usuário: sentido anti-horário
+`} />
+    <p>Quarta pilha: seta para a esquerda</p>
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Entrada de Interface Recebida:
+    keyboard > key_left
+    Wired Interface Teclado
+
+ENTÃO
+  - Move e Gira Usuário:
+    Mover usuário: Nenhum movimento
+    Girar usuário: sentido horário
+`} />
+  </TabItem>
+</Tabs>
+
+Com o teclado aberto, cada toque em uma das duas setas aciona sua pilha de rotação. O botão de transparência permite deixar a janela menos visível enquanto o jogador usa os comandos.
