@@ -1,0 +1,20 @@
+---
+import { t } from "@utils/wiredTexts";
+
+interface Props {
+	/** Primeira linha do título, como "EFEITO WIRED". */
+	kind: string;
+	name: string;
+}
+
+const { kind, name } = Astro.props;
+---
+
+<div class="ww-header">
+	{/* No jogo, este botão abre o menu da janela. Aqui ele é só parte do desenho. */}
+	<span class="ww-button ww-header-menu" aria-hidden="true"><i class="ww-icon ww-icon--menu"></i></span>
+	<span class="ww-header-title">{t("wiredfurni.title")}</span>
+	<button type="button" class="ww-button ww-header-close" data-reset aria-label={t("wiredfurni.params.menu.close")}><i class="ww-icon ww-icon--close"></i></button>
+	<strong class="ww-kind">{kind}</strong>
+	<span class="ww-name">{name}</span>
+</div>

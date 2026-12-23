@@ -1,0 +1,16 @@
+---
+import { t } from "@utils/wiredTexts";
+
+interface Props {
+	option: string;
+	/** Caixa logo abaixo de outro campo, na mesma seção. */
+	inline?: boolean;
+}
+
+const { option, inline } = Astro.props;
+---
+
+<label class:list={["ww-check", { "ww-check--row": inline }]}>
+	<input type="checkbox" data-check />
+	<span>{t(option)}</span>
+</label>

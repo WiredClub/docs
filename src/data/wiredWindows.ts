@@ -68,6 +68,9 @@ export type WiredSection =
 	| { kind: "advanced"; sections: SourceSection[] }
 	| SourceSection;
 
+/** Dados de um tipo de seção, como `SectionOf<"choice">`. */
+export type SectionOf<K extends WiredSection["kind"]> = Extract<WiredSection, { kind: K }>;
+
 export interface WiredWindowDefinition {
 	/** Primeira linha do título da janela, como aparece no jogo. */
 	kind: string;
