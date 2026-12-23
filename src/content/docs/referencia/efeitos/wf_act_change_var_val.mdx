@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import Atraso from "@assets/wf_act/02-atraso.gif"
 
 O **Efeito: Mudar Valor Variável** altera o valor de uma variável selecionada.
@@ -55,7 +56,7 @@ O **Efeito: Mudar Valor Variável** altera o valor de uma variável selecionada.
 
 Na janela, você escolhe a variável, a operação, o valor usado na operação e de onde vem a variável que será alterada.
 
-![Janela do Efeito Mudar Valor Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a operação Atribuir, o Valor referência em 0, o Atraso em 0 e a variável de destino em Use o usuário acionador.](@assets/wf_act_change_var_val/01-janela-do-wired.png)
+<WiredWindow label="Janela do Efeito Mudar Valor Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a operação Atribuir, o Valor referência em 0, o Atraso em 0 e a variável de destino em Use o usuário acionador." />
 
 ### Selecione uma variável
 
@@ -133,8 +134,12 @@ As opções desta seção mudam conforme o tipo de variável escolhido.
 - Usar usuários do seletor
 - Usar usuários do Sinal
 
-**Variável global ou de contexto:**
+**Variável global:**
 
 - Variáveis globais
+
+**Variável de contexto:**
+
+- Variáveis de contexto
 
 Nas fontes que usam mobis escolhidos, aparece um botão **Habilitar escolha de mobis** ao lado do título da seção. Clique nele para que os mobis que você clicar no quarto sejam selecionados para aquela seção. O botão aceso indica qual seção está recebendo a seleção.

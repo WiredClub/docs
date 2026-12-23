@@ -44,6 +44,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import Atraso from "@assets/wf_act/02-atraso.gif";
 
 O **Efeito: Mandar Sinal** envia um sinal para antenas configuradas para recebê-lo. O sinal ativa as pilhas que usam o [Ativador: Recebe Sinal](/referencia/ativadores/wf_trg_recv_signal/) nessas antenas e pode levar junto mobis e usuários.
@@ -54,7 +55,7 @@ O **Efeito: Mandar Sinal** envia um sinal para antenas configuradas para recebê
 
 Na janela, você escolhe as antenas que vão receber o sinal e, nas configurações avançadas, quais mobis e usuários vão junto com ele.
 
-![Janela do Efeito Mandar Sinal com as duas opções de sinal desmarcadas, a seleção de até 20 mobis, o Atraso em 0, as antenas em Use mobis escolhidos [0/20], os mobis para enviar em Usar mobis do seletor e os Habbos para enviar em Usar usuários do seletor.](@assets/wf_act_send_signal/01-janela-do-wired.png)
+<WiredWindow label="Janela do Efeito Mandar Sinal com as duas opções de sinal desmarcadas, a seleção de até 20 mobis, o Atraso em 0, as antenas em Use mobis escolhidos [0/20], os mobis para enviar em Usar mobis do seletor e os Habbos para enviar em Usar usuários do seletor." />
 
 ### Opções de sinal
 

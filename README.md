@@ -65,6 +65,7 @@ Adicione a página ao sidebar em `astro.config.mjs`.
 | `npm run dev` | Servidor de desenvolvimento em `localhost:4321` |
 | `npm run build` | Build de produção em `./dist/` |
 | `npm run preview` | Preview da build de produção |
+| `npm run update-wired-texts` | Atualiza os textos oficiais das janelas interativas em `src/data/wired-texts.json` |
 | `npm run test:badges` | Testa a remoção dos badges em um repositório temporário |
 
 ### Remoção dos badges NOVO
