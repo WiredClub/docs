@@ -27,6 +27,12 @@ import JanelaDoWired from "@assets/wf_ui_keyboard/01-janela-do-wired.png";
 import ExemploGirarUsuario from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario.mp4";
 import ExemploGirarUsuarioDescriptionsUrl from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario-descriptions.vtt?url";
 import ExemploGirarUsuarioDescriptionsRaw from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario-descriptions.vtt?raw";
+import ExemploSemGrupoDeJanelas from "@assets/wf_ui_keyboard/08-sem-janela-de-grupos.mp4";
+import ExemploSemGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_keyboard/08-sem-janela-de-grupos-descriptions.vtt?url";
+import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_keyboard/08-sem-janela-de-grupos-descriptions.vtt?raw";
+import ExemploComGrupoDeJanelas from "@assets/wf_ui_keyboard/09-com-janela-de-grupos.mp4";
+import ExemploComGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_keyboard/09-com-janela-de-grupos-descriptions.vtt?url";
+import ExemploComGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_keyboard/09-com-janela-de-grupos-descriptions.vtt?raw";
 
 A **Interface Wired: Teclado** mostra uma janela com as teclas que você escolher. Ao pressionar uma delas, o usuário pode acionar o [Ativador: Entrada de Interface Recebida](/referencia/ativadores/wf_trg_ui_input/) e executar uma pilha Wired.
 
@@ -80,9 +86,79 @@ Esta opção também vem marcada. Enquanto o usuário mantiver uma tecla pressio
 
 ### Grupo de Janelas
 
-A seção **Grupo de Janelas** começa recolhida. O campo é opcional e permite dar o mesmo nome a interfaces relacionadas para que apenas uma janela desse grupo fique aberta por vez. O nome pode ter até **64 caracteres** e não aceita caracteres especiais, como hífen.
+A seção começa recolhida. Ao abri-la, você encontra a explicação **“Opcional: só pode haver uma janela aberta por Grupo de Janelas”** e um campo para dar nome ao grupo. O nome pode ter até **64 caracteres** e não aceita caracteres especiais, como hífen.
 
-Isso ajuda quando um sistema abre janelas diferentes e você não sabe qual delas o usuário ainda mantém aberta. Veja um [exemplo com e sem Grupo de Janelas](/referencia/outros/interfaces/wf_ui_notification/#grupo-de-janelas/) na página da **Interface Wired: Notificação**.
+Se você escrever `grupo4` em dois mobis **Interface Wired: Teclado**, os dois passarão a fazer parte do mesmo grupo. Isso é útil quando um sistema oferece controles diferentes e você não sabe qual janela o jogador ainda mantém aberta. O grupo permite tratar essas interfaces como um conjunto, sem precisar verificar cada uma separadamente antes de abrir outra.
+
+Nos vídeos a seguir, um teclado controla a rotação do usuário e outro, a altitude. O mesmo clique aciona dois **Efeitos: Abrir Interface**, um para cada teclado. A diferença entre os exemplos está apenas no campo **Grupo de Janelas**.
+
+#### Sistema sem utilizar o Grupo de Janelas
+
+Com o campo vazio nos dois teclados, ambos podem ficar abertos para o jogador ao mesmo tempo.
+
+<AccessibleVideo
+  id="teclados-sem-grupo-de-janelas"
+  src={ExemploSemGrupoDeJanelas}
+  title="Dois teclados Wired são abertos juntos sem Grupo de Janelas"
+  descriptionsSrc={ExemploSemGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploSemGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Configure duas **Interfaces Wired: Teclado** com títulos e teclas diferentes. Deixe o campo **Grupo de Janelas** vazio nas duas.
+2. No **Ativador: Habbo Clica no Mobi**, selecione o mobi que o jogador deverá clicar.
+3. Na mesma pilha, coloque dois **Efeitos: Abrir Interface**. Configure um para abrir o teclado de rotação e o outro para abrir o teclado de altitude. Em ambos, deixe **Fechar a janela existente** desmarcado e escolha **Use o usuário acionador** como fonte.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Interface Wired Teclado
+  - Abrir Interface: Interface Wired Teclado
+`} />
+  </TabItem>
+</Tabs>
+
+Ao clicar no mobi, o jogador vê as duas janelas de teclado abertas.
+
+#### Sistema utilizando o Grupo de Janelas
+
+Mantenha a mesma pilha e o mesmo PseudoWired. Agora, preencha **Grupo de Janelas** com `grupo4` nos dois teclados e salve as configurações.
+
+<AccessibleVideo
+  id="teclados-com-grupo-de-janelas"
+  src={ExemploComGrupoDeJanelas}
+  title="Apenas um dos dois teclados Wired do mesmo Grupo de Janelas permanece aberto"
+  descriptionsSrc={ExemploComGrupoDeJanelasDescriptionsUrl}
+  descriptionsContent={ExemploComGrupoDeJanelasDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+    <Steps>
+1. Mantenha os dois teclados, o ativador e os dois efeitos configurados como no exemplo anterior.
+2. Abra cada **Interface Wired: Teclado** e escreva `grupo4` no campo **Grupo de Janelas** das duas.
+3. Salve a configuração de cada interface.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface: Interface Wired Teclado
+  - Abrir Interface: Interface Wired Teclado
+`} />
+  </TabItem>
+</Tabs>
+
+Como os dois teclados pertencem ao mesmo grupo, apenas uma das janelas fica aberta. Quando os dois efeitos tentam abri-las na mesma execução, a escolha de qual aparece é aleatória.
 
 ### Janela mostrada ao usuário
 
