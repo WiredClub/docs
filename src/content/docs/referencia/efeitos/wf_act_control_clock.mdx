@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import { Aside } from '@astrojs/starlight/components';
 
 O Efeito: Controlar Cronômetro gerencia o funcionamento de mobis do **tipo cronômetro**.
@@ -65,7 +66,7 @@ Os controles deste Wired operam por meio da variável inteligente `~clock.state`
 | Pausa | 2 |
 | Reiniciar | 0 |
 
-![Janela de configuração do Efeito Controlar Cronômetro, com a opção Começar selecionada, a seleção de até 20 mobis, o Atraso em 0 e a fonte do mobi em Use mobis escolhidos.](@assets/wf_act_control_clock/01-janela-do-wired.png)
+<WiredWindow label="Janela do Efeito Controlar Cronômetro, com a opção Começar selecionada, a seleção de até 20 mobis, o Atraso em 0 e a fonte do mobi em Use mobis escolhidos." />
 
 ## Configurações avançadas:
 - Use mobis escolhidos
