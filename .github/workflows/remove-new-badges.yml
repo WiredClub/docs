@@ -1,0 +1,58 @@
+name: Remover badges NOVO
+
+on:
+  schedule:
+    - cron: '0 12 * * *' # 9h em Brasília
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Apenas listar as páginas elegíveis
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: remove-new-badges
+
+jobs:
+  cleanup:
+    if: github.repository == 'WiredClub/docs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Verificar badges e preparar o relatório
+        id: badges
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [[ "$DRY_RUN" != "true" ]]; then
+            args+=(--write)
+          fi
+          node scripts/remove-new-badges.mjs "${args[@]}" | tee "$RUNNER_TEMP/badges.md" >> "$GITHUB_STEP_SUMMARY"
+          if ! git diff --quiet -- src/content/docs; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Criar ou atualizar o PR de remoção
+        if: steps.badges.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          base: main
+          branch: chore/automated-remove-new-badges
+          add-paths: src/content/docs/
+          commit-message: 'chore: remove badges NOVO de páginas publicadas há pelo menos 3 semanas'
+          title: 'chore: remove badges NOVO de páginas publicadas há pelo menos 3 semanas'
+          body-path: ${{ runner.temp }}/badges.md
