@@ -65,6 +65,19 @@ Adicione a página ao sidebar em `astro.config.mjs`.
 | `npm run dev` | Servidor de desenvolvimento em `localhost:4321` |
 | `npm run build` | Build de produção em `./dist/` |
 | `npm run preview` | Preview da build de produção |
+| `npm run test:badges` | Testa a remoção dos badges em um repositório temporário |
+
+### Remoção dos badges NOVO
+
+Todos os dias às 9h (horário de Brasília), o [workflow Remover badges NOVO](.github/workflows/remove-new-badges.yml) verifica as páginas `.md` e `.mdx` de `src/content/docs/` na `main` do WiredClub/docs. O prazo de **21 dias** começa quando o PR que adicionou o badge é integrado à `main`. Corrigir o texto da página mantém a contagem. Retirar o badge e adicioná-lo de novo reinicia o prazo.
+
+Quando pelo menos **três páginas** completam o prazo, o [script](scripts/remove-new-badges.mjs) remove o campo `sidebar.badge` com `text: NOVO` e `variant: note` de todas as páginas elegíveis. Duas páginas publicadas no mesmo PR contam como duas. Se o script não conseguir identificar o PR de origem de uma página, ela mantém o badge.
+
+O workflow abre ou atualiza um único PR na branch `chore/automated-remove-new-badges`. A descrição lista as páginas, os PRs de origem e as datas de merge. A revisão e o merge ficam a cargo da equipe.
+
+Para conferir a lista sem alterar as páginas, acesse **Actions → Remover badges NOVO → Run workflow**, selecione `main` e mantenha **Apenas listar as páginas elegíveis** marcado. O relatório aparece no resumo da execução.
+
+Para que o workflow possa abrir PRs, a opção **Allow GitHub Actions to create and approve pull requests** precisa estar habilitada em **Settings → Actions → General → Workflow permissions** do repositório.
 
 ### Comprimir vídeos
 
