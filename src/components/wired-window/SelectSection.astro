@@ -1,0 +1,31 @@
+---
+import { optionText, t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import CheckOption from "./CheckOption.astro";
+
+type Props = SectionOf<"select">;
+
+const { title, options, advanced = [], checks = [] } = Astro.props;
+---
+
+<div class="ww-section" data-section="select">
+	<strong class="ww-label">{t(title)}</strong>
+	<div class="ww-field-wrap" data-popup-root>
+		<button type="button" class="ww-field ww-select" data-open="select" aria-haspopup="listbox" aria-expanded="false" aria-label={t(title)}>
+			<span class="ww-field-text">{optionText(options[0])}</span>
+			<i class="ww-icon ww-icon--arrow-down"></i>
+		</button>
+		<div class="ww-popup ww-options" data-popup="select" role="listbox" aria-label={t(title)} hidden>
+			{options.map((option, index) => (
+				<button type="button" role="option" class="ww-option" data-option={index} aria-selected={String(index === 0)}>{optionText(option)}</button>
+			))}
+			{advanced.length > 0 && (
+				<button type="button" role="option" class="ww-option" data-show-advanced aria-selected="false">{t("wiredfurni.params.variables.operation.advanced")}</button>
+			)}
+			{advanced.map((option, index) => (
+				<button type="button" role="option" class="ww-option" data-option={options.length + index} data-advanced aria-selected="false" hidden>{optionText(option)}</button>
+			))}
+		</div>
+	</div>
+	{checks.map((option) => <CheckOption option={option} inline />)}
+</div>

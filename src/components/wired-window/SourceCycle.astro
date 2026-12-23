@@ -1,0 +1,14 @@
+---
+// Nome da fonte com as setas que trocam para a anterior e a próxima.
+interface Props {
+	current: string;
+}
+
+const { current } = Astro.props;
+---
+
+<div class="ww-cycle" data-cycle>
+	<button type="button" class="ww-button" data-step="-1" aria-label="Fonte anterior"><i class="ww-icon ww-icon--arrow-left"></i></button>
+	<span aria-live="polite">{current}</span>
+	<button type="button" class="ww-button" data-step="1" aria-label="Próxima fonte"><i class="ww-icon ww-icon--arrow-right"></i></button>
+</div>

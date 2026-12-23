@@ -1,0 +1,26 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import TargetButtons from "./TargetButtons.astro";
+
+type Props = SectionOf<"variable">;
+
+const { title, targets, initial } = Astro.props;
+const placeholder = t("wiredfurni.variable_picker.search");
+---
+
+<div class="ww-section" data-section="variable">
+	<div class="ww-row">
+		<strong class="ww-label">{t(title)}</strong>
+		<TargetButtons targets={targets} initial={initial} label={t("wiredfurni.params.variables.variable_selection.tooltip")} />
+	</div>
+	<div class="ww-field-wrap" data-popup-root>
+		<button type="button" class="ww-field ww-combo" data-open="picker" aria-haspopup="dialog" aria-expanded="false">
+			<span class="ww-field-text ww-placeholder" data-placeholder={placeholder}>{placeholder}</span>
+			<i class="ww-icon ww-icon--arrow-down"></i>
+		</button>
+		<div class="ww-popup ww-popup--picker" data-popup="picker" hidden>
+			<div class="ww-picker" data-picker></div>
+		</div>
+	</div>
+</div>

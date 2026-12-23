@@ -1,0 +1,12 @@
+---
+// "Selecionar Mobi [0/20]", com a instrução de como escolher.
+import { t } from "@utils/wiredTexts";
+import { MAX_PICKED_FURNI } from "../../data/wiredWindows";
+
+const title = t("wiredfurni.pickfurnis.caption").replace("%count%", "0").replace("%limit%", String(MAX_PICKED_FURNI));
+---
+
+<div class="ww-section ww-section--picks">
+	<strong class="ww-label">{title}</strong>
+	<div class="ww-hint">{t("wiredfurni.pickfurnis.desc")}</div>
+</div>

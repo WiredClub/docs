@@ -1,0 +1,20 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import NumberSection from "./NumberSection.astro";
+
+type Props = SectionOf<"amount">;
+
+const { title, min, max, initial } = Astro.props;
+---
+
+<NumberSection
+	name="amount"
+	title={t(title)}
+	min={min}
+	max={max}
+	initial={initial}
+	inputmode="numeric"
+	decrease="Diminuir o valor"
+	increase="Aumentar o valor"
+/>

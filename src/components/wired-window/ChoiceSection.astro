@@ -1,0 +1,17 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"choice">;
+
+const { title, options, initial = 0, columns } = Astro.props;
+---
+
+<div class="ww-section ww-section--choice" data-section="choice">
+	<strong class="ww-label">{t(title)}</strong>
+	<div class:list={["ww-choices", { "ww-choices--columns": columns === 2 }]} role="radiogroup" aria-label={t(title)}>
+		{options.map((option, index) => (
+			<button type="button" role="radio" class="ww-choice" data-choice={index} aria-checked={String(index === initial)}>{t(option)}</button>
+		))}
+	</div>
+</div>

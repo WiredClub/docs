@@ -1,0 +1,29 @@
+---
+// Lista de variáveis com abas e busca. O script copia este modelo para cada campo que a abre.
+import { t } from "@utils/wiredTexts";
+
+const TABS = ["all", "recent", "user_created", "dynamic", "internal", "search"];
+const search = t("wiredfurni.variable_picker.search");
+const tabName = (tab: string) => t(`wiredfurni.variable_picker.tab.${tab}`);
+---
+
+<template data-picker-template>
+	<div class="ww-tabs" role="tablist">
+		{TABS.map((tab) => (
+			<button type="button" role="tab" class="ww-tab" data-tab={tab} aria-selected={String(tab === "user_created")} aria-label={tabName(tab)} title={tabName(tab)}>
+				<i class={`ww-icon ww-icon--tab-${tab}`}></i>
+			</button>
+		))}
+	</div>
+	<div class="ww-search-row">
+		<input type="text" class="ww-search" autocomplete="off" spellcheck="false" placeholder={search} aria-label={search} />
+		<button type="button" class="ww-search-clear" aria-label="Limpar a busca" hidden></button>
+	</div>
+	<div
+		class="ww-variables"
+		data-level="0"
+		data-empty={t("wiredfurni.variable_picker.empty")}
+		data-blocked={t("wiredfurni.variable_picker.tooltip_disabled")}
+		data-group-only={t("wiredfurni.variable_picker.tooltip_not_selectable")}
+	></div>
+</template>

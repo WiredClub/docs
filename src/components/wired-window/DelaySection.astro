@@ -1,0 +1,28 @@
+---
+import { t } from "@utils/wiredTexts";
+import NumberSection from "./NumberSection.astro";
+
+const MODES = ["standard", "precise"];
+---
+
+<NumberSection
+	name="delay"
+	title={t("wiredfurni.params.delay.seconds")}
+	min={0}
+	max={120}
+	initial={0}
+	inputmode="decimal"
+	decrease="Diminuir o atraso"
+	increase="Aumentar o atraso"
+>
+	<div class="ww-field-wrap ww-delay-mode" data-popup-root>
+		<button type="button" class="ww-button" data-open="delay-mode" aria-haspopup="listbox" aria-expanded="false" aria-label="Intervalo do atraso">
+			<i class="ww-icon ww-icon--pulse"></i>
+		</button>
+		<div class="ww-popup ww-options ww-popup--delay" data-popup="delay-mode" role="listbox" aria-label="Intervalo do atraso" hidden>
+			{MODES.map((mode, index) => (
+				<button type="button" role="option" class="ww-option" data-delay-mode={index} aria-selected={String(index === 0)}>{t(`wiredfurni.params.delay.mode.${mode}`)}</button>
+			))}
+		</div>
+	</div>
+</NumberSection>

@@ -1,0 +1,14 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import CheckOption from "./CheckOption.astro";
+
+type Props = SectionOf<"checks">;
+
+const { title, options } = Astro.props;
+---
+
+<div class="ww-section ww-section--checks" data-section="checks">
+	<strong class="ww-label">{t(title)}</strong>
+	{options.map((option) => <CheckOption option={option} />)}
+</div>

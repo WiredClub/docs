@@ -1,0 +1,36 @@
+---
+// Botões que trocam o tipo de variável: mobi, usuário, global e contexto.
+import { t } from "@utils/wiredTexts";
+import type { VariableTarget } from "../../data/wiredWindows";
+
+interface Props {
+	targets: VariableTarget[];
+	initial: VariableTarget;
+	label: string;
+}
+
+const NAMES: Record<VariableTarget, string> = {
+	furni: t("wiredfurni.params.sourcetype.furni"),
+	user: t("wiredfurni.params.sourcetype.users"),
+	global: t("wiredfurni.params.sourcetype.global"),
+	context: t("wiredfurni.params.sourcetype.context"),
+};
+
+const { targets, initial, label } = Astro.props;
+---
+
+<div class="ww-targets" role="radiogroup" aria-label={label}>
+	{targets.map((target) => (
+		<button
+			type="button"
+			role="radio"
+			class={`ww-target ww-target--${target}`}
+			data-target={target}
+			aria-checked={String(target === initial)}
+			aria-label={NAMES[target]}
+			title={NAMES[target]}
+		>
+			<i class={`ww-icon ww-icon--type-${target}`}></i>
+		</button>
+	))}
+</div>

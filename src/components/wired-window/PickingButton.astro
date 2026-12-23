@@ -1,0 +1,8 @@
+---
+// Botão "Habilitar escolha de mobis", mostrado quando a janela tem duas listas de mobis.
+import { t } from "@utils/wiredTexts";
+
+const tooltip = t("wiredfurni.params.furni_picking.tooltip");
+---
+
+<button type="button" class="ww-picking" aria-pressed="false" title={tooltip} aria-label={tooltip} hidden></button>
