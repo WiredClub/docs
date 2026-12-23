@@ -17,6 +17,10 @@ Elas permitem criar mecânicas mais avançadas, como sistemas de pontos, vidas, 
 
 Elas não precisam ficar empilhadas na pilha principal para funcionar. O papel delas é servir como base de informação para o sistema wired, permitindo que outros Wireds consultem, filtrem, transformem e reutilizem valores ao longo do sistema.
 
+### Lista Completa
+
+<WiredGrid type="Variável" />
+
 ## Valores que a variável pode armazenar
 
 Uma variável pode guardar um número para representar uma informação do seu sistema. Por exemplo, uma variável chamada `pontuacao` pode guardar **10** para indicar quantos pontos um jogador tem.
@@ -47,11 +51,33 @@ Além das próprias Variáveis, existem wireds Extras específicos que ampliam o
 
 Isso permite montar lógicas mais avançadas, como conectar textos e valores, trabalhar com progressão de níveis ou lidar com utilitários de tempo. Diferente dos Extras gerais, os Extras de Variável precisam ser posicionados junto da variável que se deseja modificar, porque atuam diretamente sobre o funcionamento dela.
 
+### Lista completa
+
+<WiredGrid classname_list={[
+  "wf_xtra_var_import",
+  "wf_xtra_var_leaderboard",
+  "wf_xtra_var_lvlup_system",
+  "wf_xtra_var_share",
+  "wf_xtra_var_text_connector",
+  "wf_xtra_var_time_util",
+]} />
+
 ## Variáveis FX
 
 As Variáveis FX são Extras de Variável voltados para a apresentação visual de dados no quarto. Elas transformam o valor armazenado em uma variável de usuário ou mobi em elementos que os jogadores podem acompanhar durante a partida, como barras de saúde, corações, termômetros, indicadores de progresso e números.
 
 Para utilizá-las, coloque a Variável FX sobre a Variável Wired de usuário ou mobi correspondente. Sempre que o valor da variável for alterado, a exibição visual será atualizada automaticamente de acordo com as configurações escolhidas.
+
+### Lista completa
+
+<WiredGrid classname_list={[
+  "wf_xtra_varfx_boss",
+  "wf_xtra_varfx_hp",
+  "wf_xtra_varfx_levelling",
+  "wf_xtra_varfx_number",
+  "wf_xtra_varfx_prog",
+  "wf_xtra_varfx_status",
+]} />
 
 ## Boas práticas e cuidados
 
@@ -70,10 +96,8 @@ Além das variáveis criadas com os Wireds, o Habbo disponibiliza variáveis **i
 | **Contexto** | [Internas de contexto](/referencia/variaveis/internas/contexto/) | Não há. |
 | **Usuário** | [Internas de usuário](/referencia/variaveis/internas/usuario/) | [Inteligentes de usuário](/referencia/variaveis/inteligentes/usuario/) |
 
-## Lista Completa
 
-<WiredGrid type="Variável" />
 
-### Extras
 
-<WiredGrid type="Extra de Variável" />
+
+
