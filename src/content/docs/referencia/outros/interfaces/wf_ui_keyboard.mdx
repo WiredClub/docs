@@ -33,6 +33,9 @@ import ExemploSemGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_keyboard/08-s
 import ExemploComGrupoDeJanelas from "@assets/wf_ui_keyboard/09-com-janela-de-grupos.mp4";
 import ExemploComGrupoDeJanelasDescriptionsUrl from "@assets/wf_ui_keyboard/09-com-janela-de-grupos-descriptions.vtt?url";
 import ExemploComGrupoDeJanelasDescriptionsRaw from "@assets/wf_ui_keyboard/09-com-janela-de-grupos-descriptions.vtt?raw";
+import ExemploRepetirAtivacao from "@assets/wf_ui_keyboard/10-exemplo-repetir-a-ativacao-enquanto-pressionada.mp4";
+import ExemploRepetirAtivacaoDescriptionsUrl from "@assets/wf_ui_keyboard/10-exemplo-repetir-a-ativacao-enquanto-pressionada-descriptions.vtt?url";
+import ExemploRepetirAtivacaoDescriptionsRaw from "@assets/wf_ui_keyboard/10-exemplo-repetir-a-ativacao-enquanto-pressionada-descriptions.vtt?raw";
 
 A **Interface Wired: Teclado** mostra uma janela com as teclas que você escolher. Ao pressionar uma delas, o usuário pode acionar o [Ativador: Entrada de Interface Recebida](/referencia/ativadores/wf_trg_ui_input/) e executar uma pilha Wired.
 
@@ -83,6 +86,18 @@ Ao desmarcá-la, a seleção conjunta de **W**, **A**, **S**, **D** e das setas 
 ### Repetir a ativação enquanto pressionada
 
 Esta opção também vem marcada. Enquanto o usuário mantiver uma tecla pressionada, a entrada será ativada repetidamente. Se você a desmarcar, haverá uma ativação por toque, mesmo que a tecla continue pressionada.
+
+No vídeo, observe o que acontece quando o jogador mantém uma das setas pressionada. Com a opção marcada, o Habbo continua girando no mesmo piso. Com a opção desmarcada, ele gira uma vez e só volta a girar quando o jogador pressiona a tecla novamente.
+
+<AccessibleVideo
+  id="teclado-repetir-ativacao"
+  src={ExemploRepetirAtivacao}
+  title="Rotação do Habbo com a repetição da ativação ligada e desligada"
+  descriptionsSrc={ExemploRepetirAtivacaoDescriptionsUrl}
+  descriptionsContent={ExemploRepetirAtivacaoDescriptionsRaw}
+/>
+
+Você encontra a configuração das quatro pilhas e o PseudoWired do sistema no tópico [Exemplo de uso: girar o usuário com as setas](#exemplo-de-uso-girar-o-usuário-com-as-setas).
 
 ### Grupo de Janelas
 
