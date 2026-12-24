@@ -2,13 +2,17 @@
 import { t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 import CheckOption from "./CheckOption.astro";
+import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"checks">;
 
-const { title, options } = Astro.props;
+const { title, options, checked = [], folded } = Astro.props;
 ---
 
 <div class="ww-section ww-section--checks" data-section="checks">
 	<strong class="ww-label">{t(title)}</strong>
-	{options.map((option) => <CheckOption option={option} />)}
+	{folded && <FoldButton label={t(title)} />}
+	<div data-fold hidden={folded}>
+		{options.map((option) => <CheckOption option={option} checked={checked.includes(option)} />)}
+	</div>
 </div>

@@ -1,0 +1,22 @@
+---
+// Barra deslizante com as setas. `name` entra nos atributos que o script procura.
+interface Props {
+	name: "delay" | "amount";
+	label: string;
+	/** Limites e valor contados em passos. */
+	min: number;
+	max: number;
+	initial: number;
+	decrease: string;
+	increase: string;
+}
+
+const { name, label, min, max, initial, decrease, increase } = Astro.props;
+const move = (step: number) => ({ [`data-${name}-move`]: step });
+---
+
+<div class="ww-slider">
+	<button type="button" class="ww-button" aria-label={decrease} {...move(-1)}><i class="ww-icon ww-icon--arrow-left"></i></button>
+	<input type="range" min={min} max={max} step="1" value={initial} aria-label={label} {...{ [`data-${name}-range`]: "" }} />
+	<button type="button" class="ww-button" aria-label={increase} {...move(1)}><i class="ww-icon ww-icon--arrow-right"></i></button>
+</div>

@@ -1,0 +1,12 @@
+---
+// Botão que, no jogo, copia algo do avatar. Aqui não há avatar, então ele é só parte do desenho.
+import { t } from "@utils/wiredTexts";
+
+interface Props {
+	text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<span class="ww-action ww-action--wide">{t(text)}</span>

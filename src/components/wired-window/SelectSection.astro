@@ -2,22 +2,25 @@
 import { optionText, t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 import CheckOption from "./CheckOption.astro";
+import CopyButton from "./CopyButton.astro";
+import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"select">;
 
-const { title, options, advanced = [], checks = [] } = Astro.props;
+const { title, options, initial = 0, advanced = [], checks = [], copy, folded } = Astro.props;
 ---
 
 <div class="ww-section" data-section="select">
 	<strong class="ww-label">{t(title)}</strong>
-	<div class="ww-field-wrap" data-popup-root>
+	{folded && <FoldButton label={t(title)} />}
+	<div class="ww-field-wrap" data-popup-root data-fold hidden={folded}>
 		<button type="button" class="ww-field ww-select" data-open="select" aria-haspopup="listbox" aria-expanded="false" aria-label={t(title)}>
-			<span class="ww-field-text">{optionText(options[0])}</span>
+			<span class="ww-field-text">{optionText(options[initial])}</span>
 			<i class="ww-icon ww-icon--arrow-down"></i>
 		</button>
 		<div class="ww-popup ww-options" data-popup="select" role="listbox" aria-label={t(title)} hidden>
 			{options.map((option, index) => (
-				<button type="button" role="option" class="ww-option" data-option={index} aria-selected={String(index === 0)}>{optionText(option)}</button>
+				<button type="button" role="option" class="ww-option" data-option={index} aria-selected={String(index === initial)}>{optionText(option)}</button>
 			))}
 			{advanced.length > 0 && (
 				<button type="button" role="option" class="ww-option" data-show-advanced aria-selected="false">{t("wiredfurni.params.variables.operation.advanced")}</button>
@@ -28,4 +31,5 @@ const { title, options, advanced = [], checks = [] } = Astro.props;
 		</div>
 	</div>
 	{checks.map((option) => <CheckOption option={option} inline />)}
+	{copy && <CopyButton text={copy} />}
 </div>

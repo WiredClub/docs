@@ -24,10 +24,8 @@ export interface WindowConfig {
 	target: Target;
 	requires?: string;
 	variables?: Record<Target, VariableConfig[]>;
-	selects: { texts: string[]; withoutOperand: number[] }[];
-	/** Opção que vem marcada em cada escolha única. */
-	choices: number[];
-	amounts: { min: number; max: number; initial: number }[];
+	selects: { texts: string[]; initial: number; withoutOperand: number[] }[];
+	amounts: { min: number; max: number; initial: number; step: number }[];
 	reference?: SourceGroupConfig & { target: Target };
 	sources: SourceGroupConfig[];
 	confirm?: { title: string; body: string };
@@ -41,6 +39,7 @@ interface State {
 	variables: Partial<Record<Target, string>>;
 	selects: number[];
 	choices: number[];
+	/** Valores contados em passos, como no atraso. */
 	amounts: number[];
 	reference: {
 		text: string;
@@ -73,6 +72,13 @@ const DELAY_MODES = [
 	{ step: 0.5, max: 120, pattern: /^\d*([.,][05]?)?$/ },
 	{ step: 0.05, max: 1200, pattern: /^\d*([.,](\d?|\d[05]))?$/ },
 ];
+
+const INTEGER = /^\d+$/;
+const DECIMAL = /^(\d+[.,]?|\d*[.,]\d{1,2})$/;
+
+const toNumber = (text: string) => Number(text.replace(",", "."));
+/** Valor mostrado para uma quantidade de passos, sem os zeros do final. */
+const fromSteps = (steps: number, step: number) => String(Number((steps * step).toFixed(2)));
 
 const originOf = (path: string) =>
 	path.startsWith("@") ? "internal" : path.startsWith("~") ? "dynamic" : "user_created";
@@ -113,9 +119,9 @@ export class WiredWindow extends HTMLElement {
 		return {
 			target: config.target,
 			variables: {},
-			selects: config.selects.map(() => 0),
-			choices: [...config.choices],
-			amounts: config.amounts.map(({ initial }) => initial),
+			selects: config.selects.map(({ initial }) => initial),
+			choices: this.all("[data-choices]").map(({ dataset }) => Number(dataset.choices)),
+			amounts: config.amounts.map(({ initial, step }) => Math.round(initial / step)),
 			reference: {
 				text: "0",
 				usesVariable: false,
@@ -127,7 +133,7 @@ export class WiredWindow extends HTMLElement {
 			sources: config.sources.map(() => ({})),
 			referenceSources: {},
 			delay: { mode: 0, values: [0, 0] },
-			checks: this.all("[data-check]").map(() => false),
+			checks: this.all<HTMLInputElement>("[data-check]").map(({ defaultChecked }) => defaultChecked),
 			activePicks: 1,
 		};
 	}
@@ -141,6 +147,8 @@ export class WiredWindow extends HTMLElement {
 			const more = select.querySelector<HTMLElement>("[data-show-advanced]");
 			if (more) more.hidden = false;
 		}
+		for (const field of this.all<HTMLInputElement>("[data-text]")) field.value = "";
+		for (const button of this.all("[data-fold-toggle]")) this.toggleFold(button, false);
 		this.toggleAdvanced(false);
 		for (const section of this.all("[data-section='delay'], [data-section='amount']")) this.setNumberError(section, "");
 		this.render(true);
@@ -165,8 +173,8 @@ export class WiredWindow extends HTMLElement {
 			);
 		});
 
-		this.all("[data-section='choice']").forEach((section, index) => {
-			this.all("[data-choice]", section).forEach((option, position) => {
+		this.all("[data-choices]").forEach((group, index) => {
+			this.all("[data-choice]", group).forEach((option, position) => {
 				const checked = position === state.choices[index];
 				option.setAttribute("aria-checked", String(checked));
 				option.tabIndex = checked ? 0 : -1;
@@ -174,7 +182,12 @@ export class WiredWindow extends HTMLElement {
 		});
 		this.all("[data-section='amount']").forEach((section, index) => this.renderAmount(section, index, syncInputs));
 
-		this.all("[data-check]").forEach((input, index) => ((input as HTMLInputElement).checked = state.checks[index]));
+		this.all<HTMLInputElement>("[data-check]").forEach((input, index) => {
+			input.checked = state.checks[index];
+			if ("reveals" in input.dataset) {
+				this.one("[data-revealed]", input.closest<HTMLElement>("[data-section]")!).hidden = !input.checked;
+			}
+		});
 		this.all("[data-section='source']").forEach((section, index) =>
 			this.renderSource(section, config.sources[index], state.sources[index], state.target),
 		);
@@ -328,6 +341,7 @@ export class WiredWindow extends HTMLElement {
 		else if (dataset.delayMove) this.moveDelay(Number(dataset.delayMove));
 		else if (button.matches(".ww-picking")) this.choosePicks(button);
 		else if (button.matches("[data-advanced-toggle]")) this.toggleAdvanced();
+		else if (button.matches("[data-fold-toggle]")) this.toggleFold(button);
 		else if (button.matches("[data-save]")) this.save();
 		else if (button.matches("[data-reset]")) this.reset();
 	}
@@ -358,6 +372,7 @@ export class WiredWindow extends HTMLElement {
 		if (input.matches("[data-check]")) {
 			const index = this.all("[data-check]").indexOf(input);
 			this.state.checks[index] = input.checked;
+			this.render();
 			if (input.checked && this.config.confirm) {
 				this.openDialog(this.config.confirm.title, this.config.confirm.body, true, (accepted) => {
 					if (!accepted) this.state.checks[index] = false;
@@ -457,6 +472,13 @@ export class WiredWindow extends HTMLElement {
 		this.one("[data-advanced-sections]").hidden = !open;
 	}
 
+	private toggleFold(button: HTMLElement, expanded?: boolean) {
+		const open = expanded ?? button.getAttribute("aria-expanded") !== "true";
+		this.closePopups();
+		button.setAttribute("aria-expanded", String(open));
+		this.one("[data-fold]", button.closest<HTMLElement>("[data-section]")!).hidden = !open;
+	}
+
 	private dialogResult: ((accepted: boolean) => void) | null = null;
 
 	private openDialog(title: string, body: string, cancel: boolean, result: ((accepted: boolean) => void) | null = null) {
@@ -531,8 +553,8 @@ export class WiredWindow extends HTMLElement {
 	}
 
 	private chooseChoice(button: HTMLElement) {
-		const section = button.closest<HTMLElement>("[data-section]")!;
-		this.state.choices[this.all("[data-section='choice']").indexOf(section)] = Number(button.dataset.choice);
+		const group = button.closest<HTMLElement>("[data-choices]")!;
+		this.state.choices[this.all("[data-choices]").indexOf(group)] = Number(button.dataset.choice);
 		this.render();
 	}
 
@@ -544,9 +566,9 @@ export class WiredWindow extends HTMLElement {
 		return { section, index, ...this.config.amounts[index] };
 	}
 
-	private setAmount(element: HTMLElement, value: number) {
-		const { section, index, min, max } = this.amountOf(element);
-		this.state.amounts[index] = Math.min(max, Math.max(min, value));
+	private setAmount(element: HTMLElement, steps: number) {
+		const { section, index, min, max, step } = this.amountOf(element);
+		this.state.amounts[index] = Math.min(Math.round(max / step), Math.max(Math.round(min / step), steps));
 		this.setNumberError(section, "");
 		this.renderAmount(section, index, true);
 	}
@@ -556,19 +578,26 @@ export class WiredWindow extends HTMLElement {
 	}
 
 	private typeAmount(input: HTMLInputElement) {
-		const { section, index, min, max } = this.amountOf(input);
-		const value = Number(input.value);
-		if (!/^\d+$/.test(input.value)) return this.setNumberError(section, this.config.texts.number);
+		const { section, index, min, max, step } = this.amountOf(input);
+		const value = toNumber(input.value);
+		if (!(step < 1 ? DECIMAL : INTEGER).test(input.value)) return this.setNumberError(section, this.config.texts.number);
 		if (value < min || value > max) return this.setNumberError(section, this.betweenText(min, max));
-		this.state.amounts[index] = value;
+		this.state.amounts[index] = Math.round(value / step);
 		this.setNumberError(section, "");
 		this.renderAmount(section, index, false);
 	}
 
 	private renderAmount(section: HTMLElement, index: number, syncInput: boolean) {
-		const value = String(this.state.amounts[index]);
-		this.one<HTMLInputElement>("[data-amount-range]", section).value = value;
-		if (syncInput) this.one<HTMLInputElement>("[data-amount-text]", section).value = value;
+		const steps = this.state.amounts[index];
+		const value = fromSteps(steps, this.config.amounts[index].step);
+		const range = this.one<HTMLInputElement>("[data-amount-range]", section);
+		range.value = String(steps);
+		range.setAttribute("aria-valuetext", value);
+
+		const input = section.querySelector<HTMLInputElement>("[data-amount-text]");
+		if (input && syncInput) input.value = value;
+		const label = section.querySelector<HTMLElement>("[data-amount-label]");
+		if (label) label.textContent = label.dataset.amountLabel!.replace(/%\w+%/, value);
 	}
 
 	private betweenText(min: number, max: number) {
@@ -576,7 +605,8 @@ export class WiredWindow extends HTMLElement {
 	}
 
 	private setNumberError(section: HTMLElement, text: string) {
-		const field = this.one(".ww-delay-field", section);
+		const field = section.querySelector<HTMLElement>(".ww-delay-field");
+		if (!field) return;
 		field.classList.toggle("ww-invalid", !!text);
 		this.one("input", field).setAttribute("aria-invalid", String(!!text));
 		this.setBubble(section, text);
@@ -854,7 +884,7 @@ export class WiredWindow extends HTMLElement {
 	private typeDelay(text: string) {
 		const { delay } = this.state;
 		const { step, max, pattern } = this.delayMode;
-		const value = Number(text.replace(",", "."));
+		const value = toNumber(text);
 
 		if (!text || Number.isNaN(value) || !pattern.test(text)) return this.setDelayError(this.config.texts.number);
 		if (value < 0 || value > max * step) return this.setDelayError(this.betweenText(0, max * step));
@@ -872,7 +902,7 @@ export class WiredWindow extends HTMLElement {
 		if (!section) return;
 		const { delay } = this.state;
 		const { step, max } = this.delayMode;
-		const value = String(Number((delay.values[delay.mode] * step).toFixed(2)));
+		const value = fromSteps(delay.values[delay.mode], step);
 
 		const range = this.one<HTMLInputElement>("[data-delay-range]", section);
 		range.max = String(max);

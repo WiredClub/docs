@@ -1,0 +1,26 @@
+---
+// Opções de escolha única: textos oficiais, desenhos ou os dois juntos.
+import { t } from "@utils/wiredTexts";
+import type { ChoiceGroup } from "../../data/wiredWindows";
+
+type Props = ChoiceGroup & { label: string };
+
+const { options, initial = 0, columns, label } = Astro.props;
+const choices = options.map((option) => (typeof option === "string" ? { key: option } : option));
+---
+
+<div class:list={["ww-choices", columns && `ww-choices--columns-${columns}`]} role="radiogroup" aria-label={label} data-choices={initial}>
+	{choices.map(({ key, icon, label }, index) => (
+		<button
+			type="button"
+			role="radio"
+			class:list={["ww-choice", { "ww-choice--icon": icon }]}
+			data-choice={index}
+			aria-checked={String(index === initial)}
+			aria-label={label}
+		>
+			{icon && <i class={`ww-icon ww-icon--${icon}`}></i>}
+			{key && t(key)}
+		</button>
+	))}
+</div>

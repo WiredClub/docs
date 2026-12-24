@@ -1,0 +1,28 @@
+---
+// Barra deslizante sem campo: o valor aparece dentro do próprio texto.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import ChoiceGroup from "./ChoiceGroup.astro";
+import Slider from "./Slider.astro";
+
+type Props = SectionOf<"slider">;
+
+const { title, value, directions, max, step = 1 } = Astro.props;
+const text = t(value);
+const initialText = text.replace(/%\w+%/, "0");
+---
+
+<div class="ww-section ww-section--slider" data-section="amount">
+	{title && <strong class="ww-label">{t(title)}</strong>}
+	{directions && <ChoiceGroup options={directions} columns={4} label={t(title ?? value)} />}
+	<div class:list={["ww-label", { "ww-label--plain": title }]} data-amount-label={text}>{initialText}</div>
+	<Slider
+		name="amount"
+		label={title ? t(title) : initialText}
+		min={0}
+		max={Math.round(max / step)}
+		initial={0}
+		decrease="Diminuir o valor"
+		increase="Aumentar o valor"
+	/>
+</div>

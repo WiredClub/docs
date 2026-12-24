@@ -28,7 +28,8 @@
 }
 
 .wired-window button,
-.wired-window input {
+.wired-window input,
+.wired-window textarea {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -75,6 +76,24 @@
 .ww-icon--tab-dynamic { width: 14px; height: 14px; background-image: url("../../assets/wired-window/tab-dynamic.png"); }
 .ww-icon--tab-internal { width: 9px; height: 14px; background-image: url("../../assets/wired-window/tab-internal.png"); }
 .ww-icon--tab-search { width: 11px; height: 11px; background-image: url("../../assets/wired-window/tab-search.png"); }
+[class*="ww-icon--move-"] { width: 26px; height: 13px; }
+.ww-icon--move-0 { background-image: url("../../assets/wired-window/move-0.png"); }
+.ww-icon--move-1 { background-image: url("../../assets/wired-window/move-1.png"); }
+.ww-icon--move-2 { background-image: url("../../assets/wired-window/move-2.png"); }
+.ww-icon--move-3 { background-image: url("../../assets/wired-window/move-3.png"); }
+.ww-icon--move-4 { background-image: url("../../assets/wired-window/move-4.png"); }
+.ww-icon--move-5 { background-image: url("../../assets/wired-window/move-5.png"); }
+.ww-icon--move-6 { background-image: url("../../assets/wired-window/move-6.png"); }
+.ww-icon--move-7 { background-image: url("../../assets/wired-window/move-7.png"); }
+.ww-icon--move-diagonal { background-image: url("../../assets/wired-window/move-diagonal.png"); }
+.ww-icon--move-vertical { background-image: url("../../assets/wired-window/move-vertical.png"); }
+.ww-icon--move-random { background-image: url("../../assets/wired-window/move-random.png"); }
+.ww-icon--rotate-cw { width: 18px; height: 12px; background-image: url("../../assets/wired-window/rotate-cw.png"); }
+.ww-icon--rotate-ccw { width: 18px; height: 12px; background-image: url("../../assets/wired-window/rotate-ccw.png"); }
+.ww-icon--message-editor { width: 15px; height: 15px; background-image: url("../../assets/wired-window/message-editor.png"); }
+.ww-icon--avatar { width: 33px; height: 79px; background-image: url("../../assets/wired-window/avatar.png"); }
+.ww-icon--chevron { width: 12px; height: 8px; background-image: url("../../assets/wired-window/chevron-down.png"); }
+[aria-expanded="true"] > .ww-icon--chevron { background-image: url("../../assets/wired-window/chevron-up.png"); }
 
 /* Cabeçalho */
 .ww-header {
@@ -82,7 +101,9 @@
 	min-height: 71px;
 	padding: 31px 14px 12px 15px;
 	border-radius: 4px 4px 0 0;
-	background: url("../../assets/wired-window/header.png") top left no-repeat #ccc;
+	background:
+		url("../../assets/wired-window/header.png") top right no-repeat,
+		url("../../assets/wired-window/header.png") top left no-repeat #ccc;
 	image-rendering: pixelated;
 }
 
@@ -120,6 +141,19 @@
 	color: #5a5a5a;
 	font-weight: 500;
 	font-size: 12.5px;
+	line-height: 13px;
+}
+
+/* No jogo, a segunda linha de um texto ocupa menos espaço que a primeira. */
+.ww-name::first-line,
+.ww-label::first-line { line-height: 14px; }
+
+.ww-header-link {
+	display: block;
+	margin: 7px -10px -4px;
+	text-align: center;
+	text-decoration: underline;
+	white-space: nowrap;
 }
 
 /* Seções */
@@ -141,11 +175,11 @@
 
 .ww-label {
 	display: block;
-	padding-inline-start: 2px;
+	padding-inline: 2px 5px;
 	color: #000;
 	font-weight: 700;
 	font-size: 11px;
-	line-height: 14px;
+	line-height: 12px;
 }
 
 .ww-field-wrap {
@@ -182,6 +216,35 @@
 	padding: 4px 8px 4px 5px;
 	border-inline-start: 1px dotted #808080;
 	background-origin: content-box;
+}
+
+/* Campo de texto */
+.wired-window .ww-text {
+	display: block;
+	height: 20px;
+	padding-inline: 6px;
+	color: #5a5a5a;
+}
+
+.wired-window textarea.ww-text {
+	width: 188px;
+	height: 39px;
+	padding-block: 3px;
+	line-height: 13px;
+	resize: none;
+}
+
+.wired-window .ww-button.ww-message-editor {
+	width: 25px;
+	height: 25px;
+}
+
+/* Seta que abre e recolhe a seção */
+.wired-window .ww-fold {
+	position: absolute;
+	top: 8px;
+	right: 4px;
+	padding: 2px 3px 4px;
 }
 
 /* Tipos de variável */
@@ -234,19 +297,19 @@
 }
 
 .wired-window button.ww-button:hover:not(:disabled),
-.wired-window .ww-action:hover { filter: brightness(1.05); }
+.wired-window button.ww-action:hover { filter: brightness(1.05); }
 
 .wired-window button.ww-button:active:not(:disabled),
-.wired-window .ww-action:active { filter: brightness(0.92); }
+.wired-window button.ww-action:active { filter: brightness(0.92); }
 
 .ww-button:disabled .ww-icon { opacity: 0.4; }
 
 /* Atraso */
 .ww-section--delay { padding-block: 6px 9px; }
-.ww-delay-label { display: flex; align-items: center; gap: 6px; }
+.ww-delay-label { display: flex; align-items: center; gap: 6px; padding-inline-end: 0; }
 .wired-window .ww-delay-field { width: 48px; height: 20px; }
 .wired-window .ww-reference { height: 20px; }
-.wired-window .ww-delay-field input { width: 100%; padding-inline: 6px; color: #5a5a5a; }
+.wired-window .ww-delay-field input { width: 100%; padding-inline: 6px; color: #5a5a5a; font-weight: 400; }
 .ww-delay-mode { margin-top: 0; }
 .wired-window .ww-delay-mode .ww-button { width: 20px; height: 19px; margin-inline-end: -1px; }
 
@@ -343,16 +406,15 @@
 	line-height: 12.5px;
 }
 
-.ww-section--checks { padding-bottom: 4px; }
-
 .ww-section--checks .ww-check {
-	align-items: center;
 	min-height: 25px;
-	padding: 3px 0;
+	padding: 3px 0 2px;
 	border: 0;
 }
 
-.ww-section--checks .ww-label + .ww-check { margin-top: 3px; }
+.ww-section--checks .ww-check span { padding-top: 3px; }
+
+.ww-section--checks [data-fold] { margin-bottom: -2px; padding-top: 3px; }
 
 .wired-window .ww-check--row {
 	align-items: center;
@@ -364,7 +426,10 @@
 /* Escolha única */
 .ww-section--choice { padding-bottom: 4px; }
 .ww-choices { margin-top: 3px; }
-.ww-choices--columns { display: grid; grid-template-columns: 111px 1fr; margin-bottom: 4px; }
+.ww-field-wrap + .ww-choices { margin-bottom: -2px; }
+.ww-choices--columns-2 { display: grid; grid-template-columns: 111px 1fr; margin-bottom: 4px; }
+.ww-choices--columns-4 { display: grid; grid-template-columns: repeat(3, 55px) 1fr; margin-bottom: 4px; }
+.ww-choices--columns-4 .ww-choice:not(.ww-choice--icon) { grid-column: 1 / -1; }
 
 .wired-window .ww-choice {
 	position: relative;
@@ -373,6 +438,14 @@
 	padding: 5px 0 3px 17px;
 	line-height: 12px;
 	text-align: start;
+}
+
+.wired-window .ww-choice--icon {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 20px;
+	padding: 0 0 0 15px;
 }
 
 .wired-window .ww-choice::before {
@@ -506,6 +579,20 @@
 	height: 21px;
 	font-weight: 700;
 	font-size: 11px;
+}
+
+.wired-window .ww-action--wide {
+	width: 100%;
+	margin-top: 6px;
+}
+
+.ww-section--avatar .ww-icon { margin: 36px auto 16px 94px; }
+.ww-section--slider { padding-bottom: 9px; }
+
+.ww-label--plain {
+	margin-top: 9px;
+	font-weight: 400;
+	font-size: inherit;
 }
 
 /* Listas que abrem por cima da janela */
