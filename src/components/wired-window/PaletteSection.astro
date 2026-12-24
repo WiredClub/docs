@@ -1,0 +1,27 @@
+---
+import { conditions } from "@utils/wiredWindowConfig";
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"palette">;
+
+const { title, colors } = Astro.props;
+---
+
+<div class="ww-section" data-section="palette">
+	<strong class="ww-label">{t(title)}</strong>
+	<div class="ww-palette" role="radiogroup" aria-label={t(title)} data-choices={0}>
+		{colors.map(({ name, hex, shownWhen }, index) => (
+			<button
+				type="button"
+				role="radio"
+				class="ww-color"
+				style={`background-color: ${hex}`}
+				data-choice={index}
+				data-shown-when={JSON.stringify(conditions(shownWhen))}
+				aria-checked={String(index === 0)}
+				aria-label={name}
+			></button>
+		))}
+	</div>
+</div>

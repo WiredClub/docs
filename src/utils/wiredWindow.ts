@@ -9,6 +9,9 @@ export interface VariableConfig {
 	children?: VariableConfig[];
 }
 
+/** Opções escolhidas em outros campos, pelo `data-id` deles. Basta uma condição da lista valer. */
+type Conditions = Record<string, string[]>[];
+
 /** `picks`: qual lista de mobis escolhidos a fonte usa (0 quando não usa nenhuma). */
 export interface SourceConfig {
 	text: string;
@@ -17,21 +20,59 @@ export interface SourceConfig {
 
 export interface SourceGroupConfig {
 	groups: Record<string, SourceConfig[]>;
+	/** Posição da fonte que vem escolhida em cada grupo. Sem ela, vale a primeira. */
+	initial: Record<string, number>;
+}
+
+interface SelectConfig {
+	ids: string[];
+	texts: string[];
 	initial: number;
+	/** Quanto cada opção vale e a partir de quanto ela é escolhida quando a lista muda. */
+	levels?: { value: number; from: number }[];
+	notice?: { option: string; title: string; body: string };
+}
+
+interface ReferenceConfig extends SourceGroupConfig {
+	target: Target;
+	value: number;
+	min: number;
+	max: number;
+	sameHolder: boolean;
+	/** Quando vale, o campo pede uma variável com texto e pode ficar vazio. */
+	textWhen?: Conditions;
 }
 
 export interface WindowConfig {
 	target: Target;
 	requires?: string;
 	variables?: Record<Target, VariableConfig[]>;
-	selects: { texts: string[]; initial: number; withoutOperand: number[] }[];
+	selects: SelectConfig[];
 	amounts: { min: number; max: number; initial: number; step: number }[];
-	reference?: SourceGroupConfig & { target: Target };
-	sources: SourceGroupConfig[];
+	numbers: { min: number; max: number; initial: number }[];
+	references: ReferenceConfig[];
+	/** `target`: tipo que vem escolhido, nas fontes com os próprios botões de mobi e usuário. */
+	sources: (SourceGroupConfig & { target?: Target })[];
 	confirm?: { title: string; body: string };
 	/** A janela tem as duas listas de mobis escolhidos. */
 	dualPicks: boolean;
-	texts: Record<"error" | "invalid" | "number" | "between" | "ok" | "cancel" | "expand" | "collapse", string>;
+	texts: Record<
+		"error" | "invalid" | "number" | "between" | "ok" | "cancel" | "expand" | "collapse" | "variableOrEmpty",
+		string
+	>;
+	/** Erros das linhas de um dataframe. */
+	rowErrors?: Record<"row" | "keyLength" | "keySyntax" | "keyRepeated", string>;
+}
+
+interface Reference {
+	text: string;
+	usesVariable: boolean;
+	target: Target;
+	/** Tipo escolhido no painel antes de "Usar o mesmo mobi ou usuário" valer. */
+	independentTarget: Target;
+	sameHolder: boolean;
+	variables: Partial<Record<Target, string>>;
+	sources: Record<string, number>;
 }
 
 interface State {
@@ -41,17 +82,9 @@ interface State {
 	choices: number[];
 	/** Valores contados em passos, como no atraso. */
 	amounts: number[];
-	reference: {
-		text: string;
-		usesVariable: boolean;
-		target: Target;
-		/** Tipo escolhido no painel antes de "Usar o mesmo mobi ou usuário" valer. */
-		independentTarget: Target;
-		sameHolder: boolean;
-		variables: Partial<Record<Target, string>>;
-	};
-	sources: Record<string, number>[];
-	referenceSources: Record<string, number>;
+	numbers: number[];
+	references: Reference[];
+	sources: { target?: Target; chosen: Record<string, number> }[];
 	delay: { mode: number; values: [number, number] };
 	checks: boolean[];
 	activePicks: 1 | 2;
@@ -74,6 +107,7 @@ const DELAY_MODES = [
 ];
 
 const INTEGER = /^\d+$/;
+const SIGNED_INTEGER = /^-?\d+$/;
 const DECIMAL = /^(\d+[.,]?|\d*[.,]\d{1,2})$/;
 
 const toNumber = (text: string) => Number(text.replace(",", "."));
@@ -87,6 +121,8 @@ export class WiredWindow extends HTMLElement {
 	private config!: WindowConfig;
 	private state!: State;
 	private history: Partial<Record<Target, string[]>> = {};
+	/** Listas que já mostraram o aviso delas. O jogo só mostra na primeira vez. */
+	private noticed = new Set<SelectConfig>();
 
 	connectedCallback() {
 		if (this.config) return;
@@ -115,23 +151,23 @@ export class WiredWindow extends HTMLElement {
 
 	private initialState(): State {
 		const { config } = this;
-		const reference = config.reference?.target ?? config.target;
 		return {
 			target: config.target,
 			variables: {},
 			selects: config.selects.map(({ initial }) => initial),
 			choices: this.all("[data-choices]").map(({ dataset }) => Number(dataset.choices)),
 			amounts: config.amounts.map(({ initial, step }) => Math.round(initial / step)),
-			reference: {
-				text: "0",
+			numbers: config.numbers.map(({ initial }) => initial),
+			references: config.references.map(({ target, value }) => ({
+				text: String(value),
 				usesVariable: false,
-				target: reference,
-				independentTarget: reference,
+				target,
+				independentTarget: target,
 				sameHolder: false,
 				variables: {},
-			},
-			sources: config.sources.map(() => ({})),
-			referenceSources: {},
+				sources: {},
+			})),
+			sources: config.sources.map(({ target }) => ({ target, chosen: {} })),
 			delay: { mode: 0, values: [0, 0] },
 			checks: this.all<HTMLInputElement>("[data-check]").map(({ defaultChecked }) => defaultChecked),
 			activePicks: 1,
@@ -142,20 +178,22 @@ export class WiredWindow extends HTMLElement {
 		this.closePopups();
 		this.state = this.initialState();
 		for (const picker of this.all("[data-picker]")) picker.dataset.tab = "user_created";
-		for (const select of this.all("[data-section='select']")) {
+		for (const select of this.all("[data-select]")) {
 			for (const option of this.all("[data-advanced]", select)) option.hidden = true;
 			const more = select.querySelector<HTMLElement>("[data-show-advanced]");
 			if (more) more.hidden = false;
 		}
 		for (const field of this.all<HTMLInputElement>("[data-text]")) field.value = "";
-		for (const button of this.all("[data-fold-toggle]")) this.toggleFold(button, false);
+		for (const button of this.all("[data-fold-toggle]")) this.toggleFold(button, button.dataset.foldToggle === "open");
 		this.toggleAdvanced(false);
 		for (const section of this.all("[data-section='delay'], [data-section='amount']")) this.setNumberError(section, "");
+		for (const input of this.all<HTMLInputElement>("[data-number]")) this.setInputError(input, "");
 		this.render(true);
 	}
 
 	private render(syncInputs = false) {
 		const { state, config } = this;
+		this.applyConditions();
 
 		for (const section of this.all("[data-section='variable']")) {
 			this.markTarget(section, state.target);
@@ -165,7 +203,7 @@ export class WiredWindow extends HTMLElement {
 			field.classList.toggle("ww-placeholder", !name);
 		}
 
-		this.all("[data-section='select']").forEach((section, index) => {
+		this.all("[data-select]").forEach((section, index) => {
 			const selected = state.selects[index];
 			this.one(".ww-field-text", section).textContent = config.selects[index].texts[selected];
 			this.all("[data-option]", section).forEach((option, position) =>
@@ -187,11 +225,18 @@ export class WiredWindow extends HTMLElement {
 			if ("reveals" in input.dataset) {
 				this.one("[data-revealed]", input.closest<HTMLElement>("[data-section]")!).hidden = !input.checked;
 			}
+			const number = input.closest("[data-check-number]")?.querySelector<HTMLInputElement>("[data-number]");
+			if (number) number.disabled = !input.checked;
 		});
-		this.all("[data-section='source']").forEach((section, index) =>
-			this.renderSource(section, config.sources[index], state.sources[index], state.target),
-		);
-		if (config.reference) this.renderReference(syncInputs);
+		this.all<HTMLInputElement>("[data-number]").forEach((input, index) => {
+			if (syncInputs) input.value = String(state.numbers[index]);
+		});
+		this.all("[data-section='source']").forEach((section, index) => {
+			const { target = state.target, chosen } = state.sources[index];
+			this.markTarget(section, target);
+			this.renderSource(section, config.sources[index], chosen, target);
+		});
+		this.all("[data-reference]").forEach((field, index) => this.renderReference(field, index, syncInputs));
 		this.renderDelay(syncInputs);
 	}
 
@@ -210,7 +255,7 @@ export class WiredWindow extends HTMLElement {
 	private renderSource(section: HTMLElement, config: SourceGroupConfig, chosen: Record<string, number>, target: Target) {
 		const group = this.groupOf(config, target);
 		const sources = config.groups[group];
-		const current = sources[chosen[group] ?? config.initial];
+		const current = sources[chosen[group] ?? config.initial[group] ?? 0];
 
 		this.one("[data-cycle] span", section).textContent = current.text;
 		for (const arrow of this.all("[data-step]", section)) (arrow as HTMLButtonElement).disabled = sources.length < 2;
@@ -222,87 +267,168 @@ export class WiredWindow extends HTMLElement {
 		picking.setAttribute("aria-pressed", String(current.picks === this.state.activePicks));
 	}
 
-	// ── Valor referência ───────────────────────────────────────────
+	// ── Campos que dependem de outros ──────────────────────────────
 
-	private get referenceDisabled() {
-		return this.config.selects.some(({ withoutOperand }, index) => withoutOperand.includes(this.state.selects[index]));
+	/** O que está escolhido em um campo com `data-id`, no formato das condições. */
+	private chosenIn(id: string) {
+		const { state, config } = this;
+		const field = this.one(`[data-id="${id}"]`);
+		const position = (selector: string) => this.all(selector).indexOf(field);
+
+		if ("select" in field.dataset) {
+			const index = position("[data-select]");
+			return config.selects[index].ids[state.selects[index]];
+		}
+		if ("choices" in field.dataset) return String(state.choices[position("[data-choices]")]);
+		if ("check" in field.dataset) return state.checks[position("[data-check]")] ? "on" : "off";
+		if (field.dataset.section === "source") return state.sources[position("[data-section='source']")].target ?? state.target;
+		const variable = this.leaves(state.target).find(({ path }) => path === state.variables[state.target]);
+		return !variable ? "" : variable.access.includes("value") ? "value" : "flag";
+	}
+
+	private holds(conditions: Conditions) {
+		return conditions.some((condition) =>
+			Object.entries(condition).every(([id, values]) => values.includes(this.chosenIn(id))),
+		);
+	}
+
+	/** Esconde e desativa o que depende de outros campos, na ordem em que aparece na janela. */
+	private applyConditions() {
+		const parse = (value: string) => JSON.parse(value) as Conditions;
+		for (const element of this.all("[data-shown-when]")) {
+			element.hidden = !this.holds(parse(element.dataset.shownWhen!));
+			// Uma opção marcada que saiu da lista dá lugar a outra.
+			if (element.hidden && "option" in element.dataset) this.replaceOption(element);
+			if (element.hidden && "choice" in element.dataset) this.replaceChoice(element);
+		}
+		for (const element of this.all<HTMLFieldSetElement>("[data-disabled-when]")) {
+			element.disabled = this.holds(parse(element.dataset.disabledWhen!));
+		}
+	}
+
+	private replaceOption(option: HTMLElement) {
+		const select = option.closest<HTMLElement>("[data-select]")!;
+		const index = this.all("[data-select]").indexOf(select);
+		if (this.state.selects[index] !== Number(option.dataset.option)) return;
+		const { levels } = this.config.selects[index];
+		const shown = this.all("[data-option]", select)
+			.filter(({ dataset }) => !dataset.shownWhen || this.holds(JSON.parse(dataset.shownWhen)))
+			.map(({ dataset }) => Number(dataset.option));
+		const value = levels?.[this.state.selects[index]].value ?? 0;
+		this.state.selects[index] = shown.filter((position) => levels && levels[position].from <= value).at(-1) ?? shown[0];
+	}
+
+	private replaceChoice(choice: HTMLElement) {
+		const group = choice.closest<HTMLElement>("[data-choices]")!;
+		const index = this.all("[data-choices]").indexOf(group);
+		if (this.state.choices[index] !== Number(choice.dataset.choice)) return;
+		const next = this.all("[data-choice]", group).find(({ dataset }) => !dataset.shownWhen);
+		this.state.choices[index] = Number(next?.dataset.choice ?? 0);
+	}
+
+	// ── Número ou variável ─────────────────────────────────────────
+
+	/** O campo de número ou variável onde está um elemento, ou `null` fora de um. */
+	private referenceOf(element: HTMLElement) {
+		const field = element.closest<HTMLElement>("[data-reference]");
+		if (!field) return null;
+		const index = this.all("[data-reference]").indexOf(field);
+		return { index, field, reference: this.state.references[index], config: this.config.references[index] };
 	}
 
 	/** "Usar o mesmo mobi ou usuário" só existe entre variáveis do mesmo mobi ou usuário. */
-	private get sameHolderAllowed() {
-		const { target, reference } = this.state;
-		return (target === "furni" || target === "user") && reference.target === target;
+	private sameHolderAllowed({ target }: Reference) {
+		return (this.state.target === "furni" || this.state.target === "user") && target === this.state.target;
 	}
 
-	private get sameHolderActive() {
-		const { reference } = this.state;
-		return reference.usesVariable && reference.sameHolder && this.sameHolderAllowed;
+	private sameHolderActive(reference: Reference) {
+		return reference.usesVariable && reference.sameHolder && this.sameHolderAllowed(reference);
 	}
 
-	private get referenceError() {
-		const { reference } = this.state;
-		if (this.referenceDisabled) return "";
-		const valid = reference.usesVariable
-			? !!reference.variables[reference.target]
-			: NUMBER.test(reference.text) && this.isInt(reference.text);
-		return valid ? "" : this.config.texts.invalid;
+	/** O campo pede uma variável com texto, como no "Texto da variável" de um dataframe. */
+	private needsText({ textWhen }: ReferenceConfig) {
+		return !!textWhen && this.holds(textWhen);
 	}
 
-	private isInt(text: string) {
-		const value = Number(text);
-		return value >= -2147483648 && value <= 2147483647;
+	private referenceError(reference: Reference, config: ReferenceConfig) {
+		const needsText = this.needsText(config);
+		const { text, usesVariable, target } = reference;
+		if (needsText && !text) return "";
+		const valid = usesVariable
+			? this.leaves(target, needsText ? "text" : "value").some(
+					({ path, selectable }) => selectable && path === reference.variables[target],
+				)
+			: !needsText && NUMBER.test(text) && Number(text) >= config.min && Number(text) <= config.max;
+		return valid ? "" : needsText ? this.config.texts.variableOrEmpty : this.config.texts.invalid;
 	}
 
-	private setReferenceText(text: string) {
-		const { reference } = this.state;
+	private setReferenceText(reference: Reference, config: ReferenceConfig, text: string) {
 		reference.text = text;
 		reference.usesVariable = !NUMBER.test(text) && text !== "-" && text !== "+";
 		if (reference.usesVariable) {
-			const match = this.leaves(reference.target).find(({ path }) => path.toLowerCase() === text.toLowerCase());
+			const requires = this.needsText(config) ? "text" : "value";
+			const match = this.leaves(reference.target, requires).find(
+				({ path, selectable }) => selectable && path.toLowerCase() === text.toLowerCase(),
+			);
 			reference.variables[reference.target] = match?.path;
 		}
 		this.render();
 	}
 
-	private setReferenceVariable(path: string | undefined) {
-		const { reference } = this.state;
+	private setReferenceVariable(reference: Reference, path: string | undefined) {
 		reference.usesVariable = true;
 		reference.variables[reference.target] = path;
 		reference.text = path ?? "";
 	}
 
-	private setReferenceTarget(target: Target) {
-		const { reference } = this.state;
+	private setReferenceTarget(reference: Reference, target: Target) {
 		reference.target = target;
 		if (reference.usesVariable) reference.text = reference.variables[target] ?? "";
 	}
 
-	private renderReference(syncInput: boolean) {
-		const { reference } = this.state;
-		const section = this.one("[data-section='reference']");
-		const field = this.one(".ww-reference", section);
-		const input = this.one<HTMLInputElement>("input", field);
-		const error = this.referenceError;
+	/** Ao trocar entre número e texto, o jogo limpa o que não serve para o novo tipo. */
+	private fitReferences() {
+		this.config.references.forEach((config, index) => {
+			const reference = this.state.references[index];
+			if (!config.textWhen || !this.referenceError(reference, config)) return;
+			const needsText = this.needsText(config);
+			reference.text = needsText ? "" : "0";
+			reference.usesVariable = needsText;
+			reference.variables = {};
+		});
+	}
+
+	private renderReference(field: HTMLElement, index: number, syncInput: boolean) {
+		const reference = this.state.references[index];
+		const config = this.config.references[index];
+		const box = this.one(".ww-reference", field);
+		const input = this.one<HTMLInputElement>("input", box);
+		const error = this.isActive(field) ? this.referenceError(reference, config) : "";
 
 		if (syncInput || document.activeElement !== input) input.value = reference.text;
-		section.classList.toggle("ww-disabled", this.referenceDisabled);
-		for (const control of this.all<HTMLInputElement>("input, button", field)) control.disabled = this.referenceDisabled;
-		field.classList.toggle("ww-invalid", !!error);
+		box.classList.toggle("ww-invalid", !!error);
 		input.setAttribute("aria-invalid", String(!!error));
-		this.setBubble(section, error);
+		this.setBubble(field, error);
 
-		const type = this.one(".ww-reference-type", field);
+		const type = this.one(".ww-reference-type", box);
 		type.hidden = !reference.usesVariable;
 		type.className = `ww-reference-type ww-target--${reference.target}`;
 		type.innerHTML = `<i class="ww-icon ww-icon--type-${reference.target}"></i>`;
 
-		this.markTarget(section, reference.target);
-		this.renderSource(section, this.config.reference!, this.state.referenceSources, reference.target);
+		this.markTarget(field, reference.target);
+		this.renderSource(field, config, reference.sources, reference.target);
 
-		const same = this.one<HTMLInputElement>("[data-same-holder]", section);
-		same.checked = reference.sameHolder;
-		same.disabled = !this.sameHolderAllowed;
-		this.one<HTMLFieldSetElement>("fieldset", section).disabled = this.sameHolderActive;
+		const same = field.querySelector<HTMLInputElement>("[data-same-holder]");
+		if (same) {
+			same.checked = reference.sameHolder;
+			same.disabled = !this.sameHolderAllowed(reference);
+		}
+		this.one<HTMLFieldSetElement>("fieldset", field).disabled = this.sameHolderActive(reference);
+	}
+
+	/** Um campo escondido ou desativado não é conferido. */
+	private isActive(field: HTMLElement) {
+		return !field.closest("[hidden], fieldset:disabled");
 	}
 
 	private setBubble(section: HTMLElement, text: string) {
@@ -352,7 +478,11 @@ export class WiredWindow extends HTMLElement {
 		else if (input.matches("[data-delay-text]")) this.typeDelay(input.value);
 		else if (input.matches("[data-amount-range]")) this.setAmount(input, Number(input.value));
 		else if (input.matches("[data-amount-text]")) this.typeAmount(input);
-		else if (input.matches(".ww-reference input")) this.setReferenceText(input.value);
+		else if (input.matches("[data-number]")) this.typeNumber(input);
+		else if (input.matches(".ww-reference input")) {
+			const { reference, config } = this.referenceOf(input)!;
+			this.setReferenceText(reference, config, input.value);
+		}
 		else if (input.matches(".ww-search")) {
 			const picker = input.closest<HTMLElement>("[data-picker]")!;
 			picker.dataset.tab = "search";
@@ -364,9 +494,9 @@ export class WiredWindow extends HTMLElement {
 	private onChange(event: Event) {
 		const input = event.target as HTMLInputElement;
 		if (input.matches("[data-same-holder]")) {
-			const { reference } = this.state;
+			const { reference } = this.referenceOf(input)!;
 			reference.sameHolder = input.checked;
-			if (input.checked) this.setReferenceVariable(reference.variables[reference.target]);
+			if (input.checked) this.setReferenceVariable(reference, reference.variables[reference.target]);
 			this.render(true);
 		}
 		if (input.matches("[data-check]")) {
@@ -448,12 +578,43 @@ export class WiredWindow extends HTMLElement {
 	private save() {
 		this.closePopups();
 		const { state } = this;
-		const error = this.config.reference ? this.referenceError : "";
+		const error = this.saveError();
 		if (error) return this.openDialog(this.config.texts.error, error, false);
 
+		for (const input of this.all<HTMLInputElement>("[data-key]")) input.value = this.normalizeKey(input.value);
 		this.remember(state.target, state.variables[state.target]);
-		if (state.reference.usesVariable) this.remember(state.reference.target, state.reference.variables[state.reference.target]);
+		for (const { usesVariable, target, variables } of state.references) {
+			if (usesVariable) this.remember(target, variables[target]);
+		}
 		for (const picker of this.all("[data-picker]")) this.renderVariables(picker);
+	}
+
+	/** Primeiro erro da janela, na ordem em que o jogo confere. */
+	private saveError() {
+		const { rowErrors } = this.config;
+		const keys: string[] = [];
+		for (const field of this.all("[data-reference]")) {
+			const { reference, config } = this.referenceOf(field)!;
+			const error = this.isActive(field) ? this.referenceError(reference, config) : "";
+			const row = field.closest<HTMLElement>("[data-row]");
+			if (!row || !rowErrors) {
+				if (error) return error;
+				continue;
+			}
+			if (!this.isActive(row)) continue;
+
+			const key = this.normalizeKey(this.one<HTMLInputElement>("[data-key]", row).value);
+			const rowError = !key || key.length > 40 ? rowErrors.keyLength : !/^\w+$/.test(key) ? rowErrors.keySyntax : error;
+			if (rowError) return rowErrors.row.replace("%number%", row.dataset.row!).replace("%error%", rowError);
+			if (keys.includes(key)) return rowErrors.keyRepeated;
+			keys.push(key);
+		}
+		return "";
+	}
+
+	/** O jogo guarda a chave de um dataframe em minúsculas e com sublinhados no lugar dos espaços. */
+	private normalizeKey(key: string) {
+		return key.trim().replaceAll(" ", "_").toLowerCase();
 	}
 
 	/** A aba de recentes só recebe a variável quando a configuração é salva. */
@@ -491,7 +652,7 @@ export class WiredWindow extends HTMLElement {
 				<div class="ww-dialog-actions"><button type="button" data-dialog="cancel" class="ww-dialog-cancel"></button><button type="button" data-dialog="ok" class="ww-dialog-ok"></button></div>
 			</div>`;
 		this.one(".ww-dialog-title span", dialog).textContent = title;
-		this.one(".ww-dialog-body", dialog).textContent = body.replaceAll("\\n", "\n");
+		this.one(".ww-dialog-body", dialog).textContent = body;
 		this.one(".ww-dialog-close", dialog).setAttribute("aria-label", this.config.texts.cancel);
 		this.one(".ww-dialog-box", dialog).setAttribute("aria-label", title);
 		const cancelButton = this.one(".ww-dialog-cancel", dialog);
@@ -538,11 +699,18 @@ export class WiredWindow extends HTMLElement {
 	}
 
 	private chooseOption(button: HTMLElement) {
-		const section = button.closest<HTMLElement>("[data-section]")!;
-		this.state.selects[this.all("[data-section='select']").indexOf(section)] = Number(button.dataset.option);
+		const field = button.closest<HTMLElement>("[data-select]")!;
+		const index = this.all("[data-select]").indexOf(field);
+		this.state.selects[index] = Number(button.dataset.option);
 		this.closePopups();
+		this.fitReferences();
 		this.render(true);
-		this.one("[data-open]", section).focus();
+		this.one("[data-open]", field).focus();
+
+		const select = this.config.selects[index];
+		if (select.notice?.option !== select.ids[this.state.selects[index]] || this.noticed.has(select)) return;
+		this.noticed.add(select);
+		this.openDialog(select.notice.title, select.notice.body, false, () => this.one("[data-open]", field).focus());
 	}
 
 	private showAdvancedOptions(button: HTMLElement) {
@@ -600,6 +768,22 @@ export class WiredWindow extends HTMLElement {
 		if (label) label.textContent = label.dataset.amountLabel!.replace(/%\w+%/, value);
 	}
 
+	private typeNumber(input: HTMLInputElement) {
+		const index = this.all("[data-number]").indexOf(input);
+		const { min, max } = this.config.numbers[index];
+		const value = Number(input.value);
+		if (!SIGNED_INTEGER.test(input.value)) return this.setInputError(input, this.config.texts.number);
+		if (value < min || value > max) return this.setInputError(input, this.betweenText(min, max));
+		this.state.numbers[index] = value;
+		this.setInputError(input, "");
+	}
+
+	private setInputError(input: HTMLInputElement, text: string) {
+		input.classList.toggle("ww-invalid", !!text);
+		input.setAttribute("aria-invalid", String(!!text));
+		this.setBubble(input.closest<HTMLElement>(".ww-number")!, text);
+	}
+
 	private betweenText(min: number, max: number) {
 		return this.config.texts.between.replace("%min%", String(min)).replace("%max%", String(max));
 	}
@@ -618,32 +802,37 @@ export class WiredWindow extends HTMLElement {
 		const { state } = this;
 		const target = button.dataset.target as Target;
 		const section = button.closest<HTMLElement>("[data-section]")!;
-		const wasActive = this.sameHolderActive;
+		const inside = this.referenceOf(button);
 
-		if (section.dataset.section === "reference") {
-			state.reference.independentTarget = target;
-			this.setReferenceTarget(target);
+		if (inside) {
+			inside.reference.independentTarget = target;
+			this.setReferenceTarget(inside.reference, target);
+		} else if (section.dataset.section === "source") {
+			state.sources[this.all("[data-section='source']").indexOf(section)].target = target;
 		} else {
 			this.closePopups();
+			const wereSame = state.references.filter((reference) => this.sameHolderActive(reference));
 			state.target = target;
-			if (wasActive && !this.sameHolderActive) this.setReferenceTarget(state.reference.independentTarget);
+			for (const reference of wereSame) {
+				if (!this.sameHolderActive(reference)) this.setReferenceTarget(reference, reference.independentTarget);
+			}
 		}
 		this.render(true);
-		for (const picker of this.all("[data-picker]", section)) {
+		for (const picker of this.all("[data-picker]", inside?.field ?? section)) {
 			this.one<HTMLInputElement>(".ww-search", picker).value = this.selectedIn(picker) ?? "";
 			this.renderVariables(picker);
 		}
 	}
 
 	private moveSource(button: HTMLElement, step: number) {
-		const section = button.closest<HTMLElement>("[data-section]")!;
-		const reference = section.dataset.section === "reference";
-		const index = this.all("[data-section='source']").indexOf(section);
-		const config = reference ? this.config.reference! : this.config.sources[index];
-		const chosen = reference ? this.state.referenceSources : this.state.sources[index];
-		const group = this.groupOf(config, reference ? this.state.reference.target : this.state.target);
+		const inside = this.referenceOf(button);
+		const index = this.all("[data-section='source']").indexOf(button.closest<HTMLElement>("[data-section]")!);
+		const config = inside?.config ?? this.config.sources[index];
+		const target = (inside?.reference ?? this.state.sources[index]).target ?? this.state.target;
+		const chosen = inside?.reference.sources ?? this.state.sources[index].chosen;
+		const group = this.groupOf(config, target);
 		const total = config.groups[group].length;
-		chosen[group] = ((chosen[group] ?? config.initial) + step + total) % total;
+		chosen[group] = ((chosen[group] ?? config.initial[group] ?? 0) + step + total) % total;
 		this.render();
 	}
 
@@ -655,33 +844,37 @@ export class WiredWindow extends HTMLElement {
 
 	// ── Escolha de variável ────────────────────────────────────────
 
-	private isReference(element: HTMLElement) {
-		return element.closest<HTMLElement>("[data-section]")!.dataset.section === "reference";
+	private targetOf(element: HTMLElement) {
+		return this.referenceOf(element)?.reference.target ?? this.state.target;
 	}
 
-	private targetOf(element: HTMLElement) {
-		return this.isReference(element) ? this.state.reference.target : this.state.target;
+	/** O que uma variável precisa ter para servir no campo dessa lista. */
+	private requiresIn(picker: HTMLElement) {
+		const inside = this.referenceOf(picker);
+		if (!inside) return this.config.requires;
+		return this.needsText(inside.config) ? "text" : "value";
 	}
 
 	private selectedIn(picker: HTMLElement) {
-		const { state } = this;
-		if (!this.isReference(picker)) return state.variables[state.target];
-		return state.reference.usesVariable ? state.reference.variables[state.reference.target] : undefined;
+		const reference = this.referenceOf(picker)?.reference;
+		if (!reference) return this.state.variables[this.state.target];
+		return reference.usesVariable ? reference.variables[reference.target] : undefined;
 	}
 
 	private select(picker: HTMLElement, path: string | undefined) {
-		if (this.isReference(picker)) this.setReferenceVariable(path);
+		const reference = this.referenceOf(picker)?.reference;
+		if (reference) this.setReferenceVariable(reference, path);
 		else this.state.variables[this.state.target] = path;
 		delete picker.dataset.typed;
 	}
 
 	private leaves(target: Target, requires?: string) {
-		const result: { path: string; selectable: boolean }[] = [];
+		const result: { path: string; access: string[]; selectable: boolean }[] = [];
 		const visit = (variables: VariableConfig[], parent: string) => {
 			for (const { name, access, children } of variables) {
 				const path = parent ? `${parent}.${name}` : name;
 				if (children) visit(children, path);
-				else result.push({ path, selectable: !requires || access.includes(requires) });
+				else result.push({ path, access, selectable: !requires || access.includes(requires) });
 			}
 		};
 		visit(this.config.variables?.[target] ?? [], "");
@@ -716,7 +909,7 @@ export class WiredWindow extends HTMLElement {
 	private nodesFor(picker: HTMLElement) {
 		const target = this.targetOf(picker);
 		const tab = picker.dataset.tab ?? "user_created";
-		const leaves = this.leaves(target, this.isReference(picker) ? undefined : this.config.requires);
+		const leaves = this.leaves(target, this.requiresIn(picker));
 
 		if (tab === "all") return this.tree(leaves, false);
 		if (tab === "recent") {
@@ -824,11 +1017,10 @@ export class WiredWindow extends HTMLElement {
 			if ("group" in row.dataset) this.openSubmenu(row);
 			return;
 		}
-		const section = row.closest<HTMLElement>("[data-section]")!;
 		this.select(row.closest<HTMLElement>("[data-picker]")!, row.dataset.path);
 		this.closePopups();
 		this.render(true);
-		this.one("[data-open]", section).focus();
+		this.one("[data-open]", row.closest<HTMLElement>("[data-popup-root]")!).focus();
 	}
 
 	private clearSearch(button: HTMLElement) {
@@ -847,7 +1039,7 @@ export class WiredWindow extends HTMLElement {
 		if (!this.finishTyping(picker) && first?.path && first.selectable) this.select(picker, first.path);
 		this.closePopups();
 		this.render(true);
-		this.one("[data-open]", picker.closest<HTMLElement>("[data-section]")!).focus();
+		this.one("[data-open]", picker.closest<HTMLElement>("[data-popup-root]")!).focus();
 	}
 
 	/** Ao fechar a lista, o nome digitado por inteiro vale como escolha, e o campo vazio limpa. */
@@ -855,8 +1047,7 @@ export class WiredWindow extends HTMLElement {
 		if (picker.dataset.typed === undefined) return false;
 		delete picker.dataset.typed;
 		const text = this.one<HTMLInputElement>(".ww-search", picker).value;
-		const requires = this.isReference(picker) ? undefined : this.config.requires;
-		const match = this.leaves(this.targetOf(picker), requires).find(({ path, selectable }) => selectable && path === text);
+		const match = this.leaves(this.targetOf(picker), this.requiresIn(picker)).find(({ path, selectable }) => selectable && path === text);
 		if (!match && text) return false;
 		this.select(picker, match?.path);
 		this.render(true);

@@ -1,18 +1,22 @@
 ---
 import { t } from "@utils/wiredTexts";
 import type { SourceView } from "@utils/wiredWindowConfig";
+import type { VariableTarget } from "../../data/wiredWindows";
 import PickingButton from "./PickingButton.astro";
 import SourceCycle from "./SourceCycle.astro";
+import TargetButtons from "./TargetButtons.astro";
 
 type Props = SourceView;
 
-const { title, current, canPick } = Astro.props;
+const { id, title, current, canPick, sources, target } = Astro.props;
+const targets = Object.keys(sources) as VariableTarget[];
 ---
 
-<div class:list={["ww-section ww-section--source", { "ww-section--no-picking": !canPick }]} data-section="source">
+<div class:list={["ww-section ww-section--source", { "ww-section--no-picking": !canPick && !target }]} data-section="source" data-id={id}>
 	<div class="ww-row">
 		<strong class="ww-label">{t(title)}</strong>
 		<PickingButton />
+		{target && <TargetButtons targets={targets} initial={target} label={t(title)} />}
 	</div>
 	<SourceCycle current={current} />
 </div>

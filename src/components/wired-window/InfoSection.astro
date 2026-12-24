@@ -1,0 +1,17 @@
+---
+// "Informações de uso": a explicação que o jogo mostra na própria janela.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import FoldButton from "./FoldButton.astro";
+
+type Props = SectionOf<"info">;
+
+const { text, folded } = Astro.props;
+const title = t("wiredfurni.params.general_box_info");
+---
+
+<div class="ww-section ww-section--info" data-section="info">
+	<strong class="ww-label">{title}</strong>
+	<FoldButton label={title} folded={folded} />
+	<div class="ww-hint" data-fold hidden={folded}>{t(text)}</div>
+</div>

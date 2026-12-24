@@ -1,0 +1,14 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import NumberInput from "./NumberInput.astro";
+
+type Props = SectionOf<"numbers">;
+
+const { title, fields } = Astro.props;
+---
+
+<div class="ww-section ww-section--numbers" data-section="numbers">
+	<strong class="ww-label">{t(title)}</strong>
+	{fields.map(({ key, initial }) => <NumberInput text={t(key ?? title)} initial={initial} />)}
+</div>

@@ -1,0 +1,20 @@
+---
+// Campo de número sem barra deslizante. Sem `text`, o nome dele vem em `label`.
+interface Props {
+	text?: string;
+	label?: string;
+	initial: number;
+	/** O campo depende de uma caixa que vem desmarcada. */
+	disabled?: boolean;
+}
+
+const { text, label, initial, disabled } = Astro.props;
+---
+
+<div class="ww-field-wrap ww-number">
+	<label>
+		{text && <span>{text}</span>}
+		<input type="text" inputmode="numeric" class="ww-field" value={initial} autocomplete="off" aria-label={label} disabled={disabled} data-number />
+	</label>
+	<div class="ww-bubble" role="alert" hidden></div>
+</div>

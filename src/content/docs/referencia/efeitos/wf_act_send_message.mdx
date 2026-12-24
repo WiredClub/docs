@@ -42,6 +42,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
@@ -75,7 +76,7 @@ Ao abrir a janela, primeiro escolha de onde virá a mensagem: do texto do ativad
 
 Quando essa pilha for acionada, a mensagem seguirá pela rede da torre selecionada. O texto recebido ficará disponível para os Wireds da pilha iniciada pelo ativador de recebimento. Você pode, por exemplo, mostrá-lo em uma mensagem ou utilizá-lo como parte de outro texto.
 
-![Janela do efeito Enviar Mensagem na Rede com a origem Do Ativador WIRED selecionada, campo Mensagem desativado e atraso em zero segundos.](@assets/wf_act_send_message/01-janela-do-wired.png)
+<WiredWindow label="Janela do efeito Enviar Mensagem na Rede com a origem Do Ativador WIRED selecionada, campo Mensagem desativado e atraso em zero segundos." />
 
 ### Origem da mensagem
 

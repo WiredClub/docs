@@ -1,43 +1,17 @@
 ---
-// Valor referência: um número ou uma variável, escolhida no painel que abre ao lado do campo.
+import { conditions, type ReferenceView } from "@utils/wiredWindowConfig";
 import { t } from "@utils/wiredTexts";
-import type { ReferenceView } from "@utils/wiredWindowConfig";
-import PickingButton from "./PickingButton.astro";
-import SourceCycle from "./SourceCycle.astro";
-import TargetButtons from "./TargetButtons.astro";
+import ReferenceField from "./ReferenceField.astro";
 
 type Props = ReferenceView;
 
-const { title, initial, current } = Astro.props;
-const openLabel = t("wiredfurni.params.variables.reference_value.popup");
-const sourceTitle = t("wiredfurni.params.sources.merged.title.variables");
+const { title, ...field } = Astro.props;
+const titles = typeof title === "string" ? [{ text: title, shownWhen: undefined }] : title;
 ---
 
 <div class="ww-section" data-section="reference">
-	<strong class="ww-label">{t(title)}</strong>
-	<div class="ww-field-wrap" data-popup-root>
-		<div class="ww-bubble" role="alert" hidden></div>
-		<div class="ww-field ww-reference">
-			<input type="text" value="0" autocomplete="off" spellcheck="false" aria-label={t(title)} />
-			<i class="ww-reference-type" hidden></i>
-			<button type="button" data-open="reference" aria-haspopup="dialog" aria-expanded="false" aria-label={openLabel} title={openLabel}>
-				<i class="ww-icon ww-icon--choose-variable"></i>
-			</button>
-		</div>
-		<div class="ww-popup ww-popup--reference" data-popup="reference" hidden>
-			<fieldset class="ww-reference-source">
-				<div class="ww-row">
-					<strong class="ww-label">{sourceTitle}</strong>
-					<PickingButton />
-					<TargetButtons targets={["furni", "user", "global", "context"]} initial={initial} label={sourceTitle} />
-				</div>
-				<SourceCycle current={current} />
-			</fieldset>
-			<label class="ww-check">
-				<input type="checkbox" data-same-holder disabled />
-				<span>{t("wiredfurni.params.variables.reference_value.same_holder")}</span>
-			</label>
-			<div class="ww-picker" data-picker></div>
-		</div>
-	</div>
+	{titles.map(({ text, shownWhen }, index) => (
+		<strong class="ww-label" data-shown-when={JSON.stringify(conditions(shownWhen))} hidden={index > 0}>{t(text)}</strong>
+	))}
+	<ReferenceField {...field} label={t(titles[0].text)} />
 </div>

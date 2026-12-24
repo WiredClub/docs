@@ -1,0 +1,36 @@
+---
+// Linha de um dataframe. O tipo escolhido troca o campo do valor.
+import { t } from "@utils/wiredTexts";
+import type { ContainerOf, ReferenceView } from "@utils/wiredWindowConfig";
+import type { SectionOf } from "../../data/wiredWindows";
+import ReferenceField from "./ReferenceField.astro";
+import SelectField from "./SelectField.astro";
+
+type Props = ContainerOf<"row">;
+
+const { number, sections } = Astro.props;
+const [mode, value] = sections as [SectionOf<"select">, ReferenceView];
+const only = (...ids: string[]) => JSON.stringify([{ [mode.id!]: ids }]);
+const text = { type: "text", class: "ww-field ww-text", "data-text": "", autocomplete: "off", spellcheck: "false" } as const;
+---
+
+<div class="ww-section ww-section--row" data-section="row" data-row={number}>
+	<strong class="ww-label">{t("wiredfurni.params.link.row", { number })}</strong>
+	<div class="ww-row">
+		<label>
+			<span>{t("wiredfurni.params.link.key")}</span>
+			<input {...text} maxlength="40" data-key />
+		</label>
+		<SelectField {...mode} label={t(mode.title)} />
+	</div>
+	<div class="ww-row" data-shown-when={only("number", "text")}>
+		<span>{t("wiredfurni.params.link.value")}</span>
+		<ReferenceField {...value} label={t("wiredfurni.params.link.value")} />
+	</div>
+	<div class="ww-row" data-shown-when={only("message")} hidden>
+		<label>
+			<span>{t("wiredfurni.params.link.message")}</span>
+			<input {...text} maxlength="200" />
+		</label>
+	</div>
+</div>

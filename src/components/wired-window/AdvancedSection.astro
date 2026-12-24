@@ -1,15 +1,15 @@
 ---
 // Fontes escondidas atrás de "Mostrar configurações avançadas".
 import { t } from "@utils/wiredTexts";
-import type { AdvancedView } from "@utils/wiredWindowConfig";
-import SourceSection from "./SourceSection.astro";
+import type { ContainerOf } from "@utils/wiredWindowConfig";
+import Section from "./Section.astro";
 
-type Props = AdvancedView;
+type Props = ContainerOf<"advanced">;
 
 const { sections } = Astro.props;
 ---
 
 <button type="button" class="ww-advanced-toggle" data-advanced-toggle aria-expanded="false">{t("wiredfurni.params.sources.expand")}</button>
 <div data-advanced-sections hidden>
-	{sections.map((section) => <SourceSection {...section} />)}
+	{sections.map((section) => <Section section={section} />)}
 </div>

@@ -3,15 +3,17 @@
 
 import {
 	MAX_PICKED_FURNI,
-	PICKED_SOURCES,
+	PICK_LISTS,
 	WIRED_VARIABLES,
 	WIRED_WINDOWS,
+	type NumberField,
+	type ReferenceSection,
 	type SectionOf,
 	type SourceKey,
 	type SourceSection,
 	type VariableTarget,
+	type When,
 	type WiredSection,
-	type WiredWindowDefinition,
 } from "../data/wiredWindows";
 import { optionText, t } from "./wiredTexts";
 import type { SourceGroupConfig, WindowConfig } from "./wiredWindow";
@@ -22,18 +24,33 @@ export type SourceView = SourceSection & {
 	/** A seção pode mostrar o botão "Habilitar escolha de mobis". */
 	canPick: boolean;
 };
-export type ReferenceView = SectionOf<"reference"> & { current: string };
-export type AdvancedView = { kind: "advanced"; sections: SourceView[] };
-export type SectionView =
-	| Exclude<WiredSection, { kind: "source" | "reference" | "advanced" }>
+export type ReferenceView = ReferenceSection & { current: string };
+type Container = Extract<WiredSection, { sections: unknown }>;
+interface Nested {
+	sections: SectionView[];
+}
+/** Seção com outras dentro, como as configurações avançadas. */
+export type ContainerOf<K extends Container["kind"]> = Omit<SectionOf<K>, "sections"> & Nested;
+export type SectionView = (
+	| Exclude<WiredSection, SourceSection | ReferenceSection | Container>
 	| SourceView
 	| ReferenceView
-	| AdvancedView;
+	| ContainerOf<"advanced">
+	| ContainerOf<"group">
+	| ContainerOf<"row">
+) & {
+	/** Como a seção começa, pelas condições dela. */
+	starts?: { hidden: boolean; disabled: boolean };
+};
 
 type Sources = Pick<SourceSection, "sources" | "initial">;
 
 const keysOf = ({ sources }: Sources): SourceKey[] =>
 	Array.isArray(sources) ? sources : Object.values(sources).flat();
+
+/** Todas as seções, com as que ficam dentro de outras, na ordem em que aparecem na página. */
+const flatten = (sections: WiredSection[]): WiredSection[] =>
+	sections.flatMap((section) => ("sections" in section ? [section, ...flatten(section.sections)] : [section]));
 
 export function buildWindow(classname: string) {
 	const definition = WIRED_WINDOWS[classname];
@@ -41,32 +58,43 @@ export function buildWindow(classname: string) {
 		throw new Error(`<WiredWindow />: não há janela descrita para "${classname}" em src/data/wiredWindows.ts`);
 	}
 
-	const variable = ofKind(definition, "variable")[0];
-	const reference = ofKind(definition, "reference")[0];
-	const confirm = ofKind(definition, "checks").find((section) => section.confirm)?.confirm;
-	const sources = definition.sections.flatMap((section) =>
-		section.kind === "source" ? [section] : section.kind === "advanced" ? section.sections : [],
-	);
+	const all = flatten(definition.sections);
+	const ofKind = <K extends WiredSection["kind"]>(kind: K) =>
+		all.filter((section): section is SectionOf<K> => section.kind === kind);
+
+	const variable = ofKind("variable")[0];
+	const references = ofKind("reference");
+	const sources = ofKind("source");
+	const confirm = ofKind("checks").find((section) => section.confirm)?.confirm;
 	const target: VariableTarget = variable?.initial ?? "user";
 
-	const usedSources = [...sources, ...(reference ? [reference] : [])].flatMap(keysOf);
-	const dualPicks = PICKED_SOURCES.every((key) => usedSources.includes(key));
+	const lists = [...sources, ...references].flatMap(keysOf).map((key) => PICK_LISTS[key]);
+	const dualPicks = lists.includes(1) && lists.includes(2);
 	// Com a seção "Selecionar Mobi [0/20]", a contagem fica nela e sai do nome da fonte.
-	const showCount = dualPicks || !ofKind(definition, "picks").length;
+	const showCount = dualPicks || !ofKind("picks").length;
 	const groupsOf = (section: Sources) => sourceGroups(section, showCount);
 
 	const config: WindowConfig = {
 		target,
 		requires: variable?.requires,
-		variables: variable || reference ? WIRED_VARIABLES : undefined,
-		selects: ofKind(definition, "select").map(selectConfig),
-		amounts: definition.sections.flatMap((section) => {
+		variables: variable || references.length ? WIRED_VARIABLES : undefined,
+		selects: ofKind("select").map(selectConfig),
+		amounts: all.flatMap((section) => {
 			if (section.kind !== "amount" && section.kind !== "slider") return [];
 			const { min, initial } = section.kind === "amount" ? section : { min: 0, initial: 0 };
 			return [{ min, max: section.max, initial, step: section.step ?? 1 }];
 		}),
-		reference: reference && { ...groupsOf(reference), target: reference.initial },
-		sources: sources.map(groupsOf),
+		numbers: all.flatMap(numberFields).map(({ min, max, initial }) => ({ min, max, initial })),
+		references: references.map((section) => ({
+			...groupsOf(section),
+			target: section.target,
+			value: section.value ?? 0,
+			min: section.min ?? -2147483648,
+			max: section.max ?? 2147483647,
+			sameHolder: !!section.sameHolder,
+			textWhen: conditions(section.textWhen),
+		})),
+		sources: sources.map((section) => ({ ...groupsOf(section), target: section.target })),
 		confirm: confirm && { title: t(confirm.title), body: t(confirm.body) },
 		dualPicks,
 		texts: {
@@ -78,53 +106,105 @@ export function buildWindow(classname: string) {
 			cancel: t("cancel"),
 			expand: t("wiredfurni.params.sources.expand"),
 			collapse: t("wiredfurni.params.sources.collapse"),
+			variableOrEmpty: t("wiredfurni.params.variables.reference_value.variable_or_empty"),
 		},
+		rowErrors: ofKind("row").length
+			? {
+					row: t("wiredfurni.params.link.row_error"),
+					keyLength: t("wiredfurni.error.link.key_length"),
+					keySyntax: t("wiredfurni.error.variables.name_syntax"),
+					keyRepeated: t("wiredfurni.error.variables.name_uniq"),
+				}
+			: undefined,
 	};
 
-	const sourceView = (section: SourceSection): SourceView => ({
-		...section,
-		current: currentSource(groupsOf(section), target),
-		canPick: dualPicks && keysOf(section).some((key) => PICKED_SOURCES.includes(key)),
+	const chosen = initialChoices(all, target);
+	const holds = (when: When) =>
+		conditions(when)!.some((condition) =>
+			Object.entries(condition).every(([id, values]) => values.includes(chosen[id])),
+		);
+	const view = (section: WiredSection): SectionView => ({
+		...sectionView(section),
+		starts: {
+			hidden: !!section.shownWhen && !holds(section.shownWhen),
+			disabled: !!section.disabledWhen && holds(section.disabledWhen),
+		},
 	});
-	const sections = definition.sections.map((section): SectionView => {
-		if (section.kind === "source") return sourceView(section);
-		if (section.kind === "advanced") return { ...section, sections: section.sections.map(sourceView) };
-		if (section.kind === "reference") return { ...section, current: currentSource(groupsOf(section), section.initial) };
+	const sectionView = (section: WiredSection): SectionView => {
+		if (section.kind === "source") {
+			return {
+				...section,
+				current: currentSource(groupsOf(section), section.target ?? target),
+				canPick: dualPicks && keysOf(section).some((key) => PICK_LISTS[key]),
+			};
+		}
+		if (section.kind === "reference") return { ...section, current: currentSource(groupsOf(section), section.target) };
+		if ("sections" in section) return { ...section, sections: section.sections.map(view) } as SectionView;
 		return section;
-	});
+	};
 
 	const { kind, link, width } = definition;
-	return { kind, link, width, sections, config };
+	return { kind, link, width, sections: definition.sections.map(view), config };
 }
 
-function ofKind<K extends WiredSection["kind"]>({ sections }: WiredWindowDefinition, kind: K) {
-	return sections.filter((section): section is SectionOf<K> => section.kind === kind);
+/** O que vem escolhido em cada seção com `id`, no formato das condições. */
+function initialChoices(sections: WiredSection[], target: VariableTarget) {
+	const choices: Record<string, string> = {};
+	for (const section of sections) {
+		if (!section.id) continue;
+		if (section.kind === "select") choices[section.id] = section.options[section.initial ?? 0].id;
+		else if (section.kind === "choice") choices[section.id] = String(section.initial ?? 0);
+		else if (section.kind === "source") choices[section.id] = section.target ?? target;
+		else if (section.kind === "group") choices[section.id] = "off";
+		else if (section.kind === "checks") choices[section.id] = section.checked?.length ? "on" : "off";
+		else choices[section.id] = "";
+	}
+	return choices;
 }
 
-function selectConfig({ options, initial = 0, advanced = [], withoutOperand = [] }: SectionOf<"select">) {
+/** Condições no formato que o navegador lê: basta uma da lista valer. */
+export function conditions(when?: When) {
+	if (!when) return undefined;
+	return (Array.isArray(when) ? when : [when]).map((condition) =>
+		Object.fromEntries(Object.entries(condition).map(([id, values]) => [id, values.map(String)])),
+	);
+}
+
+function numberFields(section: WiredSection): NumberField[] {
+	if (section.kind === "numbers") return section.fields;
+	if (section.kind !== "checks") return [];
+	return section.options.flatMap((option) => (typeof option === "string" ? [] : [option.number]));
+}
+
+function selectConfig({ options, initial = 0, advanced = [], notice }: SectionOf<"select">) {
 	const all = [...options, ...advanced];
 	return {
+		ids: all.map(({ id }) => id),
 		texts: all.map(optionText),
 		initial,
-		withoutOperand: withoutOperand.map((id) => all.findIndex((option) => option.id === id)),
+		levels: all.some(({ level }) => level) ? all.map(({ level }) => level ?? { value: 0, from: 0 }) : undefined,
+		notice: notice && { option: notice.option, title: t(notice.title), body: t(notice.body) },
 	};
 }
 
-function sourceGroups({ sources, initial }: Sources, showCount: boolean): SourceGroupConfig {
+function sourceGroups({ sources, initial = {} }: Sources, showCount: boolean): SourceGroupConfig {
 	const groups: Record<string, SourceKey[]> = Array.isArray(sources) ? { fixed: sources } : sources;
+	const first: Record<string, SourceKey> = typeof initial === "string" ? { fixed: initial } : initial;
 	return {
 		groups: Object.fromEntries(
 			Object.entries(groups).map(([group, keys]) => [group, keys.map((key) => sourceConfig(key, showCount))]),
 		),
-		initial: initial && groups.fixed ? groups.fixed.indexOf(initial) : 0,
+		initial: Object.fromEntries(Object.entries(first).map(([group, key]) => [group, groups[group].indexOf(key)])),
 	};
 }
 
 function sourceConfig(key: SourceKey, showCount: boolean) {
-	const picks = (PICKED_SOURCES.indexOf(key) + 1) as 0 | 1 | 2;
+	const picks = PICK_LISTS[key] ?? 0;
 	const text = t(`wiredfurni.params.sources.${key}`);
 	return { text: picks && showCount ? `${text} [0/${MAX_PICKED_FURNI}]` : text, picks };
 }
 
-const currentSource = ({ groups, initial }: SourceGroupConfig, target: VariableTarget) =>
-	(groups.fixed ?? groups[target])[initial].text;
+function currentSource({ groups, initial }: SourceGroupConfig, target: VariableTarget) {
+	const group = groups.fixed ? "fixed" : target;
+	return groups[group][initial[group] ?? 0].text;
+}
