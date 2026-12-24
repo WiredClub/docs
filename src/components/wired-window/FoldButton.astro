@@ -1,0 +1,12 @@
+---
+// Seta que abre e recolhe uma seção. O script procura o conteúdo dela em `data-fold`.
+interface Props {
+	label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button type="button" class="ww-fold" data-fold-toggle aria-expanded="false" aria-label={label}>
+	<i class="ww-icon ww-icon--chevron"></i>
+</button>

@@ -18,7 +18,14 @@ const OUTPUT_FILE = join(
 );
 
 const PREFIXES = ["wiredfurni."];
-const EXTRA_KEYS = ["cancel", "generic.ok"];
+const HAND_ITEMS = [0, 2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128];
+const EXTRA_KEYS = [
+	"cancel",
+	"generic.ok",
+	"wired.ui.replacement",
+	"wired.ui.window_id",
+	...HAND_ITEMS.map((id) => `handitem${id}`),
+];
 
 const response = await fetch(TEXTS_URL);
 if (!response.ok) {

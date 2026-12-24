@@ -5,16 +5,16 @@ import NumberSection from "./NumberSection.astro";
 
 type Props = SectionOf<"amount">;
 
-const { title, min, max, initial } = Astro.props;
+const { title, min, max, initial, step = 1 } = Astro.props;
 ---
 
 <NumberSection
 	name="amount"
 	title={t(title)}
-	min={min}
-	max={max}
-	initial={initial}
-	inputmode="numeric"
+	min={Math.round(min / step)}
+	max={Math.round(max / step)}
+	initial={Math.round(initial / step)}
+	inputmode={step < 1 ? "decimal" : "numeric"}
 	decrease="Diminuir o valor"
 	increase="Aumentar o valor"
 />

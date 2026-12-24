@@ -5,12 +5,16 @@ interface Props {
 	option: string;
 	/** Caixa logo abaixo de outro campo, na mesma seção. */
 	inline?: boolean;
+	/** Caixa que já vem marcada. */
+	checked?: boolean;
+	/** Caixa que mostra o campo da seção quando está marcada. */
+	reveals?: boolean;
 }
 
-const { option, inline } = Astro.props;
+const { option, inline, checked, reveals } = Astro.props;
 ---
 
 <label class:list={["ww-check", { "ww-check--row": inline }]}>
-	<input type="checkbox" data-check />
+	<input type="checkbox" data-check data-reveals={reveals && ""} checked={checked} />
 	<span>{t(option)}</span>
 </label>

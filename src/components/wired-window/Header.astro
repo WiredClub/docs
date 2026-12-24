@@ -5,9 +5,11 @@ interface Props {
 	/** Primeira linha do título, como "EFEITO WIRED". */
 	kind: string;
 	name: string;
+	/** Texto oficial do link que algumas janelas mostram abaixo do nome. */
+	link?: string;
 }
 
-const { kind, name } = Astro.props;
+const { kind, name, link } = Astro.props;
 ---
 
 <div class="ww-header">
@@ -17,4 +19,6 @@ const { kind, name } = Astro.props;
 	<button type="button" class="ww-button ww-header-close" data-reset aria-label={t("wiredfurni.params.menu.close")}><i class="ww-icon ww-icon--close"></i></button>
 	<strong class="ww-kind">{kind}</strong>
 	<span class="ww-name">{name}</span>
+	{/* No jogo, o link age sobre o quarto. Aqui ele também é só parte do desenho. */}
+	{link && <span class="ww-header-link">{t(link)}</span>}
 </div>

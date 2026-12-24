@@ -1,9 +1,12 @@
 ---
 // Número com campo e barra deslizante, usado no atraso e em seções como a pontuação.
 // `name` entra nos atributos que o script procura: `data-delay-text`, `data-amount-text`...
+import Slider from "./Slider.astro";
+
 interface Props {
 	name: "delay" | "amount";
 	title: string;
+	/** Limites e valor contados em passos. */
 	min: number;
 	max: number;
 	initial: number;
@@ -13,7 +16,6 @@ interface Props {
 }
 
 const { name, title, min, max, initial, inputmode, decrease, increase } = Astro.props;
-const move = (step: number) => ({ [`data-${name}-move`]: step });
 ---
 
 <div class="ww-section ww-section--delay" data-section={name}>
@@ -27,9 +29,5 @@ const move = (step: number) => ({ [`data-${name}-move`]: step });
 		<div class="ww-bubble" role="alert" hidden></div>
 		<slot />
 	</div>
-	<div class="ww-slider">
-		<button type="button" class="ww-button" aria-label={decrease} {...move(-1)}><i class="ww-icon ww-icon--arrow-left"></i></button>
-		<input type="range" min={min} max={max} step="1" value={initial} aria-label={title} {...{ [`data-${name}-range`]: "" }} />
-		<button type="button" class="ww-button" aria-label={increase} {...move(1)}><i class="ww-icon ww-icon--arrow-right"></i></button>
-	</div>
+	<Slider name={name} label={title} min={min} max={max} initial={initial} decrease={decrease} increase={increase} />
 </div>

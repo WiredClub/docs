@@ -7,6 +7,7 @@ import "./wired-window/wired-window.css";
 import { buildWindow, type SectionView } from "@utils/wiredWindowConfig";
 import AdvancedSection from "./wired-window/AdvancedSection.astro";
 import AmountSection from "./wired-window/AmountSection.astro";
+import AvatarSection from "./wired-window/AvatarSection.astro";
 import ChecksSection from "./wired-window/ChecksSection.astro";
 import ChoiceSection from "./wired-window/ChoiceSection.astro";
 import DelaySection from "./wired-window/DelaySection.astro";
@@ -15,7 +16,9 @@ import Header from "./wired-window/Header.astro";
 import PicksSection from "./wired-window/PicksSection.astro";
 import ReferenceSection from "./wired-window/ReferenceSection.astro";
 import SelectSection from "./wired-window/SelectSection.astro";
+import SliderSection from "./wired-window/SliderSection.astro";
 import SourceSection from "./wired-window/SourceSection.astro";
+import TextSection from "./wired-window/TextSection.astro";
 import VariablePicker from "./wired-window/VariablePicker.astro";
 import VariableSection from "./wired-window/VariableSection.astro";
 
@@ -34,6 +37,9 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	select: SelectSection,
 	choice: ChoiceSection,
 	amount: AmountSection,
+	slider: SliderSection,
+	text: TextSection,
+	avatar: AvatarSection,
 	reference: ReferenceSection,
 	checks: ChecksSection,
 	picks: PicksSection,
@@ -53,14 +59,16 @@ try {
 }
 
 const { classname = infobox?.classname ?? "", name = infobox?.name ?? "" } = Astro.props;
-const { label = `Janela interativa do Wired ${name}` } = Astro.props;
+// Algumas fichas trazem o tipo junto do nome, como "WIRED EFEITO: Abrir Interface".
+const shortName = name.replace(/^(wired \S+|\S+ wired):\s*/i, "");
+const { label = `Janela interativa do Wired ${shortName}` } = Astro.props;
 const wired = insidePage ? buildWindow(classname) : undefined;
 ---
 
 {!wired && <p>{label}</p>}
 {wired && (
-	<wired-window class="wired-window not-content" role="group" aria-label={label} data-pagefind-ignore>
-		<Header kind={wired.kind} name={name} />
+	<wired-window class="wired-window not-content" role="group" aria-label={label} style={wired.width && `width: ${wired.width}px`} data-pagefind-ignore>
+		<Header kind={wired.kind} name={shortName} link={wired.link} />
 		{wired.sections.map((section) => {
 			const Section = SECTIONS[section.kind];
 			return <Section {...section} />;

@@ -1,0 +1,16 @@
+---
+// Prévia do visual que o Wired guarda.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import CopyButton from "./CopyButton.astro";
+
+type Props = SectionOf<"avatar">;
+
+const { title, copy } = Astro.props;
+---
+
+<div class="ww-section ww-section--avatar">
+	<strong class="ww-label">{t(title)}</strong>
+	<i class="ww-icon ww-icon--avatar"></i>
+	<CopyButton text={copy} />
+</div>

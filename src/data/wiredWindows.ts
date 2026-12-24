@@ -24,6 +24,21 @@ export interface SourceSection {
 	initial?: SourceKey;
 }
 
+/** Opção de escolha única: um texto oficial, um desenho (`icon`) ou os dois. */
+export type ChoiceOption =
+	| string
+	| { icon: string; key: string; label?: undefined }
+	/** Desenho sem texto. `label` descreve o desenho para leitores de tela. */
+	| { icon: string; key?: undefined; label: string };
+
+export interface ChoiceGroup {
+	options: ChoiceOption[];
+	/** Posição da opção que vem marcada. */
+	initial?: number;
+	/** Com quatro colunas, as opções em texto ocupam a linha toda. */
+	columns?: 2 | 4;
+}
+
 export type WiredSection =
 	| {
 			kind: "variable";
@@ -37,17 +52,48 @@ export type WiredSection =
 			kind: "select";
 			title: string;
 			options: WiredOption[];
+			/** Posição da opção que vem escolhida. */
+			initial?: number;
 			/** Opções que só aparecem depois de "... mostrar avançado". */
 			advanced?: WiredOption[];
 			/** Opções que não usam o Valor referência e o desativam. */
 			withoutOperand?: string[];
 			/** Caixas de marcar logo abaixo da lista, na mesma seção. */
 			checks?: string[];
+			/** Botão que copia algo do avatar. */
+			copy?: string;
+			/** A seção vem recolhida. */
+			folded?: true;
 	  }
-	/** Escolha única. `initial` é a posição da opção que vem marcada. */
-	| { kind: "choice"; title: string; options: string[]; initial?: number; columns?: 2 }
-	/** Número inteiro com campo e barra deslizante. */
-	| { kind: "amount"; title: string; min: number; max: number; initial: number }
+	/** Escolha única. */
+	| ({ kind: "choice"; title: string } & ChoiceGroup)
+	/** Número com campo e barra deslizante. `step` é quanto cada passo da barra vale. */
+	| { kind: "amount"; title: string; min: number; max: number; initial: number; step?: number }
+	/** Barra deslizante sem campo, a partir de 0. */
+	| {
+			kind: "slider";
+			title?: string;
+			/** Texto que mostra o número escolhido, como "%minutes% minutos". */
+			value: string;
+			directions?: ChoiceOption[];
+			max: number;
+			step?: number;
+	  }
+	/** Campo de texto. */
+	| {
+			kind: "text";
+			title: string;
+			tooltip?: string;
+			maxLength: number;
+			multiline?: true;
+			/** Caixa que mostra o campo quando está marcada. */
+			reveal?: string;
+			/** Escolha única e caixas de marcar logo abaixo do campo, na mesma seção. */
+			choice?: ChoiceGroup;
+			checks?: string[];
+	  }
+	/** Prévia do visual do avatar, com o botão que copia. */
+	| { kind: "avatar"; title: string; copy: string }
 	| {
 			kind: "reference";
 			title: string;
@@ -58,6 +104,10 @@ export type WiredSection =
 			kind: "checks";
 			title: string;
 			options: string[];
+			/** Caixas que vêm marcadas. */
+			checked?: string[];
+			/** A seção vem recolhida. */
+			folded?: true;
 			/** Aviso que o jogo mostra ao marcar uma das caixas. */
 			confirm?: { title: string; body: string };
 	  }
@@ -74,6 +124,10 @@ export type SectionOf<K extends WiredSection["kind"]> = Extract<WiredSection, { 
 export interface WiredWindowDefinition {
 	/** Primeira linha do título da janela, como aparece no jogo. */
 	kind: string;
+	/** Link que algumas janelas mostram abaixo do nome do Wired. */
+	link?: string;
+	/** Largura em px, nas janelas que o jogo mostra mais largas. */
+	width?: number;
 	sections: WiredSection[];
 }
 
@@ -94,6 +148,13 @@ const USERS: SourceSection = {
 	kind: "source",
 	title: "wiredfurni.params.sources.users.title",
 	sources: USER_SOURCES,
+};
+
+const BOTS: SourceSection = {
+	kind: "source",
+	title: "wiredfurni.params.sources.users.title.bots",
+	sources: ["users.0", "users.100", "users.200", "users.201"],
+	initial: "users.100",
 };
 
 const TEAMS: WiredSection = {
@@ -120,6 +181,64 @@ const FURNI_EFFECT: WiredWindowDefinition = {
 const USER_EFFECT: WiredWindowDefinition = {
 	kind: "EFEITO WIRED",
 	sections: [{ kind: "delay" }, { kind: "advanced", sections: [USERS] }],
+};
+
+const BOT_NAME: SectionOf<"text"> = {
+	kind: "text",
+	title: "wiredfurni.params.bot.name",
+	tooltip: "wiredfurni.tooltip.bot.name",
+	maxLength: 32,
+};
+/** O que o bot fala: a mensagem, a forma de falar e a largura do balão. */
+const botSpeech = (choice: ChoiceGroup): WiredSection[] => [
+	BOT_NAME,
+	{
+		kind: "text",
+		title: "wiredfurni.params.message",
+		maxLength: 400,
+		multiline: true,
+		choice,
+		checks: ["wiredfurni.params.bot_talk.hide_bot_name"],
+	},
+	{
+		kind: "select",
+		title: "wiredfurni.params.show_message.bubble_width.title",
+		options: [-1, 0, 1, 2].map((id) => ({
+			id: String(id),
+			key: `wiredfurni.params.show_message.bubble_width.${id}`,
+		})),
+		folded: true,
+	},
+];
+
+/** Janela que leva um bot até os mobis. */
+const BOT_TO_FURNI: WiredWindowDefinition = {
+	kind: "EFEITO WIRED",
+	sections: [
+		BOT_NAME,
+		{ kind: "picks" },
+		{ kind: "delay" },
+		{ kind: "advanced", sections: [PICKED_FURNI, BOTS] },
+	],
+};
+
+/** As oito direções, na ordem do jogo. */
+const DIRECTIONS: ChoiceOption[] = [
+	"Seta para cima e para a direita",
+	"Seta para a direita",
+	"Seta para baixo e para a direita",
+	"Seta para baixo",
+	"Seta para baixo e para a esquerda",
+	"Seta para a esquerda",
+	"Seta para cima e para a esquerda",
+	"Seta para cima",
+].map((label, index) => ({ icon: `move-${index}`, label }));
+
+/** Aumentar, diminuir ou configurar o valor. */
+const OPERATOR: WiredSection = {
+	kind: "choice",
+	title: "wiredfurni.params.choose_type",
+	options: [0, 1, 2].map((id) => `wiredfurni.params.operator.${id}`),
 };
 
 const operation = (id: number): WiredOption => ({
@@ -380,6 +499,267 @@ export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
 	wf_act_give_score_tm: {
 		kind: "EFEITO WIRED",
 		sections: [...SCORE, TEAMS, { kind: "delay" }],
+	},
+
+	wf_act_bot_clothes: {
+		kind: "EFEITO WIRED",
+		sections: [
+			BOT_NAME,
+			{
+				kind: "avatar",
+				title: "wiredfurni.params.capture.figure",
+				copy: "wiredfurni.params.capture.figure",
+			},
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [BOTS] },
+		],
+	},
+
+	wf_act_bot_follow_avatar: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{
+				...BOT_NAME,
+				choice: { options: ["wiredfurni.params.start.following", "wiredfurni.params.stop.following"] },
+			},
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [BOTS, USERS] },
+		],
+	},
+
+	wf_act_bot_give_handitem: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{ ...BOT_NAME, reveal: "wiredfurni.params.bot.usage" },
+			{
+				kind: "select",
+				title: "wiredfurni.params.handitem",
+				options: [0, 2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128].map((id) => ({
+					id: String(id),
+					key: `handitem${id}`,
+				})),
+				initial: 1,
+				copy: "wiredfurni.params.capture.handitem",
+			},
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [BOTS, USERS] },
+		],
+	},
+
+	wf_act_bot_move: BOT_TO_FURNI,
+	wf_act_bot_teleport: BOT_TO_FURNI,
+
+	wf_act_bot_talk: {
+		kind: "EFEITO WIRED",
+		sections: [
+			...botSpeech({ options: ["wiredfurni.params.talk", "wiredfurni.params.shout"] }),
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [BOTS] },
+		],
+	},
+
+	wf_act_bot_talk_to_avatar: {
+		kind: "EFEITO WIRED",
+		sections: [
+			...botSpeech({ options: ["wiredfurni.params.whisper", "wiredfurni.params.talk"], initial: 1 }),
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [BOTS, USERS] },
+		],
+	},
+
+	wf_act_pet_move: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				kind: "text",
+				title: "wiredfurni.params.pet.name",
+				tooltip: "wiredfurni.tooltip.pet.name",
+				maxLength: 32,
+			},
+			{ kind: "delay" },
+			PICKED_FURNI,
+			{
+				kind: "source",
+				title: "wiredfurni.params.sources.users.title.pets",
+				sources: ["users.0", "users.102", "users.200", "users.201"],
+				initial: "users.102",
+			},
+		],
+	},
+
+	wf_act_move_rotate: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{
+				kind: "choice",
+				title: "wiredfurni.params.movefurni",
+				options: [
+					"wiredfurni.params.movefurni.0",
+					...DIRECTIONS,
+					{ icon: "move-diagonal", label: "Setas para cima e para a esquerda e para baixo e para a direita" },
+					{ icon: "move-vertical", label: "Setas para cima e para a direita e para baixo e para a esquerda" },
+					{ icon: "move-random", label: "Setas em forma de X" },
+				],
+				columns: 4,
+			},
+			{
+				kind: "choice",
+				title: "wiredfurni.params.rotatefurni",
+				options: [
+					"wiredfurni.params.rotatefurni.0",
+					{ icon: "rotate-cw", key: "wiredfurni.params.rotatefurni.1" },
+					{ icon: "rotate-ccw", key: "wiredfurni.params.rotatefurni.2" },
+					"wiredfurni.params.rotatefurni.3",
+				],
+			},
+			...FURNI_EFFECT.sections,
+		],
+	},
+
+	wf_act_move_rotate_user: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{
+				kind: "choice",
+				title: "wiredfurni.params.moveuser",
+				options: ["wiredfurni.params.movefurni.0", ...DIRECTIONS],
+				columns: 4,
+			},
+			{
+				kind: "choice",
+				title: "wiredfurni.params.rotateuser",
+				options: [
+					"wiredfurni.params.rotatefurni.0",
+					...DIRECTIONS,
+					{ icon: "rotate-cw", label: "Seta circular no sentido horário" },
+					{ icon: "rotate-ccw", label: "Seta circular no sentido anti-horário" },
+				],
+				columns: 4,
+			},
+			...USER_EFFECT.sections,
+		],
+	},
+
+	wf_act_move_to_dir: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{ kind: "choice", title: "wiredfurni.params.startdir", options: DIRECTIONS, columns: 4 },
+			{
+				kind: "choice",
+				title: "wiredfurni.params.turn",
+				options: [0, 1, 2, 3, 4, 5, 6].map((id) => `wiredfurni.params.turn.${id}`),
+			},
+			{
+				kind: "checks",
+				title: "wiredfurni.params.user_collide",
+				options: ["wiredfurni.params.user_collide.0"],
+				checked: ["wiredfurni.params.user_collide.0"],
+			},
+			...FURNI_EFFECT.sections,
+		],
+	},
+
+	wf_act_rel_mov: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{
+				kind: "slider",
+				title: "wiredfurni.params.movement.horizontal.selection",
+				value: "wiredfurni.params.movement.horizontal.distance",
+				directions: [DIRECTIONS[2], DIRECTIONS[6]],
+				max: 20,
+			},
+			{
+				kind: "slider",
+				title: "wiredfurni.params.movement.vertical.selection",
+				value: "wiredfurni.params.movement.vertical.distance",
+				directions: [DIRECTIONS[4], DIRECTIONS[0]],
+				max: 20,
+			},
+			...FURNI_EFFECT.sections,
+		],
+	},
+
+	wf_act_set_altitude: {
+		kind: "EFEITO WIRED",
+		sections: [
+			OPERATOR,
+			{ kind: "amount", title: "wiredfurni.params.setaltitude", min: 0, max: 80, initial: 0, step: 0.01 },
+			...FURNI_EFFECT.sections,
+		],
+	},
+
+	wf_act_adjust_clock: {
+		kind: "EFEITO WIRED",
+		sections: [
+			OPERATOR,
+			{ kind: "slider", value: "wiredfurni.params.clock_minutes", max: 99 },
+			{ kind: "slider", value: "wiredfurni.params.clock_seconds", max: 59.5, step: 0.5 },
+			...FURNI_EFFECT.sections,
+		],
+	},
+
+	wf_act_match_to_sshot: {
+		kind: "EFEITO WIRED",
+		link: "wiredfurni.applysnapshot",
+		sections: [
+			{
+				kind: "checks",
+				title: "wiredfurni.params.conditions",
+				options: ["state", "direction", "position", "altitude"].map((key) => `wiredfurni.params.condition.${key}`),
+			},
+			...FURNI_EFFECT.sections,
+		],
+	},
+
+	wf_act_kick_user: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{ kind: "text", title: "wiredfurni.params.message", maxLength: 100 },
+			...USER_EFFECT.sections,
+		],
+	},
+
+	wf_act_log: {
+		kind: "EFEITO WIRED",
+		link: "wiredfurni.params.write_to_logs.view",
+		sections: [
+			{
+				kind: "select",
+				title: "wiredfurni.params.write_to_logs.log_level.title",
+				// Sem chave nos textos oficiais, como as operações com bits.
+				options: ["INFO", "WARN", "ERROR", "DEBUG"].map((text) => ({ id: text, text })),
+			},
+			{ kind: "text", title: "wiredfurni.params.write_to_logs.log_message.title", maxLength: 400 },
+			{ kind: "delay" },
+		],
+	},
+
+	wf_act_reset_timers: { kind: "EFEITO WIRED", width: 252, sections: [{ kind: "delay" }] },
+
+	wf_act_open_ui: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ kind: "checks", title: "wired.ui.replacement", options: ["wiredfurni.params.open_ui.option"] },
+			{ kind: "delay" },
+			{ ...PICKED_FURNI, title: "wiredfurni.params.sources.furni.title.wired_ui" },
+			USERS,
+		],
+	},
+
+	wf_act_close_ui: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				kind: "checks",
+				title: "wired.ui.window_id",
+				options: ["wiredfurni.params.close_ui.option"],
+				folded: true,
+			},
+			{ kind: "delay" },
+			{ ...PICKED_FURNI, title: "wiredfurni.params.sources.furni.title.wired_ui" },
+			USERS,
+		],
 	},
 };
 
