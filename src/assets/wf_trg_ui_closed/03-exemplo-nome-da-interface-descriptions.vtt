@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Diante de três pilhas Wired, o jogador seleciona cinco mobis no ativador Interface Fechada.
+
+00:00:08.000 --> 00:00:13.500
+No efeito Mostrar mensagem, o texto inclui o espaço nome_do_wired_interface entre as marcações de negrito. A visibilidade está em Todos.
+
+00:00:13.500 --> 00:00:18.000
+No extra Campo Nome de Mobi, o jogador confere o nome do espaço e as opções Mobi único e Use o item de ativação.
+
+00:00:18.000 --> 00:00:24.000
+Na segunda pilha, o jogador seleciona os cinco mobis de interface no ativador Habbo Clica no Mobi.
+
+00:00:24.000 --> 00:00:35.000
+O efeito Fechar Interface e a condição A Interface está aberta usam o mobi clicado e o usuário que acionou a pilha.
+
+00:00:35.000 --> 00:00:42.000
+Na terceira pilha, o jogador seleciona os mesmos cinco mobis em outro ativador Habbo Clica no Mobi.
+
+00:00:42.000 --> 00:00:52.000
+O jogador configura o efeito Abrir Interface e a condição Interface NÃO está Aberta. Em ambos, seleciona Use o item de ativação.
+
+00:00:52.000 --> 00:00:56.500
+O jogador escolhe Sim em Opções de Cena. A janela se fecha e uma mensagem mostra o nome do mobi em negrito.
+
+00:00:56.500 --> 00:01:01.500
+O jogador fecha a notificação pelo X e clica em Confirmar na janela de confirmação. Aparece uma mensagem para cada interface fechada.
+
+00:01:01.500 --> 00:01:04.500
+A janela de aviso se fecha e o nome da interface aparece em mais uma mensagem.
+
+00:01:04.500 --> 00:01:08.992
+O jogador abre o teclado e clica novamente no mobi. A janela se fecha e a última mensagem identifica o Teclado.

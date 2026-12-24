@@ -20,18 +20,38 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import AccessibleVideo from "@components/AccessibleVideo.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import { Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+import JanelaDoWired from "@assets/wf_trg_ui_closed/01-janela-do-wired.png";
+import ExemploNomeDaInterface from "@assets/wf_trg_ui_closed/03-exemplo-nome-da-interface.mp4";
+import ExemploNomeDaInterfaceDescriptionsUrl from "@assets/wf_trg_ui_closed/03-exemplo-nome-da-interface-descriptions.vtt?url";
+import ExemploNomeDaInterfaceDescriptionsRaw from "@assets/wf_trg_ui_closed/03-exemplo-nome-da-interface-descriptions.vtt?raw";
 
-O **Ativador: Interface Fechada** aciona uma pilha quando uma das [Interfaces Wired](/referencia/outros/interfaces/visao-geral/) selecionadas é fechada.
+O **Ativador: Interface Fechada** aciona uma pilha quando uma das [Interfaces Wired](/referencia/outros/interfaces/visao-geral/) selecionadas é fechada pelo próprio usuário ou pelo [Efeito: Fechar Interface](/referencia/efeitos/wf_act_close_ui/). Em um jogo, por exemplo, você pode exibir as regras em uma [notificação](/referencia/outros/interfaces/wf_ui_notification/) e usar esse ativador para abrir o [teclado](/referencia/outros/interfaces/wf_ui_keyboard/) com os controles da partida assim que a janela com as regras se fechar.
 
 <Infobox />
 
 ## Como esse Wired funciona?
 
-Depois que o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/) mostra uma janela ao usuário, o ativador aguarda o fechamento dela. Na [Interface Wired: Confirmação](/referencia/outros/interfaces/wf_ui_confirmation/), por exemplo, tanto **Confirmar** quanto **Cancelar** fecham a janela e acionam este wired.
+Clique duas vezes no ativador para abrir a janela de configuração. Na seção **Selecione uma interface Wired**, use as setas para escolher a [fonte dos mobis](/referencia/configurando-wireds/#fontes-de-mobis) que poderão acionar a pilha.
 
-Dependendo da interface, a janela pode ser fechada de cinco formas.
+- Com **Use mobis escolhidos**, clique nos mobis de interface enquanto a janela de configuração estiver aberta. Você pode selecionar até **20** interfaces.
+- Com **Usar mobis do seletor**, o ativador considera os mobis encontrados por um [Seletor de mobis](/referencia/seletores/visao-geral/) da pilha.
+
+<img
+  src={JanelaDoWired.src}
+  alt="Configuração do Ativador Interface Fechada com as opções Use mobis escolhidos e Usar mobis do seletor lado a lado."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+Se você selecionar um mobi que não seja uma Interface Wired e clicar em **Pronto**, aparecerá o aviso **“Selecione os mobis de interface”**. Retire esse mobi da seleção para conseguir salvar a configuração.
+
+![Janela Falha ao atualizar com a mensagem “Selecione os mobis de interface” e o botão Ok.](@assets/wf_ui/02-janela-selecione-mobis-de-interface.png)
+
+## Formas de fechar uma interface
+
+As opções de fechamento variam de uma interface para outra. Na [Interface Wired: Teclado](/referencia/outros/interfaces/wf_ui_keyboard/), por exemplo, o botão no canto superior direito alterna a transparência da janela. Como ela continua aberta, esse clique não aciona a pilha.
 
 | Forma de fechar a janela | Quando a pilha é acionada |
 | --- | --- |
@@ -41,28 +61,23 @@ Dependendo da interface, a janela pode ser fechada de cinco formas.
 | Botão primário | Quando o usuário clica no botão cuja referência termina em `.primary`, como `confirmation.primary`. |
 | Botão secundário | Quando o usuário clica no botão cuja referência termina em `.secondary`, como `confirmation.secondary`. |
 
-Para identificar o botão primário e o secundário, passe o mouse sobre cada um e confira a referência que aparece. Isso ajuda quando alguém altera os textos dos botões. Se quiser executar uma ação diferente para cada resposta, use o [Ativador: Entrada de Interface Recebida](/referencia/ativadores/wf_trg_ui_input/).
+Para identificar o botão primário e o secundário, passe o mouse sobre cada um na prévia da [Interface Wired: Confirmação](/referencia/outros/interfaces/wf_ui_confirmation/). No exemplo abaixo, **Confirmar** mostra a referência `confirmation.primary` e **Cancelar**, a referência `confirmation.secondary`. Assim, você consegue identificar os botões mesmo que os textos tenham sido alterados.
 
-Na [Interface Wired: Teclado](/referencia/outros/interfaces/wf_ui_keyboard/), o botão no canto superior direito alterna a transparência da janela. Como ela continua aberta, esse clique não aciona a pilha.
-
-## Configurações
-
-Clique duas vezes no ativador para abrir a janela de configuração. Na seção **Selecione uma interface Wired**, use as setas para escolher a [fonte dos mobis](/referencia/configurando-wireds/#fontes-de-mobis) que poderão acionar a pilha.
-
-- Com **Use mobis escolhidos**, clique nos mobis de interface enquanto a janela de configuração estiver aberta. Você pode selecionar até **20** interfaces.
-- Com **Usar mobis do seletor**, o ativador considera os mobis encontrados por um [Seletor de mobis](/referencia/seletores/visao-geral/) da pilha.
-
-![Janela de configuração do Ativador Interface Fechada, com a seleção de até 20 interfaces Wired em Use mobis escolhidos.](@assets/wf_trg_ui_closed/01-janela-do-wired.png)
-
-Se você selecionar um mobi que não seja uma Interface Wired e clicar em **Pronto**, aparecerá o aviso **“Selecione os mobis de interface”**. Retire esse mobi da seleção para conseguir salvar a configuração.
-
-![Janela Falha ao atualizar com a mensagem “Selecione os mobis de interface” e o botão Ok.](@assets/wf_ui/02-janela-selecione-mobis-de-interface.png)
+![Na prévia da janela de confirmação, o cursor passa sobre Confirmar e revela confirmation.primary. Ao passar sobre Cancelar, aparece confirmation.secondary.](@assets/wf_trg_ui_closed/02-exemplo-botoes-primary-e-secondary.gif)
 
 ## Exemplo de uso: mostrar o nome da interface fechada
 
-Neste exemplo, o jogador clica em um mobi de interface para abrir a janela. Ele pode fechá-la pelos botões da própria janela ou clicando novamente no mobi. Nos dois casos, o jogador recebe uma mensagem com o nome do mobi da interface que acabou de fechar.
+Neste exemplo, o jogador clica em um mobi de interface para abrir a janela. Ele pode fechá-la pelos botões da própria janela ou clicando novamente no mobi. Nos dois casos, todos no quarto recebem uma mensagem com o nome do mobi da interface fechada.
 
 Coloque no quarto um mobi de cada interface e monte três pilhas. A primeira mostra a mensagem. As outras duas verificam se a janela está aberta para o jogador que clicou no mobi e, conforme o resultado, fecham ou abrem essa janela.
+
+<AccessibleVideo
+  id="interface-fechada-nome-da-interface"
+  src={ExemploNomeDaInterface}
+  title="Como mostrar o nome do mobi ao fechar uma interface Wired"
+  descriptionsSrc={ExemploNomeDaInterfaceDescriptionsUrl}
+  descriptionsContent={ExemploNomeDaInterfaceDescriptionsRaw}
+/>
 
 <Tabs>
   <TabItem label="Configuração">
@@ -72,7 +87,7 @@ Coloque no quarto um mobi de cada interface e monte três pilhas. A primeira mos
 <Steps>
 1. No **Ativador: Interface Fechada**, escolha **Use mobis escolhidos** e selecione os mobis **Confirmação**, **Opções de Cena**, **Teclado**, **Notificação** e **Aviso**.
 2. No [Extra: Campo Nome de Mobi](/referencia/extras/wf_xtra_text_output_furni_name/), escreva `nome_do_wired_interface` em **Nome do Espaço**. Mantenha **Mobi único** e **Use o item de ativação** para obter o nome do mobi cuja janela foi fechada.
-3. No [Efeito: Mostrar mensagem](/referencia/efeitos/wf_act_show_message/), escreva `A interface [b]$(nome_do_wired_interface)[/b] foi fechada!` e mantenha a visibilidade em **Somente o usuário**.
+3. No [Efeito: Mostrar mensagem](/referencia/efeitos/wf_act_show_message/), escreva `A interface [b]$(nome_do_wired_interface)[/b] foi fechada!`. Em **Visibilidade da mensagem**, selecione **Todos**, como no vídeo. Se quiser que apenas quem fechou a janela receba a mensagem, escolha **Somente o usuário**.
 </Steps>
 
 **Segunda pilha — Fechar a janela se ela estiver aberta**
@@ -88,7 +103,7 @@ Coloque no quarto um mobi de cada interface e monte três pilhas. A primeira mos
 <Steps>
 1. Em outro **Ativador: Habbo Clica no Mobi**, selecione os mesmos cinco mobis.
 2. Na [Condição: Interface NÃO está Aberta](/referencia/condicoes/wf_cnd_ui_is_open/#versão-negativa), escolha **Use o item de ativação**.
-3. No **Efeito: Abrir Interface**, escolha **Use o item de ativação**. Assim como na segunda pilha, mantenha **Use o usuário acionador** na condição e no efeito.
+3. No **Efeito: Abrir Interface**, marque **Fechar a janela existente** e escolha **Use o item de ativação**. Assim como na segunda pilha, mantenha **Use o usuário acionador** na condição e no efeito.
 </Steps>
   </TabItem>
   <TabItem label="PseudoWired">
@@ -107,6 +122,7 @@ COMO
 
 ENTÃO
   - Mostrar mensagem: A interface [b]$(nome_do_wired_interface)[/b] foi fechada!
+    Visibilidade da mensagem: Todos
 `} />
     <PseudoWiredCodeBlock title="Segunda pilha — Fechar a janela se ela estiver aberta" code={`
 QUANDO
@@ -140,9 +156,8 @@ SE
 
 ENTÃO
   - Abrir Interface:
+    Fechar a janela existente
     Use o item de ativação
 `} />
   </TabItem>
 </Tabs>
-
-Para testar, clique no mobi **Interface Wired: Confirmação** e, na janela que se abrir, clique em **Cancelar**. Depois, abra a janela de novo e clique mais uma vez no mobi. Dessa vez, a segunda pilha fecha a janela. Nos dois testes, a primeira pilha substitui `$(nome_do_wired_interface)` pelo nome do mobi e o exibe em **negrito** na mensagem.
