@@ -42,6 +42,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import { Aside, Steps, Tabs, TabItem } from "@astrojs/starlight/components";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
@@ -68,7 +69,7 @@ Quando a pilha executa este efeito, ele reúne as linhas configuradas e as envia
 
 A chave é o que permite reconhecer um dado no quarto de destino. Se você enviar uma linha chamada `rodada`, por exemplo, configure também a chave `rodada` no ativador de recebimento. Nesse ativador, você poderá decidir se o valor será colocado em um espaço de texto ou em uma variável de contexto.
 
-![Janela inicial do Efeito Enviar Dataframe na Rede com Número de linhas em 0, atraso em 0 segundo e a opção Mostrar configurações avançadas.](@assets/wf_act_send_dataframe/01-janela-do-wired.png)
+<WiredWindow label="Janela inicial do Efeito Enviar Dataframe na Rede com Número de linhas em 0, atraso em 0 segundo e a opção Mostrar configurações avançadas." />
 
 <Aside type="tip" title="Dica de Ouro">
 Em termos de programação, você pode imaginar as linhas como as propriedades de um objeto: cada chave identifica um valor. Três linhas poderiam ser representadas assim:

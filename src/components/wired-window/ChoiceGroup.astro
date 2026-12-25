@@ -3,24 +3,27 @@
 import { t } from "@utils/wiredTexts";
 import type { ChoiceGroup } from "../../data/wiredWindows";
 
-type Props = ChoiceGroup & { label: string };
+type Props = ChoiceGroup & { id?: string; label: string };
 
-const { options, initial = 0, columns, label } = Astro.props;
-const choices = options.map((option) => (typeof option === "string" ? { key: option } : option));
+const { id, options, initial = 0, columns, label } = Astro.props;
+const choices = options.map((option) => (typeof option === "string" ? { key: option } : { note: undefined, ...option }));
 ---
 
-<div class:list={["ww-choices", columns && `ww-choices--columns-${columns}`]} role="radiogroup" aria-label={label} data-choices={initial}>
-	{choices.map(({ key, icon, label }, index) => (
-		<button
-			type="button"
-			role="radio"
-			class:list={["ww-choice", { "ww-choice--icon": icon }]}
-			data-choice={index}
-			aria-checked={String(index === initial)}
-			aria-label={label}
-		>
-			{icon && <i class={`ww-icon ww-icon--${icon}`}></i>}
-			{key && t(key)}
-		</button>
+<div class:list={["ww-choices", columns && `ww-choices--columns-${columns}`]} role="radiogroup" aria-label={label} data-choices={initial} data-id={id}>
+	{choices.map(({ key, icon, label, note }, index) => (
+		<>
+			<button
+				type="button"
+				role="radio"
+				class:list={["ww-choice", { "ww-choice--icon": icon }]}
+				data-choice={index}
+				aria-checked={String(index === initial)}
+				aria-label={label}
+			>
+				{icon && <i class={`ww-icon ww-icon--${icon}`}></i>}
+				{key && t(key)}
+			</button>
+			{note && <div class="ww-note">{t(note)}</div>}
+		</>
 	))}
 </div>

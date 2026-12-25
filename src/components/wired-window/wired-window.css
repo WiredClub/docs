@@ -8,6 +8,7 @@
 	display: block;
 	box-sizing: border-box;
 	width: 238px;
+	max-width: 100%;
 	margin-block: 1rem;
 	padding-bottom: 5px;
 	border-radius: 4px;
@@ -218,6 +219,12 @@
 	background-origin: content-box;
 }
 
+.ww-warning {
+	padding: 7px 2px 0;
+	color: #b45f06;
+	line-height: 12.5px;
+}
+
 /* Campo de texto */
 .wired-window .ww-text {
 	display: block;
@@ -227,16 +234,18 @@
 }
 
 .wired-window textarea.ww-text {
-	width: 188px;
-	height: 39px;
-	padding-block: 3px;
-	line-height: 13px;
+	flex: 1;
+	padding-block: 3px 0;
+	line-height: 12.5px;
 	resize: none;
 }
+
+.ww-text::placeholder { color: #8f8f8f; opacity: 1; }
 
 .wired-window .ww-button.ww-message-editor {
 	width: 25px;
 	height: 25px;
+	margin-inline-start: 5px;
 }
 
 /* Seta que abre e recolhe a seção */
@@ -322,12 +331,14 @@
 
 .wired-window .ww-slider input {
 	appearance: none;
-	width: 148px;
+	flex: 1;
+	min-width: 0;
 	height: 18px;
+	margin-inline: 6.5px;
 	background:
-		repeating-linear-gradient(90deg, #808080 0 1px, transparent 1px 12.7px) 14px 9px / 127px 3px no-repeat,
-		repeating-linear-gradient(90deg, #a5a5a5 0 1px, transparent 1px 12.7px) 14px 4px / 127px 1px no-repeat,
-		linear-gradient(#808080 0 1px, #f1f1f1 1px 2px, #808080 3px 4px) 10px 8px / 138px 4px no-repeat;
+		repeating-linear-gradient(90deg, #808080 0 1px, transparent 1px 10%) 14px 9px / calc(100% - 21px) 3px no-repeat,
+		repeating-linear-gradient(90deg, #a5a5a5 0 1px, transparent 1px 10%) 14px 4px / calc(100% - 21px) 1px no-repeat,
+		linear-gradient(#808080 0 1px, #f1f1f1 1px 2px, #808080 3px 4px) 10px 8px / calc(100% - 10px) 4px no-repeat;
 	cursor: pointer;
 }
 
@@ -391,6 +402,7 @@
 	flex: 1;
 	color: #222;
 	text-align: center;
+	text-wrap: balance;
 }
 
 .wired-window .ww-advanced-toggle {
@@ -404,13 +416,18 @@
 	padding: 8px 2px 0;
 	color: #5a5a5a;
 	line-height: 12.5px;
+	white-space: pre-line;
 }
+
+.ww-section--info .ww-hint { line-height: 12.37px; }
 
 .ww-section--checks .ww-check {
 	min-height: 25px;
 	padding: 3px 0 2px;
 	border: 0;
 }
+
+.ww-section--spaced { padding-bottom: 10px; }
 
 .ww-section--checks .ww-check span { padding-top: 3px; }
 
@@ -423,8 +440,11 @@
 	border: 0;
 }
 
+.ww-section[data-section="variable"] .ww-check--row { margin-bottom: 5px; }
+
 /* Escolha única */
 .ww-section--choice { padding-bottom: 4px; }
+.ww-section--choice:has(> [data-fold][hidden]) { padding-bottom: 6px; }
 .ww-choices { margin-top: 3px; }
 .ww-field-wrap + .ww-choices { margin-bottom: -2px; }
 .ww-choices--columns-2 { display: grid; grid-template-columns: 111px 1fr; margin-bottom: 4px; }
@@ -469,8 +489,69 @@
 		#fff;
 }
 
-.ww-disabled .ww-label { color: #8f8f8f; }
-.ww-disabled .ww-field { opacity: 0.5; }
+.ww-note {
+	padding: 3px 0 4px 26px;
+	color: #5a5a5a;
+	line-height: 12px;
+}
+
+/* Cores */
+.ww-palette {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 3px;
+	margin-block: 6px -1px;
+}
+
+.wired-window .ww-color {
+	width: 18px;
+	height: 18px;
+	border: 1px solid #555;
+}
+
+.wired-window .ww-color[aria-checked="true"] {
+	border-color: #fff;
+	box-shadow: inset 0 0 0 1px #000;
+}
+
+/* Campos de número */
+.ww-number label {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding-inline-start: 2px;
+}
+
+.wired-window .ww-number .ww-field {
+	width: 53px;
+	height: 20px;
+	padding-inline: 6px;
+	color: #5a5a5a;
+}
+
+.wired-window .ww-number .ww-bubble { width: max-content; }
+.ww-number label:has(:disabled) { opacity: 0.5; }
+
+/* Linha de um dataframe */
+.ww-section--row > .ww-row { gap: 5px; margin-top: 6px; }
+.ww-section--row > .ww-row > span,
+.ww-section--row > .ww-row > label > span { flex: none; width: 58px; padding-inline-start: 2px; }
+.ww-section--row > .ww-row > label { display: flex; flex: 1; align-items: center; gap: 5px; }
+.ww-section--row > .ww-row > .ww-field-wrap { flex: 1; margin-top: 0; }
+.ww-section--row > .ww-row > [data-select] { flex: none; width: 122px; }
+
+/* Seções que dependem de outras */
+.wired-window .ww-when {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+/* O jogo deixa pela metade o que está desativado. Nas fontes, só as setas e o nome. */
+.ww-when:disabled .ww-section:not(.ww-section--source) > *,
+.ww-when:disabled .ww-cycle { opacity: 0.5; }
+.ww-when:disabled .ww-cycle .ww-icon { opacity: 1; }
 
 /* Balão com o erro do campo */
 .ww-bubble {
@@ -575,7 +656,7 @@
 }
 
 .wired-window .ww-action {
-	width: 103px;
+	width: calc(50% - 11px);
 	height: 21px;
 	font-weight: 700;
 	font-size: 11px;
@@ -584,6 +665,20 @@
 .wired-window .ww-action--wide {
 	width: 100%;
 	margin-top: 6px;
+}
+
+/* Seções dentro de uma caixa de marcar */
+.ww-nested { margin: 0 0 -3px 25px; }
+.ww-nested .ww-section { margin-inline: 0; }
+
+.ww-check-number { display: flex; gap: 5px; }
+.ww-check-number .ww-number { margin-top: 2px; }
+.ww-check-number--below { display: block; }
+
+.ww-check-number--below .ww-number label {
+	justify-content: space-between;
+	margin: 3px -4px 0 26px;
+	white-space: nowrap;
 }
 
 .ww-section--avatar .ww-icon { margin: 36px auto 16px 94px; }
@@ -607,7 +702,12 @@
 	box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 }
 
-.ww-options { padding: 1px 0; }
+.ww-options {
+	right: auto;
+	width: max-content;
+	min-width: 100%;
+	padding: 1px 0;
+}
 
 .wired-window .ww-option {
 	display: block;
@@ -651,16 +751,16 @@
 
 .ww-popup--reference { inset: 20px 0 auto; }
 
-.wired-window fieldset {
+.wired-window .ww-reference-source {
 	min-width: 0;
 	margin: 0;
 	padding: 5px 7px 12px 5px;
 	border: 0;
 }
 
-.wired-window fieldset .ww-cycle { margin-top: 9px; }
-.wired-window fieldset:disabled .ww-targets,
-.wired-window fieldset:disabled .ww-button { opacity: 0.45; }
+.ww-reference-source .ww-cycle { margin-top: 9px; }
+.ww-reference-source:disabled .ww-targets,
+.ww-reference-source:disabled .ww-button { opacity: 0.45; }
 
 .ww-check {
 	display: flex;

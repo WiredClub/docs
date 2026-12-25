@@ -1,0 +1,65 @@
+---
+// Desenha uma seção com o componente do tipo dela. As que dependem de outras seções
+// ficam em um <fieldset>, que o script esconde ou desativa por inteiro.
+import { conditions, type SectionView } from "@utils/wiredWindowConfig";
+import AdvancedSection from "./AdvancedSection.astro";
+import AmountSection from "./AmountSection.astro";
+import AvatarSection from "./AvatarSection.astro";
+import ChecksSection from "./ChecksSection.astro";
+import ChoiceSection from "./ChoiceSection.astro";
+import DelaySection from "./DelaySection.astro";
+import GroupSection from "./GroupSection.astro";
+import InfoSection from "./InfoSection.astro";
+import NumbersSection from "./NumbersSection.astro";
+import PaletteSection from "./PaletteSection.astro";
+import PicksSection from "./PicksSection.astro";
+import ReferenceSection from "./ReferenceSection.astro";
+import RowSection from "./RowSection.astro";
+import SelectSection from "./SelectSection.astro";
+import SliderSection from "./SliderSection.astro";
+import SourceSection from "./SourceSection.astro";
+import TextSection from "./TextSection.astro";
+import VariableSection from "./VariableSection.astro";
+
+interface Props {
+	section: SectionView;
+}
+
+/** Componente que desenha cada tipo de seção de `src/data/wiredWindows.ts`. */
+const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
+	variable: VariableSection,
+	select: SelectSection,
+	choice: ChoiceSection,
+	amount: AmountSection,
+	slider: SliderSection,
+	numbers: NumbersSection,
+	palette: PaletteSection,
+	info: InfoSection,
+	text: TextSection,
+	avatar: AvatarSection,
+	reference: ReferenceSection,
+	checks: ChecksSection,
+	picks: PicksSection,
+	delay: DelaySection,
+	source: SourceSection,
+	advanced: AdvancedSection,
+	group: GroupSection,
+	row: RowSection,
+};
+
+const { section } = Astro.props;
+const Component = SECTIONS[section.kind];
+const { shownWhen, disabledWhen, starts } = section;
+---
+
+{(shownWhen || disabledWhen) ? (
+	<fieldset
+		class="ww-when"
+		data-shown-when={JSON.stringify(conditions(shownWhen))}
+		data-disabled-when={JSON.stringify(conditions(disabledWhen))}
+		hidden={starts?.hidden}
+		disabled={starts?.disabled}
+	>
+		<Component {...section} />
+	</fieldset>
+) : <Component {...section} />}

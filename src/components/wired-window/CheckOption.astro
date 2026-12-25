@@ -1,8 +1,11 @@
 ---
 import { t } from "@utils/wiredTexts";
+import type { CheckOption } from "../../data/wiredWindows";
+import NumberInput from "./NumberInput.astro";
 
 interface Props {
-	option: string;
+	option: CheckOption;
+	id?: string;
 	/** Caixa logo abaixo de outro campo, na mesma seção. */
 	inline?: boolean;
 	/** Caixa que já vem marcada. */
@@ -11,10 +14,21 @@ interface Props {
 	reveals?: boolean;
 }
 
-const { option, inline, checked, reveals } = Astro.props;
+const { option, id, inline, checked, reveals } = Astro.props;
+const { key, number } = typeof option === "string" ? { key: option, number: undefined } : option;
 ---
 
-<label class:list={["ww-check", { "ww-check--row": inline }]}>
-	<input type="checkbox" data-check data-reveals={reveals && ""} checked={checked} />
-	<span>{t(option)}</span>
-</label>
+{number ? (
+	<div class:list={["ww-check-number", { "ww-check-number--below": number.key }]} data-check-number>
+		<label class="ww-check">
+			<input type="checkbox" data-check data-id={id} checked={checked} />
+			<span>{t(key)}</span>
+		</label>
+		<NumberInput text={number.key && t(number.key)} label={number.key ? undefined : t(key)} initial={number.initial} disabled={!checked} />
+	</div>
+) : (
+	<label class:list={["ww-check", { "ww-check--row": inline }]}>
+		<input type="checkbox" data-check data-id={id} data-reveals={reveals && ""} checked={checked} />
+		<span>{t(key)}</span>
+	</label>
+)}

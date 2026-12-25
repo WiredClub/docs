@@ -9,25 +9,89 @@ export type VariableTarget = "furni" | "user" | "global" | "context";
 /** Chave de `wiredfurni.params.sources.*`, como `furni.0` ou `users.200`. */
 export type SourceKey = string;
 
+/**
+ * O que está escolhido em outras seções, pelo `id` delas: a posição de uma escolha
+ * única, o `id` da opção de uma lista, `on` ou `off` de uma caixa, o tipo de uma fonte
+ * ou, para uma variável, `value` (tem valor), `flag` (não tem) ou vazio (nenhuma).
+ * Todas as seções citadas precisam valer. Em uma lista de condições, basta uma.
+ */
+export type Condition = Record<string, (string | number)[]>;
+export type When = Condition | Condition[];
+
+/** O que qualquer seção pode ter. */
+interface SectionBase {
+	/** Nome da seção nas condições das outras. */
+	id?: string;
+	shownWhen?: When;
+	disabledWhen?: When;
+	/** A seção tem a seta que abre e recolhe. Com `true`, ela vem recolhida. */
+	folded?: boolean;
+}
+
 /** Opção com texto oficial (`key`) ou com um texto que o jogo não traduz (`text`). */
-export type WiredOption = { id: string; key: string } | { id: string; text: string };
+export type WiredOption = {
+	id: string;
+	shownWhen?: When;
+	/**
+	 * Quanto a opção vale e a partir de quanto ela é escolhida. O jogo usa isso quando
+	 * a opção marcada deixa de existir na lista. Sem ele, vale a primeira que aparece.
+	 */
+	level?: { value: number; from: number };
+} & ({ key: string; params?: Record<string, string | number> } | { text: string });
 
-/** `write`: o valor pode ser alterado. `remove`: a variável pode ser removida. */
-export type VariableAccess = "write" | "remove";
+/**
+ * `value`: a variável tem valor. `text`: o valor tem um texto associado.
+ * `write`: o valor pode ser alterado. `remove`: a variável pode ser dada e removida.
+ * `created`: criada pelo usuário.
+ */
+export type VariableAccess = "value" | "text" | "write" | "remove" | "created";
 
-export interface SourceSection {
+interface Sources {
+	/** Uma lista fixa de fontes ou uma lista para cada tipo de variável. */
+	sources: SourceKey[] | Partial<Record<VariableTarget, SourceKey[]>>;
+	/** Fonte que vem escolhida, em cada tipo. Sem ela, vale a primeira da lista. */
+	initial?: SourceKey | Partial<Record<VariableTarget, SourceKey>>;
+}
+
+export interface SourceSection extends SectionBase, Sources {
 	kind: "source";
 	title: string;
-	/** Uma lista fixa de fontes ou uma lista para cada tipo de variável da janela. */
-	sources: SourceKey[] | Partial<Record<VariableTarget, SourceKey[]>>;
-	/** Fonte que vem escolhida. Sem ela, vale a primeira da lista. */
-	initial?: SourceKey;
+	/** Tipo que vem escolhido, nas seções com os próprios botões de mobi e usuário. */
+	target?: VariableTarget;
 }
+
+/** Número que também pode vir de uma variável, escolhida no painel ao lado do campo. */
+export interface ReferenceSection extends SectionBase, Sources {
+	kind: "reference";
+	/** Um título fixo ou um para cada situação. */
+	title: string | { text: string; shownWhen: When }[];
+	/** Tipo de variável que vem escolhido no painel. */
+	target: VariableTarget;
+	value?: number;
+	min?: number;
+	max?: number;
+	/** O painel tem a caixa "Usar o mesmo mobi ou usuário da variável de destino". */
+	sameHolder?: true;
+	/** Quando vale, o campo pede uma variável com texto e pode ficar vazio. */
+	textWhen?: When;
+}
+
+export interface NumberField {
+	min: number;
+	max: number;
+	initial: number;
+	/** Texto antes do campo. */
+	key?: string;
+}
+
+/** Caixa de marcar. O campo de `number` só vale com ela marcada. */
+export type CheckOption = string | { key: string; number: NumberField };
 
 /** Opção de escolha única: um texto oficial, um desenho (`icon`) ou os dois. */
 export type ChoiceOption =
 	| string
-	| { icon: string; key: string; label?: undefined }
+	/** `note` é a explicação que o jogo mostra abaixo da opção. */
+	| { key: string; icon?: string; label?: undefined; note?: string }
 	/** Desenho sem texto. `label` descreve o desenho para leitores de tela. */
 	| { icon: string; key?: undefined; label: string };
 
@@ -39,14 +103,16 @@ export interface ChoiceGroup {
 	columns?: 2 | 4;
 }
 
-export type WiredSection =
+export type WiredSection = SectionBase & (
 	| {
 			kind: "variable";
 			title: string;
 			targets: VariableTarget[];
 			initial: VariableTarget;
-			/** O que a variável precisa permitir. As que não permitem aparecem apagadas. */
+			/** O que a variável precisa ter. As que não têm aparecem apagadas. */
 			requires?: VariableAccess;
+			/** Caixas de marcar logo abaixo do campo, na mesma seção. */
+			checks?: string[];
 	  }
 	| {
 			kind: "select";
@@ -56,14 +122,14 @@ export type WiredSection =
 			initial?: number;
 			/** Opções que só aparecem depois de "... mostrar avançado". */
 			advanced?: WiredOption[];
-			/** Opções que não usam o Valor referência e o desativam. */
-			withoutOperand?: string[];
+			/** Aviso abaixo da lista. */
+			warning?: { text: string; shownWhen: When };
+			/** Janela que o jogo abre na primeira vez que uma opção é escolhida. */
+			notice?: { option: string; title: string; body: string };
 			/** Caixas de marcar logo abaixo da lista, na mesma seção. */
 			checks?: string[];
 			/** Botão que copia algo do avatar. */
 			copy?: string;
-			/** A seção vem recolhida. */
-			folded?: true;
 	  }
 	/** Escolha única. */
 	| ({ kind: "choice"; title: string } & ChoiceGroup)
@@ -79,35 +145,39 @@ export type WiredSection =
 			max: number;
 			step?: number;
 	  }
+	/** Campos de número, um por linha. */
+	| { kind: "numbers"; title: string; fields: NumberField[] }
+	/** Cores para escolher, na ordem do jogo. */
+	| { kind: "palette"; title: string; colors: { name: string; hex: string; shownWhen?: When }[] }
+	/** "Informações de uso". */
+	| { kind: "info"; text: string }
 	/** Campo de texto. */
 	| {
 			kind: "text";
 			title: string;
 			tooltip?: string;
+			placeholder?: string;
 			maxLength: number;
-			multiline?: true;
+			/** Campo com várias linhas. `editor` é o botão que abre o editor de mensagens. */
+			multiline?: { height: number; editor?: true };
 			/** Caixa que mostra o campo quando está marcada. */
 			reveal?: string;
 			/** Escolha única e caixas de marcar logo abaixo do campo, na mesma seção. */
 			choice?: ChoiceGroup;
 			checks?: string[];
+			/** As caixas abaixo do campo vêm marcadas. */
+			checked?: true;
 	  }
 	/** Prévia do visual do avatar, com o botão que copia. */
 	| { kind: "avatar"; title: string; copy: string }
 	| {
-			kind: "reference";
-			title: string;
-			initial: VariableTarget;
-			sources: Record<VariableTarget, SourceKey[]>;
-	  }
-	| {
 			kind: "checks";
 			title: string;
-			options: string[];
+			options: CheckOption[];
 			/** Caixas que vêm marcadas. */
 			checked?: string[];
-			/** A seção vem recolhida. */
-			folded?: true;
+			/** O jogo deixa um espaço a mais abaixo da caixa. */
+			spaced?: true;
 			/** Aviso que o jogo mostra ao marcar uma das caixas. */
 			confirm?: { title: string; body: string };
 	  }
@@ -116,7 +186,14 @@ export type WiredSection =
 	| { kind: "delay" }
 	/** Fontes escondidas atrás de "Mostrar configurações avançadas". */
 	| { kind: "advanced"; sections: SourceSection[] }
-	| SourceSection;
+	/** Caixa de marcar com outras seções dentro. */
+	| { kind: "group"; title: string; check: string; sections: WiredSection[] }
+	/** Linha de um dataframe: a chave, o tipo do valor e o valor. */
+	| { kind: "row"; number: number; sections: [SelectSection, ReferenceSection] }
+	| ReferenceSection
+	| SourceSection
+);
+type SelectSection = Extract<WiredSection, { kind: "select" }>;
 
 /** Dados de um tipo de seção, como `SectionOf<"choice">`. */
 export type SectionOf<K extends WiredSection["kind"]> = Extract<WiredSection, { kind: K }>;
@@ -131,17 +208,30 @@ export interface WiredWindowDefinition {
 	sections: WiredSection[];
 }
 
-/** Fontes em que o jogador escolhe mobis no quarto, na ordem das duas listas. */
-export const PICKED_SOURCES: SourceKey[] = ["furni.100", "furni.101"];
+/** Fontes em que o jogador escolhe mobis no quarto e a lista que cada uma usa. */
+export const PICK_LISTS: Record<SourceKey, 1 | 2> = { "furni.100": 1, "furni.110": 1, "furni.101": 2 };
 export const MAX_PICKED_FURNI = 20;
 
 const FURNI_SOURCES = ["furni.0", "furni.100", "furni.101", "furni.200", "furni.201"];
 const USER_SOURCES = ["users.0", "users.200", "users.201"];
+const VARIABLE_SOURCES = {
+	furni: FURNI_SOURCES,
+	user: USER_SOURCES,
+	global: ["global"],
+	context: ["context"],
+};
+/** Fontes do painel que escolhe uma variável no lugar de um número. */
+const REFERENCE_SOURCES = {
+	sources: VARIABLE_SOURCES,
+	initial: { furni: "furni.200", user: "users.200" },
+};
 
+/** Fontes das janelas com uma lista só de mobis escolhidos. */
+const SINGLE_PICK_SOURCES = ["furni.0", "furni.100", "furni.200", "furni.201"];
 const PICKED_FURNI: SourceSection = {
 	kind: "source",
 	title: "wiredfurni.params.sources.furni.title",
-	sources: ["furni.0", "furni.100", "furni.200", "furni.201"],
+	sources: SINGLE_PICK_SOURCES,
 	initial: "furni.100",
 };
 const USERS: SourceSection = {
@@ -149,6 +239,15 @@ const USERS: SourceSection = {
 	title: "wiredfurni.params.sources.users.title",
 	sources: USER_SOURCES,
 };
+
+/** Baús, com o botão de escolher mobis ao lado do título. */
+const CHESTS: SourceSection = {
+	kind: "source",
+	title: "wiredfurni.params.sources.furni.title.chests",
+	sources: FURNI_SOURCES,
+	initial: "furni.100",
+};
+const LINK_TOWER = "wiredfurni.params.link.endpoints";
 
 const BOTS: SourceSection = {
 	kind: "source",
@@ -183,6 +282,17 @@ const USER_EFFECT: WiredWindowDefinition = {
 	sections: [{ kind: "delay" }, { kind: "advanced", sections: [USERS] }],
 };
 
+/** Opções numeradas de uma lista, como `wiredfurni.params.click_settings.user.0`. */
+const numbered = (key: string, ids: number[]): WiredOption[] =>
+	ids.map((id) => ({ id: String(id), key: `wiredfurni.params.${key}.${id}` }));
+
+const BUBBLE_WIDTH: WiredSection = {
+	kind: "select",
+	title: "wiredfurni.params.show_message.bubble_width.title",
+	options: numbered("show_message.bubble_width", [-1, 0, 1, 2]),
+	folded: true,
+};
+
 const BOT_NAME: SectionOf<"text"> = {
 	kind: "text",
 	title: "wiredfurni.params.bot.name",
@@ -196,19 +306,11 @@ const botSpeech = (choice: ChoiceGroup): WiredSection[] => [
 		kind: "text",
 		title: "wiredfurni.params.message",
 		maxLength: 400,
-		multiline: true,
+		multiline: { height: 39, editor: true },
 		choice,
 		checks: ["wiredfurni.params.bot_talk.hide_bot_name"],
 	},
-	{
-		kind: "select",
-		title: "wiredfurni.params.show_message.bubble_width.title",
-		options: [-1, 0, 1, 2].map((id) => ({
-			id: String(id),
-			key: `wiredfurni.params.show_message.bubble_width.${id}`,
-		})),
-		folded: true,
-	},
+	BUBBLE_WIDTH,
 ];
 
 /** Janela que leva um bot até os mobis. */
@@ -240,6 +342,122 @@ const OPERATOR: WiredSection = {
 	title: "wiredfurni.params.choose_type",
 	options: [0, 1, 2].map((id) => `wiredfurni.params.operator.${id}`),
 };
+
+/** Modo de recompensa, quantidade e pop-up: a parte igual dos dois efeitos de entregar do baú. */
+const CHEST_REWARD: WiredSection[] = [
+	{
+		id: "mode",
+		kind: "choice",
+		title: "wiredfurni.params.rewarding_mode",
+		options: [0, 1].map((id) => `wiredfurni.params.rewarding_mode.${id}`),
+	},
+	{
+		kind: "reference",
+		title: "wiredfurni.params.amount_to_give",
+		...REFERENCE_SOURCES,
+		target: "context",
+		value: 1,
+		min: 1,
+		disabledWhen: { mode: [1] },
+	},
+	{
+		kind: "text",
+		title: "wiredfurni.reward_contract.reward_popup",
+		placeholder: "wiredfurni.reward_contract.reward_popup.text.tooltip",
+		maxLength: 200,
+		multiline: { height: 44 },
+		checks: ["wiredfurni.reward_contract.reward_popup.show_by_default"],
+		checked: true,
+	},
+];
+const CHEST_SOURCES: WiredSection[] = [
+	{ kind: "delay" },
+	CHESTS,
+	{ ...USERS, title: "wiredfurni.params.sources.users.title.reward_user" },
+];
+
+/** Quem vê o efeito. "Todos" dispensa a seção "Visível para". */
+const AUDIENCE: WiredSection = {
+	id: "audience",
+	kind: "select",
+	title: "wiredfurni.params.furni_visualization.audience",
+	options: [
+		{ id: "0", key: "wiredfurni.params.furni_visualization.audience.selected_users" },
+		{ id: "1", key: "wiredfurni.params.furni_visualization.audience.everyone" },
+	],
+	notice: {
+		option: "1",
+		title: "wiredfurni.params.furni_visualization.audience.everyone_info.title",
+		body: "wiredfurni.params.furni_visualization.audience.everyone_info.body",
+	},
+};
+const AUDIENCE_SOURCES: WiredSection[] = [
+	{ kind: "delay" },
+	{
+		id: "target",
+		kind: "source",
+		title: "wiredfurni.params.sources.merged.title.target",
+		sources: { furni: SINGLE_PICK_SOURCES, user: USER_SOURCES },
+		initial: { furni: "furni.100" },
+		target: "furni",
+	},
+	{
+		...USERS,
+		title: "wiredfurni.params.visualization.visibility_audience",
+		disabledWhen: { audience: ["1"] },
+	},
+];
+
+const HIGHLIGHT_COLORS = [
+	["Amarelo", "#FFEF2E"],
+	["Amarelo-ouro", "#FFB700"],
+	["Laranja", "#FF8A00"],
+	["Coral", "#FF5A36"],
+	["Vermelho", "#FF3030"],
+	["Rosa-escuro", "#FF3377"],
+	["Rosa-choque", "#FF55BB"],
+	["Magenta", "#F030D8"],
+	["Roxo", "#B844FF"],
+	["Violeta", "#7848FF"],
+	["Azul-arroxeado", "#465CFF"],
+	["Azul-vivo", "#248CFF"],
+	["Azul-celeste", "#20BFFF"],
+	["Ciano", "#20E5F0"],
+	["Turquesa", "#18D9B0"],
+	["Verde-esmeralda", "#20CC68"],
+	["Verde-vivo", "#50E030"],
+	["Verde-limão", "#A0ED20"],
+	["Rosa-claro", "#FCA5DA"],
+	["Marrom", "#BB8D59"],
+];
+
+const DATAFRAME_ROWS = 12;
+/** Linha do Enviar Dataframe na Rede. Ela aparece quando o Número de linhas chega até ela. */
+const dataframeRow = (row: number): WiredSection => ({
+	kind: "row",
+	number: row,
+	shownWhen: { rows: Array.from({ length: DATAFRAME_ROWS - row + 1 }, (_, index) => String(row + index)) },
+	sections: [
+		{
+			id: `mode${row}`,
+			kind: "select",
+			title: "wiredfurni.params.link.source",
+			options: [
+				{ id: "number", key: "wiredfurni.params.link.source.number" },
+				{ id: "text", key: "wiredfurni.params.link.source.variable_text" },
+				{ id: "message", key: "wiredfurni.params.link.source.message" },
+			],
+		},
+		{
+			kind: "reference",
+			title: "wiredfurni.params.link.value",
+			sources: VARIABLE_SOURCES,
+			initial: { furni: "furni.200" },
+			target: "context",
+			textWhen: { [`mode${row}`]: ["text"] },
+		},
+	],
+});
 
 const operation = (id: number): WiredOption => ({
 	id: String(id),
@@ -274,6 +492,7 @@ export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
 				requires: "write",
 			},
 			{
+				id: "operation",
 				kind: "select",
 				title: "wiredfurni.params.variables.operation",
 				options: [0, 1, 2, 3, 4, 5, 6].map(operation),
@@ -281,30 +500,21 @@ export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
 					...[40, 41, 50, 60, 100, 101, 102, 103, 104, 105, 110].map(operation),
 					...BIT_OPERATIONS,
 				],
-				// Valor absoluto, Bitwise NOT e Bit count.
-				withoutOperand: ["60", "103", "110"],
 			},
 			{
 				kind: "reference",
 				title: "wiredfurni.params.variables.reference_value",
-				initial: "global",
-				sources: {
-					furni: FURNI_SOURCES,
-					user: USER_SOURCES,
-					global: ["global"],
-					context: ["context"],
-				},
+				...REFERENCE_SOURCES,
+				target: "global",
+				sameHolder: true,
+				// Valor absoluto, Bitwise NOT e Bit count.
+				disabledWhen: { operation: ["60", "103", "110"] },
 			},
 			{ kind: "delay" },
 			{
 				kind: "source",
 				title: "wiredfurni.params.sources.merged.title.variables_destination",
-				sources: {
-					furni: FURNI_SOURCES,
-					user: USER_SOURCES,
-					global: ["global"],
-					context: ["context"],
-				},
+				sources: VARIABLE_SOURCES,
 			},
 		],
 	},
@@ -468,10 +678,7 @@ export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
 			{
 				kind: "select",
 				title: "wiredfurni.params.freeze.effect_selection",
-				options: [0, 1, 2, 3, 4].map((id) => ({
-					id: String(id),
-					key: `wiredfurni.params.freeze.effect.${id}`,
-				})),
+				options: numbered("freeze.effect", [0, 1, 2, 3, 4]),
 				checks: ["wiredfurni.params.freeze.cancel_on_teleport"],
 			},
 			...USER_EFFECT.sections,
@@ -761,6 +968,425 @@ export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
 			USERS,
 		],
 	},
+
+	wf_act_give_currency: {
+		kind: "WIRED EFEITO",
+		sections: [
+			...CHEST_REWARD,
+			{
+				kind: "select",
+				title: "wiredfurni.params.earnings_category",
+				options: numbered("earnings_category", [11, 13]),
+				folded: true,
+			},
+			...CHEST_SOURCES,
+		],
+	},
+
+	wf_act_give_furni: {
+		kind: "WIRED EFEITO",
+		sections: [
+			...CHEST_REWARD,
+			{
+				kind: "choice",
+				title: "wiredfurni.params.chest_iteration_type",
+				options: [0, 1, 2].map((id) => `wiredfurni.params.chest_iteration_type.${id}`),
+				folded: true,
+				disabledWhen: { mode: [1] },
+			},
+			...CHEST_SOURCES,
+		],
+	},
+
+	wf_act_init_transaction: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				id: "mode",
+				kind: "choice",
+				title: "wiredfurni.params.contract.mode",
+				options: [0, 1, 2].map((id) => `wiredfurni.params.contract.mode.${id}`),
+			},
+			{
+				kind: "reference",
+				title: [
+					{ text: "wiredfurni.params.contract.multiplier_selection", shownWhen: { mode: [0, 1] } },
+					{ text: "wiredfurni.params.contract.multiplier_selection2", shownWhen: { mode: [2] } },
+				],
+				...REFERENCE_SOURCES,
+				target: "context",
+				value: 10,
+				min: 1,
+				max: 500,
+				disabledWhen: { mode: [0] },
+			},
+			{
+				kind: "checks",
+				title: "wiredfurni.params.contract.timeout",
+				options: [
+					{
+						key: "wiredfurni.params.contract.timeout.desc",
+						number: { key: "wiredfurni.params.contract.timeout.selection", min: 30, max: 3600, initial: 300 },
+					},
+				],
+			},
+			{ kind: "delay" },
+			CHESTS,
+			{ ...CHESTS, title: "wiredfurni.params.sources.furni.title.contracts", initial: "furni.101" },
+			USERS,
+		],
+	},
+
+	wf_act_cancel_transaction: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.cancel_transaction.usage_info", folded: false },
+			{
+				id: "mode",
+				kind: "choice",
+				title: "wiredfurni.params.cancel_transaction.match_criteria",
+				options: [0, 1].map((id) => `wiredfurni.params.cancel_transaction.match_criteria.${id}`),
+			},
+			{ kind: "picks" },
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [{ ...PICKED_FURNI, disabledWhen: { mode: [1] } }, USERS] },
+		],
+	},
+
+	wf_act_show_message: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.show_message.usage_info", folded: true },
+			{
+				kind: "text",
+				title: "wiredfurni.params.message",
+				maxLength: 400,
+				multiline: { height: 39, editor: true },
+			},
+			{
+				kind: "choice",
+				title: "wiredfurni.params.show_message.visibility_selection.title",
+				options: [0, 1].map((id) => `wiredfurni.params.show_message.visibility_selection.${id}`),
+				folded: true,
+			},
+			{
+				kind: "select",
+				title: "wiredfurni.params.show_message.style_selection.title",
+				options: numbered(
+					"show_message.style_selection",
+					[34, 200, 201, 202, 210, 211, 212, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 250, 251, 252],
+				),
+				initial: 3,
+				folded: true,
+			},
+			BUBBLE_WIDTH,
+			...USER_EFFECT.sections,
+		],
+	},
+
+	wf_act_give_var: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{
+				id: "variable",
+				kind: "variable",
+				title: "wiredfurni.params.variables.variable_selection",
+				targets: ["furni", "user", "context"],
+				initial: "user",
+				requires: "remove",
+				checks: ["wiredfurni.params.variables.value_settings.override_existing"],
+			},
+			{
+				kind: "reference",
+				title: "wiredfurni.params.variables.value_settings.initial_value",
+				...REFERENCE_SOURCES,
+				target: "global",
+				sameHolder: true,
+				disabledWhen: { variable: ["", "flag"] },
+			},
+			{ kind: "delay" },
+			{
+				kind: "source",
+				title: "wiredfurni.params.sources.merged.title.variables_destination",
+				sources: { furni: FURNI_SOURCES, user: USER_SOURCES, context: ["context"] },
+			},
+		],
+	},
+
+	wf_act_click_conf: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{
+				kind: "select",
+				title: "wiredfurni.params.click_settings.user",
+				options: numbered("click_settings.user", [0, 1, 2]),
+			},
+			{
+				kind: "select",
+				title: "wiredfurni.params.click_settings.furni",
+				options: numbered("click_settings.furni", [0, 1]),
+			},
+			...USER_EFFECT.sections,
+		],
+	},
+
+	wf_act_move_furni_as_group: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.move_as_group.usage_info", folded: false },
+			{
+				kind: "numbers",
+				title: "wiredfurni.params.place_furni.offsets",
+				fields: ["x", "y"].map((axis) => ({
+					key: `wiredfurni.params.place_furni.offsets.${axis}`,
+					min: -64,
+					max: 64,
+					initial: 0,
+				})),
+			},
+			{ kind: "delay" },
+			{ ...CHESTS, title: "wiredfurni.params.sources.furni.title.mv.0" },
+			{
+				kind: "source",
+				title: "wiredfurni.params.sources.merged.title.target_location",
+				sources: { furni: FURNI_SOURCES, user: USER_SOURCES },
+				target: "user",
+			},
+		],
+	},
+
+	wf_act_place_furni: {
+		kind: "EFEITO WIRED",
+		link: "wiredfurni.applysnapshot",
+		width: 285,
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.place_furni.usage_info", folded: false },
+			{
+				id: "location",
+				kind: "choice",
+				title: "wiredfurni.params.place_furni.target_location",
+				options: [
+					{
+						key: "wiredfurni.params.place_furni.target_location.0",
+						note: "wiredfurni.params.place_furni.target_location.0.info",
+					},
+					"wiredfurni.params.place_furni.target_location.1",
+				],
+				folded: false,
+			},
+			{
+				id: "altitude",
+				kind: "choice",
+				title: "wiredfurni.params.place_furni.target_altitude",
+				options: [0, 1, 2].map((id) => `wiredfurni.params.place_furni.target_altitude.${id}`),
+				folded: false,
+			},
+			{
+				kind: "checks",
+				title: "wiredfurni.params.place_furni.offsets",
+				options: [
+					{ key: "wiredfurni.params.place_furni.offsets.x", number: { min: -64, max: 64, initial: 0 } },
+					{ key: "wiredfurni.params.place_furni.offsets.y", number: { min: -64, max: 64, initial: 0 } },
+					{ key: "wiredfurni.params.place_furni.offsets.altitude", number: { min: -8000, max: 8000, initial: 0 } },
+				],
+				folded: true,
+			},
+			{
+				id: "spawn",
+				kind: "group",
+				title: "wiredfurni.params.place_furni.spawn_with_variable",
+				check: "wiredfurni.params.place_furni.spawn_with_variable",
+				sections: [
+					{
+						id: "variable",
+						kind: "variable",
+						title: "wiredfurni.params.variables.variable_selection",
+						targets: ["furni"],
+						initial: "furni",
+						requires: "created",
+						disabledWhen: { spawn: ["off"] },
+					},
+					{
+						kind: "reference",
+						title: "wiredfurni.params.place_furni.spawn_with_value",
+						...REFERENCE_SOURCES,
+						target: "context",
+						disabledWhen: [{ spawn: ["off"] }, { variable: ["", "flag"] }],
+					},
+				],
+				folded: true,
+			},
+			{ kind: "delay" },
+			{
+				kind: "advanced",
+				sections: [
+					{
+						kind: "source",
+						title: "wiredfurni.params.sources.furni.title.place_furni",
+						sources: ["furni.0", "furni.100", "furni.101", "furni.110", "furni.200", "furni.201"],
+						initial: "furni.110",
+					},
+					{
+						kind: "source",
+						title: "wiredfurni.params.sources.merged.title.custom_target",
+						sources: { furni: FURNI_SOURCES, user: USER_SOURCES },
+						target: "furni",
+						disabledWhen: { location: [0], altitude: [0, 1] },
+					},
+				],
+			},
+		],
+	},
+
+	wf_act_remove_furni: {
+		kind: "EFEITO WIRED",
+		sections: [
+			{ kind: "delay" },
+			{ ...PICKED_FURNI, sources: ["furni.0", "furni.200", "furni.201"], initial: "furni.200" },
+		],
+	},
+
+	wf_act_send_dataframe: {
+		kind: "WIRED EFEITO",
+		width: 333,
+		sections: [
+			{
+				id: "rows",
+				kind: "select",
+				title: "wiredfurni.params.link.row_count",
+				options: Array.from({ length: DATAFRAME_ROWS + 1 }, (_, rows) => ({ id: String(rows), text: String(rows) })),
+			},
+			...Array.from({ length: DATAFRAME_ROWS }, (_, index) => dataframeRow(index + 1)),
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [{ ...CHESTS, title: LINK_TOWER }] },
+		],
+	},
+
+	wf_act_send_message: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				id: "origin",
+				kind: "choice",
+				title: "wiredfurni.params.link.message_source",
+				options: ["wiredfurni.params.link.from_trigger", "wiredfurni.params.link.custom_message"],
+			},
+			{
+				kind: "text",
+				title: "wiredfurni.params.message",
+				maxLength: 1000,
+				multiline: { height: 59, editor: true },
+				disabledWhen: { origin: [0] },
+			},
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [{ ...PICKED_FURNI, title: LINK_TOWER }] },
+		],
+	},
+
+	wf_act_set_highlight: {
+		kind: "WIRED EFEITO",
+		sections: [
+			AUDIENCE,
+			{
+				id: "type",
+				kind: "select",
+				title: "wiredfurni.params.set_furni_highlight.type",
+				options: numbered("set_furni_highlight.type", [0, 1, 3, 4, 5]),
+				warning: {
+					text: "wiredfurni.params.set_furni_highlight.normal_furni_warning",
+					shownWhen: { type: ["3"], target: ["furni"] },
+				},
+			},
+			{
+				kind: "select",
+				title: "wiredfurni.params.set_furni_highlight.strength",
+				options: [
+					{ id: "off", key: "wiredfurni.params.set_furni_highlight.off", level: { value: 0, from: 0 } },
+					{
+						id: "on",
+						key: "wiredfurni.params.set_furni_highlight.on",
+						level: { value: 100, from: 50 },
+						shownWhen: { type: ["0", "1", "5"] },
+					},
+					// Clarear só liga ou desliga, e vale menos que os outros tipos.
+					{
+						id: "on-brighten",
+						key: "wiredfurni.params.set_furni_highlight.on",
+						level: { value: 76, from: 1 },
+						shownWhen: { type: ["4"] },
+					},
+					// Tonalidade de cor tem quatro níveis.
+					...[1, 2, 3, 4].map((level) => ({
+						id: `level-${level}`,
+						key: "wiredfurni.params.set_furni_highlight.level",
+						params: { level },
+						level: { value: level * 25, from: level * 25 - 12.5 },
+						shownWhen: { type: ["3"] },
+					})),
+				],
+				initial: 1,
+			},
+			{
+				kind: "palette",
+				title: "wiredfurni.params.set_furni_highlight.color",
+				colors: [
+					{ name: "Branco", hex: "#FFFFFF", shownWhen: { type: ["0", "1", "4", "5"] } },
+					...HIGHLIGHT_COLORS.map(([name, hex]) => ({ name, hex })),
+				],
+				disabledWhen: { type: ["4"] },
+			},
+			{
+				id: "animation",
+				kind: "select",
+				title: "wiredfurni.params.set_furni_highlight.animation",
+				options: [
+					{
+						id: "0",
+						key: "wiredfurni.params.set_furni_highlight.animation.0",
+						shownWhen: { type: ["0", "1", "3", "5"] },
+					},
+					{ id: "1", key: "wiredfurni.params.set_furni_highlight.animation.1" },
+				],
+			},
+			{
+				kind: "select",
+				title: "wiredfurni.params.set_furni_highlight.easing",
+				options: numbered("set_furni_highlight.easing", [0, 1, 2, 3, 4]),
+				initial: 4,
+				disabledWhen: { animation: ["1"] },
+			},
+			...AUDIENCE_SOURCES,
+		],
+	},
+
+	wf_act_set_visibility: {
+		kind: "WIRED EFEITO",
+		sections: [
+			AUDIENCE,
+			{
+				kind: "choice",
+				title: "wiredfurni.params.set_furni_transparency.visibility",
+				options: [
+					"wiredfurni.params.set_furni_transparency.visible",
+					"wiredfurni.params.set_furni_transparency.invisible",
+				],
+				initial: 1,
+			},
+			{
+				kind: "checks",
+				title: "wiredfurni.params.set_furni_transparency.click_handling",
+				options: ["wiredfurni.params.set_furni_transparency.allow_click_through"],
+				spaced: true,
+			},
+			{
+				kind: "select",
+				title: "wiredfurni.params.set_furni_transparency.easing",
+				options: numbered("set_furni_transparency.easing", [0, 1, 2, 3, 4]),
+				initial: 4,
+			},
+			...AUDIENCE_SOURCES,
+		],
+	},
 };
 
 // ── Lista de variáveis ─────────────────────────────────────────────────
@@ -786,25 +1412,38 @@ const variable =
 		children: children?.map((child) => (typeof child === "string" ? { name: child, access } : child)),
 	});
 
-const readOnly = variable();
-const writable = variable("write");
-const removable = variable("remove");
-const full = variable("write", "remove");
+const created = variable("created", "value", "write", "remove");
+const readOnly = variable("value");
+const writable = variable("value", "write");
+/** Sem valor: a variável só existe ou não. */
+const flag = variable();
+const removableFlag = variable("remove");
+/** O valor tem um texto associado. */
+const labelled = variable("value", "text");
+const writableLabelled = variable("value", "text", "write");
 
 export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 	furni: [
-		full("wired_club"),
+		created("wired_club"),
 		readOnly("~area_hide", [
-			removable("hiding_wallitems"),
-			removable("inverted"),
-			removable("is_invisible_furni"),
+			removableFlag("hiding_wallitems"),
+			removableFlag("inverted"),
+			removableFlag("is_invisible_furni"),
 			writable("length"),
 			writable("root_x"),
 			writable("root_y"),
 			writable("width"),
 		]),
-		readOnly("~clock", ["is_game_aware", writable("pulse_count"), "state"]),
-		readOnly("~walk_helper", [removable("is_multi_walk")]),
+		readOnly("~chest", [
+			"available_amount",
+			"capacity",
+			flag("is_auto_lock"),
+			flag("is_donatable"),
+			flag("is_open"),
+			flag("locked"),
+		]),
+		readOnly("~clock", [flag("is_game_aware"), writable("pulse_count"), labelled("state")]),
+		readOnly("~walk_helper", [removableFlag("is_multi_walk")]),
 		readOnly("@id"),
 		readOnly("@class_id"),
 		readOnly("@height"),
@@ -812,13 +1451,13 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 		writable("@position", ["x", "y"]),
 		writable("@rotation"),
 		writable("@altitude"),
-		readOnly("@is_invisible"),
-		writable("@occupation"),
-		readOnly("@type"),
-		readOnly("@is_stackable"),
-		readOnly("@can_stand_on"),
-		readOnly("@can_sit_on"),
-		readOnly("@can_lay_on"),
+		flag("@is_invisible"),
+		writableLabelled("@occupation"),
+		labelled("@type"),
+		flag("@is_stackable"),
+		flag("@can_stand_on"),
+		flag("@can_sit_on"),
+		flag("@can_lay_on"),
 		readOnly("@dimensions", ["x", "y"]),
 		readOnly("@owner_id"),
 		writable("@wallitem_offset"),
@@ -828,51 +1467,51 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 				"user_collisions",
 				"furni_collisions",
 				readOnly("position", ["x", "y", "altitude"]),
-				"is_travelling",
+				flag("is_travelling"),
 			]),
 		]),
 	],
 	user: [
-		full("wired_club"),
+		created("wired_club"),
 		readOnly("@index"),
-		readOnly("@type"),
-		readOnly("@gender"),
+		labelled("@type"),
+		labelled("@gender"),
 		readOnly("@level"),
 		readOnly("@achievement_score"),
-		readOnly("@is_hc"),
-		readOnly("@has_rights"),
-		readOnly("@is_group_admin"),
-		readOnly("@is_owner"),
+		flag("@is_hc"),
+		flag("@has_rights"),
+		flag("@is_group_admin"),
+		flag("@is_owner"),
 		writable("@position", ["x", "y"]),
-		writable("@direction"),
+		writableLabelled("@direction"),
 		readOnly("@altitude"),
-		readOnly("@team", [writable("score"), "color", "type"]),
-		full("@handitem"),
-		readOnly("@effect"),
-		readOnly("@is_frozen"),
-		readOnly("@is_muted"),
-		readOnly("@is_trading"),
-		readOnly("@is_camera_controlled"),
-		writable("@wired_effect"),
+		readOnly("@team", [writable("score"), labelled("color"), labelled("type")]),
+		variable("value", "text", "write", "remove")("@handitem"),
+		labelled("@effect"),
+		flag("@is_frozen"),
+		flag("@is_muted"),
+		flag("@is_trading"),
+		flag("@is_camera_controlled"),
+		writableLabelled("@wired_effect"),
 		readOnly("@favourite_group_id"),
-		readOnly("@dance"),
-		readOnly("@sign"),
-		readOnly("@is_idle"),
-		readOnly("@room_entry", ["method", "teleport_id"]),
+		labelled("@dance"),
+		labelled("@sign"),
+		flag("@is_idle"),
+		readOnly("@room_entry", [labelled("method"), "teleport_id"]),
 		readOnly("@user_id"),
 		readOnly("@pet_id"),
 		readOnly("@bot_id"),
 		readOnly("@transaction", [
-			"in_trade",
+			flag("in_trade"),
 			"start_time",
 			"contract_id",
-			"state",
-			"can_accept",
+			labelled("state"),
+			flag("can_accept"),
 			"current_multiplier",
 		]),
 	],
 	global: [
-		full("wired_club"),
+		created("wired_club"),
 		readOnly("@furni_count"),
 		readOnly("@user_count"),
 		readOnly("@wired_timer"),
@@ -887,38 +1526,38 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 			"seconds_of_minute",
 			"minute_of_hour",
 			"hour_of_day",
-			"day_of_week",
+			labelled("day_of_week"),
 			"day_of_month",
 			"day_of_year",
 			"week_of_year",
-			"month_of_year",
+			labelled("month_of_year"),
 			"year",
 		]),
 	],
 	context: [
-		full("wired_club"),
+		created("wired_club"),
 		readOnly("@selector_furni_count"),
 		readOnly("@selector_user_count"),
 		readOnly("@signal_furni_count"),
 		readOnly("@signal_user_count"),
 		readOnly("@event", [
 			readOnly("signal", ["antenna_id"]),
-			readOnly("chat", ["type", "style"]),
+			labelled("chat", ["type", "style"]),
 			readOnly("link", ["source_room_id"]),
 			readOnly("variable_update", [
 				"box_id",
-				"change_type",
+				labelled("change_type"),
 				"old_value",
 				"new_value",
 				"difference",
-				"change_origin",
+				labelled("change_origin"),
 			]),
 			readOnly("transaction_complete", [
 				"multiplier",
 				readOnly("deposit", ["furni_count", "coins_count"]),
 				readOnly("withdrawal", ["furni_count", "coins_count"]),
 			]),
-			readOnly("transaction_failed", ["reason"]),
+			labelled("transaction_failed", ["reason"]),
 		]),
 	],
 };

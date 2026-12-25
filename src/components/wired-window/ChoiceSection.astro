@@ -2,13 +2,17 @@
 import { t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 import ChoiceGroup from "./ChoiceGroup.astro";
+import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"choice">;
 
-const { title, options, initial, columns } = Astro.props;
+const { id, title, options, initial, columns, folded } = Astro.props;
 ---
 
 <div class="ww-section ww-section--choice" data-section="choice">
 	<strong class="ww-label">{t(title)}</strong>
-	<ChoiceGroup options={options} initial={initial} columns={columns} label={t(title)} />
+	{folded !== undefined && <FoldButton label={t(title)} folded={folded} />}
+	<div data-fold hidden={folded}>
+		<ChoiceGroup id={id} options={options} initial={initial} columns={columns} label={t(title)} />
+	</div>
 </div>

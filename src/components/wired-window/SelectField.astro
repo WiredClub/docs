@@ -1,0 +1,35 @@
+---
+// Lista que abre por cima da janela.
+import { conditions } from "@utils/wiredWindowConfig";
+import { optionText, t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = Pick<SectionOf<"select">, "id" | "options" | "initial" | "advanced"> & { label: string };
+
+const { id, label, options, initial = 0, advanced = [] } = Astro.props;
+---
+
+<div class="ww-field-wrap" data-popup-root data-select data-id={id}>
+	<button type="button" class="ww-field ww-select" data-open="select" aria-haspopup="listbox" aria-expanded="false" aria-label={label}>
+		<span class="ww-field-text">{optionText(options[initial])}</span>
+		<i class="ww-icon ww-icon--arrow-down"></i>
+	</button>
+	<div class="ww-popup ww-options" data-popup="select" role="listbox" aria-label={label} hidden>
+		{options.map((option, index) => (
+			<button
+				type="button"
+				role="option"
+				class="ww-option"
+				data-option={index}
+				data-shown-when={JSON.stringify(conditions(option.shownWhen))}
+				aria-selected={String(index === initial)}
+			>{optionText(option)}</button>
+		))}
+		{advanced.length > 0 && (
+			<button type="button" role="option" class="ww-option" data-show-advanced aria-selected="false">{t("wiredfurni.params.variables.operation.advanced")}</button>
+		)}
+		{advanced.map((option, index) => (
+			<button type="button" role="option" class="ww-option" data-option={options.length + index} data-advanced aria-selected="false" hidden>{optionText(option)}</button>
+		))}
+	</div>
+</div>

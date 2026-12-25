@@ -1,0 +1,23 @@
+---
+// Caixa de marcar com outras seções dentro.
+import { t } from "@utils/wiredTexts";
+import type { ContainerOf } from "@utils/wiredWindowConfig";
+import CheckOption from "./CheckOption.astro";
+import FoldButton from "./FoldButton.astro";
+import Section from "./Section.astro";
+
+type Props = ContainerOf<"group">;
+
+const { id, title, check, sections, folded } = Astro.props;
+---
+
+<div class="ww-section ww-section--checks" data-section="group">
+	<strong class="ww-label">{t(title)}</strong>
+	<FoldButton label={t(title)} folded={folded} />
+	<div data-fold hidden={folded}>
+		<CheckOption id={id} option={check} />
+		<div class="ww-nested">
+			{sections.map((section) => <Section section={section} />)}
+		</div>
+	</div>
+</div>

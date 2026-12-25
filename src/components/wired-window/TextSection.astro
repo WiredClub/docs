@@ -7,7 +7,7 @@ import ChoiceGroup from "./ChoiceGroup.astro";
 
 type Props = SectionOf<"text">;
 
-const { title, tooltip, maxLength, multiline, reveal, choice, checks = [] } = Astro.props;
+const { title, tooltip, placeholder, maxLength, multiline, reveal, choice, checks = [], checked } = Astro.props;
 const field = {
 	"data-text": "",
 	class: "ww-field ww-text",
@@ -15,6 +15,7 @@ const field = {
 	autocomplete: "off",
 	spellcheck: "false",
 	title: tooltip && t(tooltip),
+	placeholder: placeholder && t(placeholder),
 	"aria-label": t(title),
 } as const;
 ---
@@ -26,12 +27,12 @@ const field = {
 		{!multiline && <input type="text" {...field} />}
 		{multiline && (
 			<div class="ww-row">
-				<textarea {...field}></textarea>
+				<textarea {...field} style={`height: ${multiline.height}px`}></textarea>
 				{/* No jogo, este botão abre o editor de mensagens. Aqui ele é só parte do desenho. */}
-				<span class="ww-button ww-message-editor" aria-hidden="true"><i class="ww-icon ww-icon--message-editor"></i></span>
+				{multiline.editor && <span class="ww-button ww-message-editor" aria-hidden="true"><i class="ww-icon ww-icon--message-editor"></i></span>}
 			</div>
 		)}
 	</div>
 	{choice && <ChoiceGroup {...choice} label={t(title)} />}
-	{checks.map((option) => <CheckOption option={option} inline />)}
+	{checks.map((option) => <CheckOption option={option} checked={checked} inline />)}
 </div>

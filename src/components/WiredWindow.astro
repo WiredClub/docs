@@ -4,23 +4,11 @@ import "@fontsource/ubuntu/latin-500.css";
 import "@fontsource/ubuntu/latin-700.css";
 import "./wired-window/wired-window.css";
 
-import { buildWindow, type SectionView } from "@utils/wiredWindowConfig";
-import AdvancedSection from "./wired-window/AdvancedSection.astro";
-import AmountSection from "./wired-window/AmountSection.astro";
-import AvatarSection from "./wired-window/AvatarSection.astro";
-import ChecksSection from "./wired-window/ChecksSection.astro";
-import ChoiceSection from "./wired-window/ChoiceSection.astro";
-import DelaySection from "./wired-window/DelaySection.astro";
+import { buildWindow } from "@utils/wiredWindowConfig";
 import Footer from "./wired-window/Footer.astro";
 import Header from "./wired-window/Header.astro";
-import PicksSection from "./wired-window/PicksSection.astro";
-import ReferenceSection from "./wired-window/ReferenceSection.astro";
-import SelectSection from "./wired-window/SelectSection.astro";
-import SliderSection from "./wired-window/SliderSection.astro";
-import SourceSection from "./wired-window/SourceSection.astro";
-import TextSection from "./wired-window/TextSection.astro";
+import Section from "./wired-window/Section.astro";
 import VariablePicker from "./wired-window/VariablePicker.astro";
-import VariableSection from "./wired-window/VariableSection.astro";
 
 interface Props {
 	/** Classname do Wired. Sem ele, usa o Wired da página atual. */
@@ -30,23 +18,6 @@ interface Props {
 	/** Descrição da janela para leitores de tela. */
 	label?: string;
 }
-
-/** Componente que desenha cada tipo de seção de `src/data/wiredWindows.ts`. */
-const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
-	variable: VariableSection,
-	select: SelectSection,
-	choice: ChoiceSection,
-	amount: AmountSection,
-	slider: SliderSection,
-	text: TextSection,
-	avatar: AvatarSection,
-	reference: ReferenceSection,
-	checks: ChecksSection,
-	picks: PicksSection,
-	delay: DelaySection,
-	source: SourceSection,
-	advanced: AdvancedSection,
-};
 
 // Fora de uma página do Starlight, como no llms-full.txt, `starlightRoute` não
 // existe. Nesse caso sai só a descrição, no papel do texto alternativo da imagem.
@@ -69,10 +40,7 @@ const wired = insidePage ? buildWindow(classname) : undefined;
 {wired && (
 	<wired-window class="wired-window not-content" role="group" aria-label={label} style={wired.width && `width: ${wired.width}px`} data-pagefind-ignore>
 		<Header kind={wired.kind} name={shortName} link={wired.link} />
-		{wired.sections.map((section) => {
-			const Section = SECTIONS[section.kind];
-			return <Section {...section} />;
-		})}
+		{wired.sections.map((section) => <Section section={section} />)}
 		<Footer />
 		{wired.config.variables && <VariablePicker />}
 		<script type="application/json" data-config is:inline set:html={JSON.stringify(wired.config).replaceAll("<", "\\u003c")} />
