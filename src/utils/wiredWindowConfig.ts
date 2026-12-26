@@ -176,7 +176,7 @@ function initialChoices(sections: WiredSection[], target: VariableTarget) {
 		else if (section.kind === "source") choices[section.id] = section.target ?? target;
 		else if (section.kind === "group") choices[section.id] = "off";
 		else if (section.kind === "checks") choices[section.id] = section.checked?.length ? "on" : "off";
-		else choices[section.id] = "";
+		else choices[section.id] = choices[`${section.id}.created`] = "";
 	}
 	return choices;
 }
@@ -199,6 +199,8 @@ function optionFields(section: WiredSection): OptionField[] {
 
 function numberFields(section: WiredSection): NumberField[] {
 	if (section.kind === "numbers") return section.fields;
+	// Os campos x e y da grade.
+	if (section.kind === "floor") return [{ min: -64, max: 64, initial: 0 }, { min: -64, max: 64, initial: 0 }];
 	const inOptions = optionFields(section).flatMap((field) => (field.kind === "numbers" ? field.fields : []));
 	if (section.kind !== "checks") return inOptions;
 	return [

@@ -89,6 +89,11 @@
 .ww-icon--move-random { background-image: url("../../assets/wired-window/move-random.png"); }
 .ww-icon--rotate-cw { width: 18px; height: 12px; background-image: url("../../assets/wired-window/rotate-cw.png"); }
 .ww-icon--rotate-ccw { width: 18px; height: 12px; background-image: url("../../assets/wired-window/rotate-ccw.png"); }
+[class*="ww-icon--floor-"] { filter: none; width: 15px; height: 16px; }
+.ww-icon--floor-add { background-image: url("../../assets/wired-window/floor-add.png"); }
+.ww-icon--floor-remove { background-image: url("../../assets/wired-window/floor-remove.png"); }
+.ww-icon--floor-root { background-image: url("../../assets/wired-window/floor-root.png"); }
+.ww-icon--floor-reduce { filter: var(--ww-icons); height: 15px; background-image: url("../../assets/wired-window/floor-reduce.png"); }
 .ww-icon--message-editor { width: 15px; height: 15px; background-image: url("../../assets/wired-window/message-editor.png"); }
 .ww-icon--avatar { filter: none; width: 33px; height: 79px; background-image: url("../../assets/wired-window/avatar.png"); }
 .ww-icon--chevron { width: 12px; height: 8px; background-image: url("../../assets/wired-window/chevron-down.png"); }
@@ -166,7 +171,7 @@
 	box-shadow: inset 0 1px var(--ww-split-light);
 }
 
-.ww-section[data-section="variable"] { padding-top: 6px; }
+.ww-section[data-section="variable"]:has(.ww-targets) { padding-top: 6px; }
 
 .ww-row {
 	display: flex;
@@ -592,6 +597,9 @@
 .ww-when:disabled .ww-cycle { opacity: 0.5; }
 .ww-when:disabled .ww-cycle .ww-icon { opacity: 1; }
 
+.ww-when:disabled .ww-check { color: inherit; }
+.wired-window .ww-when:disabled .ww-check input { opacity: 1; }
+
 /* Balão com o erro do campo */
 .ww-bubble {
 	position: absolute;
@@ -722,6 +730,44 @@
 .ww-unit-row { gap: 5px; margin-top: 6px; }
 .ww-unit-row > .ww-field-wrap { flex: 1; margin-top: 0; }
 .ww-unit-row > [data-select] { flex: none; width: 90px; }
+
+/* Grade de vizinhança */
+.ww-section--floor .ww-row:first-of-type { margin-top: 7px; }
+.ww-section--floor .ww-row > .ww-button,
+.ww-floor-modes .ww-button { width: 25px; height: 25px; }
+.ww-floor-modes { display: flex; gap: 5px; }
+.wired-window .ww-floor-modes .ww-button[aria-checked="true"] { box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.3), 0 1px var(--ww-button-etch); }
+/* Linha entre os botões de desenhar e o do piso de referência. */
+.ww-floor-modes .ww-button:last-child { position: relative; margin-inline-start: 6px; }
+.ww-floor-modes .ww-button:last-child::before {
+	content: "";
+	position: absolute;
+	inset: -1px auto -1px -7px;
+	width: 1px;
+	background: var(--ww-split);
+}
+.ww-floor {
+	display: grid;
+	place-items: center;
+	margin-top: 5px;
+	padding: 9px 0;
+	border-radius: 5px;
+	background: var(--ww-base);
+}
+.ww-floor canvas {
+	max-width: 100%;
+	height: auto;
+	image-rendering: pixelated;
+	cursor: crosshair;
+	touch-action: none;
+}
+.ww-floor-root { justify-content: flex-end; gap: 9px; margin-top: 5px; }
+.ww-floor-root .ww-field-wrap { margin-top: 0; }
+.wired-window .ww-floor-root .ww-bubble { right: 0; left: auto; }
+
+/* Seleção de Área */
+.ww-section--area .ww-action { width: calc(50% - 6px); }
+.ww-section--area .ww-row { margin-top: 6px; }
 
 /* Entradas de interface */
 .ww-section--inputs .ww-row { gap: 6px; margin-top: 5px; }

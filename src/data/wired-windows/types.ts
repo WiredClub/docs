@@ -9,6 +9,7 @@ export type SourceKey = string;
  * O que está escolhido em outras seções, pelo `id` delas: a posição de uma escolha
  * única, o `id` da opção de uma lista, `on` ou `off` de uma caixa, o tipo de uma fonte
  * ou, para uma variável, `value` (tem valor), `flag` (não tem) ou vazio (nenhuma).
+ * Com `.created` depois do `id`, `on` ou `off` diz se ela foi criada pelo usuário.
  * Todas as seções citadas precisam valer. Em uma lista de condições, basta uma.
  */
 export type Condition = Record<string, (string | number)[]>;
@@ -221,6 +222,10 @@ export type WiredSection = SectionBase & (
 	| { kind: "delay" }
 	/** Entradas de interface, até 10. Cada uma é o nome completo, como `keyboard.key_up`. */
 	| { kind: "inputs"; inputs: string[] }
+	/** "Seleção de Área", com os botões de marcar e limpar. */
+	| { kind: "area" }
+	/** Grade onde se desenha a vizinhança. */
+	| { kind: "floor" }
 	/** Fontes e outras seções escondidas atrás de "Mostrar configurações avançadas". */
 	| { kind: "advanced"; sections: WiredSection[] }
 	/** Caixa de marcar com outras seções dentro. */

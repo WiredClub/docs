@@ -1,0 +1,35 @@
+---
+// "Selecionar Pisos Vizinhos": a grade onde se desenha a vizinhança.
+import { t } from "@utils/wiredTexts";
+import NumberInput from "./NumberInput.astro";
+
+const title = t("wiredfurni.params.neighborhood_selection");
+const MODES = [
+	{ mode: "add", label: "Acrescentar pisos" },
+	{ mode: "remove", label: "Tirar pisos" },
+	{ mode: "root", label: "Mover o piso de referência" },
+];
+---
+
+<div class="ww-section ww-section--floor" data-section="floor">
+	<strong class="ww-label">{title}</strong>
+	<div class="ww-row">
+		<div class="ww-floor-modes" role="radiogroup" aria-label={title}>
+			{MODES.map(({ mode, label }, index) => (
+				<button type="button" role="radio" class="ww-button" data-floor-mode={mode} aria-checked={String(index === 0)} aria-label={label} title={label}>
+					<i class={`ww-icon ww-icon--floor-${mode}`}></i>
+				</button>
+			))}
+		</div>
+		<button type="button" class="ww-button" data-floor-size aria-pressed="false" aria-label="Ampliar a grade" title="Ampliar a grade">
+			<i class="ww-icon ww-icon--message-editor"></i>
+		</button>
+	</div>
+	<div class="ww-floor">
+		<canvas width="190" height="97" data-floor role="img" aria-label="Grade de pisos. Os pisos em azul formam a vizinhança."></canvas>
+	</div>
+	<div class="ww-row ww-floor-root">
+		<NumberInput text="x:" initial={0} width={28} />
+		<NumberInput text="y:" initial={0} width={28} />
+	</div>
+</div>
