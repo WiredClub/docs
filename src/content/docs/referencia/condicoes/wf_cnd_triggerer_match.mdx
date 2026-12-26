@@ -44,6 +44,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Ativador coincide** passa quando o usuário verificado é do tipo e do nome configurados.
 
@@ -53,7 +54,7 @@ A **Condição: Ativador coincide** passa quando o usuário verificado é do tip
 
 Na janela, você escolhe o tipo de usuário e se qualquer um serve ou só um nome específico. A forma de comparar e os usuários comparados ficam nas configurações avançadas.
 
-![Janela da Condição Ativador coincide com Habbo e Qualquer Habbo selecionados, a condição de correspondência em Todos os usuários coincidem, os usuários a coincidir em Use o usuário acionador e os usuários para comparar em Use o Habbo especificado pelo nome.](@assets/wf_cnd_triggerer_match/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Ativador coincide com Habbo e Qualquer Habbo selecionados, a condição de correspondência em Todos os usuários coincidem, os usuários a coincidir em Use o usuário acionador e os usuários para comparar em Use o Habbo especificado pelo nome." />
 
 ### Tipo de Usuário
 
@@ -61,14 +62,14 @@ Na janela, você escolhe o tipo de usuário e se qualquer um serve ou só um nom
 - Mascote
 - Bot
 
-Por padrão, a opção **Habbo** vem marcada.
+**Habbo** vem marcado.
 
 ### Selecione o nome do ativador
 
 - Qualquer Habbo
 - Especificar Habbo
 
-Por padrão, a opção **Qualquer Habbo** vem marcada. Com **Especificar Habbo**, digite o nome no campo abaixo. Mesmo com **Mascote** ou **Bot** marcado, as opções continuam com os nomes **Qualquer Habbo** e **Especificar Habbo**.
+**Qualquer Habbo** vem marcado. Com **Especificar Habbo**, digite o nome no campo abaixo. Mesmo com **Mascote** ou **Bot** marcado, as opções continuam com os nomes **Qualquer Habbo** e **Especificar Habbo**.
 
 ## Configurações avançadas
 
@@ -77,7 +78,7 @@ Por padrão, a opção **Qualquer Habbo** vem marcada. Com **Especificar Habbo**
 - Todos os usuários coincidem
 - Qualquer um dos usuários coincide
 
-Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+**Todos os usuários coincidem** vem marcado.
 
 **Os usuários a coincidir:**
 
@@ -96,9 +97,9 @@ Por padrão, a opção **Todos os usuários coincidem** vem marcada.
 
 A versão negativa desta condição, chamada **Ativador NÃO coincide**, inverte a lógica: ela passa quando o usuário verificado não é do tipo ou do nome configurados. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
 
-- Qualquer um dos usuários não
+- Qualquer um dos usuários não coincide
 - Nenhum dos usuários coincide
 
-Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+**Qualquer um dos usuários não coincide** vem marcado.
 
-![Janela da Condição Ativador NÃO coincide com Habbo e Qualquer Habbo selecionados, a condição de correspondência em Qualquer um dos usuários não, os usuários a coincidir em Use o usuário acionador e os usuários para comparar em Use o Habbo especificado pelo nome.](@assets/wf_cnd_triggerer_match/02-janela-da-versao-negativa.png)
+<WiredWindow negative label="Janela da Condição Ativador NÃO coincide com Habbo e Qualquer Habbo selecionados, a condição de correspondência em Qualquer um dos usuários não coincide, os usuários a coincidir em Use o usuário acionador e os usuários para comparar em Use o Habbo especificado pelo nome." />

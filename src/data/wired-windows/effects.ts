@@ -6,6 +6,7 @@ import {
 	CHESTS,
 	DIRECTIONS,
 	FURNI_SOURCES,
+	handItems,
 	LINK_TOWER,
 	numbered,
 	PICKED_FURNI,
@@ -475,10 +476,7 @@ export const EFFECTS: Record<string, WiredWindowDefinition> = {
 			{
 				kind: "select",
 				title: "wiredfurni.params.handitem",
-				options: [0, 2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128].map((id) => ({
-					id: String(id),
-					key: `handitem${id}`,
-				})),
+				options: handItems([0, 2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128]),
 				initial: 1,
 				copy: "wiredfurni.params.capture.handitem",
 			},

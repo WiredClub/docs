@@ -1,6 +1,6 @@
 // Partes que se repetem em janelas de mais de uma categoria.
 
-import type { ChoiceOption, SectionOf, SourceKey, SourceSection, WiredOption, WiredSection } from "./types";
+import type { SectionOf, SourceKey, SourceSection, WiredOption, WiredSection } from "./types";
 
 /** Fontes em que o jogador escolhe mobis no quarto e a lista que cada uma usa. */
 export const PICK_LISTS: Record<SourceKey, 1 | 2> = { "furni.100": 1, "furni.110": 1, "furni.101": 2 };
@@ -55,6 +55,40 @@ export const BOTS: SourceSection = {
 export const numbered = (key: string, ids: number[]): WiredOption[] =>
 	ids.map((id) => ({ id: String(id), key: `wiredfurni.params.${key}.${id}` }));
 
+export const handItems = (ids: number[]): WiredOption[] => ids.map((id) => ({ id: String(id), key: `handitem${id}` }));
+/** Item de mão, com o botão que copia o do avatar. O Suco vem escolhido. */
+export const HAND_ITEM: WiredSection = {
+	kind: "select",
+	title: "wiredfurni.params.handitem",
+	options: handItems([0, 2, 5, 7, 8, 9, 10, 27]),
+	initial: 1,
+	copy: "wiredfurni.params.capture.handitem",
+};
+
+/** Habbo, mascote ou bot. */
+export const USER_TYPE: WiredSection = {
+	kind: "choice",
+	title: "wiredfurni.params.usertype",
+	options: [1, 2, 4].map((id) => `wiredfurni.params.usertype.${id}`),
+};
+
+/** O grupo do quarto ou um dos grupos do usuário. "Wired Club" é um exemplo. */
+export const GROUP: WiredSection = {
+	kind: "choice",
+	title: "wiredfurni.params.groupselection",
+	options: [
+		"wiredfurni.params.grouptype.0",
+		{
+			key: "wiredfurni.params.grouptype.1",
+			field: {
+				kind: "select",
+				placeholder: "wiredfurni.tooltip.group",
+				options: [{ id: "example", text: "Wired Club" }],
+			},
+		},
+	],
+};
+
 /** Nome do bot que o Wired procura no quarto. */
 export const BOT_NAME: SectionOf<"text"> = {
 	kind: "text",
@@ -71,7 +105,7 @@ export const TEAMS: SectionOf<"choice"> = {
 };
 
 /** As oito direções, na ordem do jogo. */
-export const DIRECTIONS: ChoiceOption[] = [
+export const DIRECTIONS = [
 	"Seta para cima e para a direita",
 	"Seta para a direita",
 	"Seta para baixo e para a direita",

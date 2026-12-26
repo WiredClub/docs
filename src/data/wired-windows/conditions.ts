@@ -1,22 +1,58 @@
 // Janelas das Condições.
 
-import { PICKED_FURNI, teamsAnd, TIME_ZONE, USERS } from "./parts";
+import {
+	ANY_TEAM,
+	DIRECTIONS,
+	GROUP,
+	HAND_ITEM,
+	PICKED_FURNI,
+	teamsAnd,
+	TIME_ZONE,
+	USER_ACTION,
+	USER_TYPE,
+	USERS,
+} from "./parts";
 import type { NumberField, WiredSection, WiredWindowDefinition } from "./types";
 
 /** "Condição de correspondência se:", com o texto do que a Condição compara. */
-const quantifier = (of: "furni" | "users" | "variables"): WiredSection => ({
+const quantifier = (of: "furni" | "users" | "variables", negative = false): WiredSection => ({
 	kind: "choice",
 	title: "wiredfurni.params.quantifier_selection",
-	options: [0, 1].map((id) => `wiredfurni.params.quantifier.${of}.${id}`),
+	options: [0, 1].map((id) => `wiredfurni.params.quantifier.${of}.${negative ? "neg." : ""}${id}`),
 	shaded: true,
 });
 /** A parte final das Condições que comparam mobis. */
-const FURNI_MATCH: WiredSection[] = [
+const furniMatch = (negative = false): WiredSection[] => [
 	{ kind: "picks" },
-	{ kind: "advanced", sections: [quantifier("furni"), PICKED_FURNI] },
+	{ kind: "advanced", sections: [quantifier("furni", negative), PICKED_FURNI] },
 ];
 /** A parte final das Condições que comparam usuários. */
-const USER_MATCH: WiredSection = { kind: "advanced", sections: [quantifier("users"), USERS] };
+const userMatch = (negative = false): WiredSection => ({
+	kind: "advanced",
+	sections: [quantifier("users", negative), USERS],
+});
+
+/** Uma Condição e a versão negativa dela, que muda o título e alguns textos. */
+const withNegative = (
+	positive: string,
+	negative: string,
+	sections: (negative: boolean) => WiredSection[],
+	link?: string,
+): Record<string, WiredWindowDefinition> => ({
+	[positive]: { kind: "CONDIÇÃO WIRED", link, sections: sections(false) },
+	[negative]: { kind: "WIRED CONDIÇÃO NEGATIVA", link, sections: sections(true) },
+});
+/** "Permite ativação se:", para um ou para todos os mobis. A negativa tem os próprios textos. */
+const requirement = (ids: [number, number], initial: number) => (negative: boolean): WiredSection[] => [
+	{
+		kind: "choice",
+		title: "wiredfurni.params.requireall",
+		options: ids.map((id) => `wiredfurni.params.${negative ? "not_" : ""}requireall.${id}`),
+		initial,
+	},
+	{ kind: "picks" },
+	{ kind: "advanced", sections: [PICKED_FURNI] },
+];
 
 const COMPARISON: WiredSection = {
 	kind: "choice",
@@ -92,7 +128,7 @@ export const CONDITIONS: Record<string, WiredWindowDefinition> = {
 			COMPARISON,
 			{ kind: "slider", value: "wiredfurni.params.clock_minutes_elapsed", max: 99 },
 			{ kind: "slider", value: "wiredfurni.params.clock_seconds_elapsed", max: 59.5, step: 0.5 },
-			...FURNI_MATCH,
+			...furniMatch(),
 		],
 	},
 
@@ -106,7 +142,7 @@ export const CONDITIONS: Record<string, WiredWindowDefinition> = {
 				options: [1, 2, 3, 4].map((id) => ({ key: `wiredfurni.params.placement.${id}` })),
 				columns: 4,
 			},
-			USER_MATCH,
+			userMatch(),
 		],
 	},
 
@@ -116,7 +152,83 @@ export const CONDITIONS: Record<string, WiredWindowDefinition> = {
 			TRIGGERER_TEAM,
 			COMPARISON,
 			{ kind: "amount", title: "wiredfurni.params.setscore2", min: 0, max: 1000, initial: 0 },
-			USER_MATCH,
+			userMatch(),
 		],
 	},
+
+	wf_cnd_actor_dir: {
+		kind: "CONDIÇÃO WIRED",
+		sections: [
+			{
+				kind: "checks",
+				title: "wiredfurni.params.direction_selection",
+				options: DIRECTIONS,
+				columns: 4,
+			},
+			userMatch(),
+		],
+	},
+
+	wf_cnd_has_altitude: {
+		kind: "CONDIÇÃO WIRED",
+		sections: [
+			COMPARISON,
+			{ kind: "amount", title: "wiredfurni.params.setaltitude", min: 0, max: 80, initial: 0, step: 0.01 },
+			...furniMatch(),
+		],
+	},
+
+	...withNegative("wf_cnd_actor_in_group", "wf_cnd_not_in_group", (negative) => [GROUP, userMatch(negative)]),
+	...withNegative("wf_cnd_actor_in_team", "wf_cnd_not_in_team", (negative) => [ANY_TEAM, userMatch(negative)]),
+	...withNegative("wf_cnd_has_handitem", "wf_cnd_not_has_handitem", (negative) => [HAND_ITEM, userMatch(negative)]),
+	...withNegative("wf_cnd_user_performs_action", "wf_cnd_not_user_performs_action", (negative) => [
+		...USER_ACTION,
+		userMatch(negative),
+	]),
+	...withNegative("wf_cnd_has_furni_on", "wf_cnd_not_furni_on", requirement([0, 1], 0)),
+	...withNegative("wf_cnd_furnis_hv_avtrs", "wf_cnd_not_hv_avtrs", requirement([2, 3], 1)),
+	...withNegative("wf_cnd_trggrer_on_frn", "wf_cnd_not_trggrer_on", (negative) => [
+		{ kind: "picks" },
+		{ kind: "advanced", sections: [quantifier("users", negative), PICKED_FURNI, USERS] },
+	]),
+	...withNegative(
+		"wf_cnd_match_snapshot",
+		"wf_cnd_not_match_snap",
+		(negative) => [
+			{
+				kind: "checks",
+				title: "wiredfurni.params.conditions",
+				options: ["state", "direction", "position", "altitude"].map((key) => `wiredfurni.params.condition.${key}`),
+			},
+			...furniMatch(negative),
+		],
+		"wiredfurni.applysnapshot",
+	),
+	...withNegative("wf_cnd_triggerer_match", "wf_cnd_not_triggerer_match", (negative) => [
+		USER_TYPE,
+		{
+			kind: "choice",
+			title: "wiredfurni.params.picktriggerer",
+			options: [
+				"wiredfurni.params.anyavatar",
+				{
+					key: "wiredfurni.params.certainavatar",
+					field: { kind: "text", maxLength: 32, tooltip: "wiredfurni.tooltip.avatarname" },
+				},
+			],
+		},
+		{
+			kind: "advanced",
+			sections: [
+				quantifier("users", negative),
+				{ ...USERS, title: "wiredfurni.params.sources.users.title.match.0" },
+				{
+					kind: "source",
+					title: "wiredfurni.params.sources.users.title.match.1",
+					sources: ["users.0", "users.101", "users.200", "users.201"],
+					initial: "users.101",
+				},
+			],
+		},
+	]),
 };

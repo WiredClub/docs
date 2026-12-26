@@ -508,7 +508,7 @@
 }
 .wired-window .ww-option-field:disabled { opacity: 0.5; }
 .ww-choices > .ww-option-field,
-.ww-section--checks .ww-option-field { padding: 1px 0 3px 25px; }
+.ww-section--checks .ww-option-field { padding: 2px 0 2px 25px; }
 .ww-option-field > .ww-field-wrap { margin-top: 0; }
 .ww-option-row {
 	display: flex;
@@ -715,6 +715,8 @@
 .ww-checks--columns-2 { grid-template-columns: 111px 1fr; }
 .ww-checks--columns-3 { grid-template-columns: 74px 74px 1fr; }
 .ww-checks--columns-4 { grid-template-columns: repeat(3, 55px) 1fr; }
+
+.ww-check > .ww-icon { margin-top: 4px; }
 
 /* Entradas de interface */
 .ww-section--inputs .ww-row { gap: 6px; margin-top: 5px; }

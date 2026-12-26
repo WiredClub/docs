@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Altura do Mobi Coincide** passa quando o mobi selecionado está na altura configurada.
 
@@ -54,7 +55,7 @@ A **Condição: Altura do Mobi Coincide** passa quando o mobi selecionado está 
 
 Na janela, você escolhe o tipo de comparação, a altura e os mobis verificados. A forma de comparar e a fonte dos mobis ficam nas configurações avançadas.
 
-![Janela da Condição Altura do Mobi Coincide com Menor que selecionado, a altura em 0, a seleção de até 20 mobis, a condição de correspondência em Todos os mobis coincidem e a fonte do mobi em Use mobis escolhidos.](@assets/wf_cnd_has_altitude/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Altura do Mobi Coincide com Menor que selecionado, a altura em 0, a seleção de até 20 mobis, a condição de correspondência em Todos os mobis coincidem e a fonte do mobi em Use mobis escolhidos." />
 
 ### Escolha o tipo
 
@@ -62,13 +63,13 @@ Na janela, você escolhe o tipo de comparação, a altura e os mobis verificados
 - Igual
 - Maior que
 
-Por padrão, a opção **Menor que** vem marcada.
+**Menor que** vem marcado.
 
 ### Selecionar altura
 
 Digite a altura no campo ou ajuste pelas setas e pelo controle deslizante. O valor vai de **0 a 80**.
 
-Por padrão, o valor é **0**.
+O valor começa em **0**.
 
 ### Selecionar Mobi
 
@@ -81,7 +82,7 @@ Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode 
 - Todos os mobis coincidem
 - Qualquer um dos mobis coincide
 
-Por padrão, a opção **Todos os mobis coincidem** vem marcada.
+**Todos os mobis coincidem** vem marcado.
 
 **Selecione a fonte do Mobi:**
 
