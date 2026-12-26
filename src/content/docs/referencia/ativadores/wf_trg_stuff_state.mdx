@@ -47,6 +47,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 O **Ativador: Estado do Mobi é modificado**, é acionado sempre que ele detecta que a variável de estado interna do mobi (`@state`) é alterada para qualquer valor que seja ou não a atual.
 
@@ -62,7 +63,7 @@ Por exemplo, se você selecionar um piso amarelo (`@state = 1`), ele não será 
 
 - **Ativar em qualquer estado** (Trigger for all states): ao marcar essa opção, sempre que um dos mobis selecionados mudar para qualquer estado (inclusive o atual) ele acionará esse wired.
 
-![Janela de configuração do Ativador Estado do Mobi é modificado, com as opções Trigger for the current state e Trigger for all states, a seleção de até 20 mobis e a fonte do mobi em Use mobis escolhidos.](@assets/wf_trg_stuff_state/01-janela-do-wired.png)
+<WiredWindow label="Janela de configuração do Ativador Estado do Mobi é modificado, com as opções Trigger for the current state e Trigger for all states, a seleção de até 20 mobis e a fonte do mobi em Use mobis escolhidos." />
 
 ## Configurações avançadas:
 

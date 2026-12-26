@@ -6,16 +6,16 @@ import type { ChoiceGroup } from "../../data/wiredWindows";
 type Props = ChoiceGroup & { id?: string; label: string };
 
 const { id, options, initial = 0, columns, label } = Astro.props;
-const choices = options.map((option) => (typeof option === "string" ? { key: option } : { note: undefined, ...option }));
+const choices = options.map((option) => (typeof option === "string" ? { key: option } : { note: undefined, wide: undefined, ...option }));
 ---
 
 <div class:list={["ww-choices", columns && `ww-choices--columns-${columns}`]} role="radiogroup" aria-label={label} data-choices={initial} data-id={id}>
-	{choices.map(({ key, icon, label, note }, index) => (
+	{choices.map(({ key, icon, label, note, wide }, index) => (
 		<>
 			<button
 				type="button"
 				role="radio"
-				class:list={["ww-choice", { "ww-choice--icon": icon }]}
+				class:list={["ww-choice", { "ww-choice--icon": icon, "ww-choice--wide": wide }]}
 				data-choice={index}
 				aria-checked={String(index === initial)}
 				aria-label={label}

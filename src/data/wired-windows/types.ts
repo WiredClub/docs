@@ -1,0 +1,207 @@
+// Tipos usados para descrever as janelas de Wired.
+
+export type VariableTarget = "furni" | "user" | "global" | "context";
+
+/** Chave de `wiredfurni.params.sources.*`, como `furni.0` ou `users.200`. */
+export type SourceKey = string;
+
+/**
+ * O que está escolhido em outras seções, pelo `id` delas: a posição de uma escolha
+ * única, o `id` da opção de uma lista, `on` ou `off` de uma caixa, o tipo de uma fonte
+ * ou, para uma variável, `value` (tem valor), `flag` (não tem) ou vazio (nenhuma).
+ * Todas as seções citadas precisam valer. Em uma lista de condições, basta uma.
+ */
+export type Condition = Record<string, (string | number)[]>;
+export type When = Condition | Condition[];
+
+/** O que qualquer seção pode ter. */
+interface SectionBase {
+	/** Nome da seção nas condições das outras. */
+	id?: string;
+	shownWhen?: When;
+	disabledWhen?: When;
+	/** A seção tem a seta que abre e recolhe. Com `true`, ela vem recolhida. */
+	folded?: boolean;
+}
+
+/** Opção com texto oficial (`key`) ou com um texto que o jogo não traduz (`text`). */
+export type WiredOption = {
+	id: string;
+	shownWhen?: When;
+	/**
+	 * Quanto a opção vale e a partir de quanto ela é escolhida. O jogo usa isso quando
+	 * a opção marcada deixa de existir na lista. Sem ele, vale a primeira que aparece.
+	 */
+	level?: { value: number; from: number };
+} & ({ key: string; params?: Record<string, string | number> } | { text: string });
+
+/**
+ * `value`: a variável tem valor. `text`: o valor tem um texto associado.
+ * `write`: o valor pode ser alterado. `remove`: a variável pode ser dada e removida.
+ * `created`: criada pelo usuário.
+ */
+export type VariableAccess = "value" | "text" | "write" | "remove" | "created";
+
+interface Sources {
+	/** Uma lista fixa de fontes ou uma lista para cada tipo de variável. */
+	sources: SourceKey[] | Partial<Record<VariableTarget, SourceKey[]>>;
+	/** Fonte que vem escolhida, em cada tipo. Sem ela, vale a primeira da lista. */
+	initial?: SourceKey | Partial<Record<VariableTarget, SourceKey>>;
+}
+
+export interface SourceSection extends SectionBase, Sources {
+	kind: "source";
+	title: string;
+	/** Tipo que vem escolhido, nas seções com os próprios botões de mobi e usuário. */
+	target?: VariableTarget;
+}
+
+/** Número que também pode vir de uma variável, escolhida no painel ao lado do campo. */
+export interface ReferenceSection extends SectionBase, Sources {
+	kind: "reference";
+	/** Um título fixo ou um para cada situação. */
+	title: string | { text: string; shownWhen: When }[];
+	/** Tipo de variável que vem escolhido no painel. */
+	target: VariableTarget;
+	value?: number;
+	min?: number;
+	max?: number;
+	/** O painel tem a caixa "Usar o mesmo mobi ou usuário da variável de destino". */
+	sameHolder?: true;
+	/** Quando vale, o campo pede uma variável com texto e pode ficar vazio. */
+	textWhen?: When;
+}
+
+export interface NumberField {
+	min: number;
+	max: number;
+	initial: number;
+	/** Texto antes do campo. */
+	key?: string;
+}
+
+/** Caixa de marcar. O campo de `number` só vale com ela marcada. */
+export type CheckOption = string | { key: string; number: NumberField };
+
+/** Opção de escolha única: um texto oficial, um desenho (`icon`) ou os dois. */
+export type ChoiceOption =
+	| string
+	/** `note` é a explicação que o jogo mostra abaixo da opção. Com `wide`, ela ocupa a linha toda. */
+	| { key: string; icon?: string; label?: undefined; note?: string; wide?: true }
+	/** Desenho sem texto. `label` descreve o desenho para leitores de tela. */
+	| { icon: string; key?: undefined; label: string };
+
+export interface ChoiceGroup {
+	options: ChoiceOption[];
+	/** Posição da opção que vem marcada. */
+	initial?: number;
+	/** Com quatro colunas, as opções em texto ocupam a linha toda. */
+	columns?: 2 | 4;
+}
+
+export type WiredSection = SectionBase & (
+	| {
+			kind: "variable";
+			title: string;
+			targets: VariableTarget[];
+			initial: VariableTarget;
+			/** O que a variável precisa ter. As que não têm aparecem apagadas. */
+			requires?: VariableAccess;
+			/** Caixas de marcar logo abaixo do campo, na mesma seção. */
+			checks?: string[];
+	  }
+	| {
+			kind: "select";
+			title: string;
+			options: WiredOption[];
+			/** Posição da opção que vem escolhida. */
+			initial?: number;
+			/** Opções que só aparecem depois de "... mostrar avançado". */
+			advanced?: WiredOption[];
+			/** Aviso abaixo da lista. */
+			warning?: { text: string; shownWhen: When };
+			/** Janela que o jogo abre na primeira vez que uma opção é escolhida. */
+			notice?: { option: string; title: string; body: string };
+			/** Caixas de marcar logo abaixo da lista, na mesma seção. */
+			checks?: string[];
+			/** Botão que copia algo do avatar. */
+			copy?: string;
+	  }
+	/** Escolha única. */
+	| ({ kind: "choice"; title: string } & ChoiceGroup)
+	/** Número com campo e barra deslizante. `step` é quanto cada passo da barra vale. */
+	| { kind: "amount"; title: string; min: number; max: number; initial: number; step?: number }
+	/** Barra deslizante sem campo. Sem `min` e `initial`, ela começa em 0. */
+	| {
+			kind: "slider";
+			title?: string;
+			/** Texto que mostra o número escolhido, como "%minutes% minutos". */
+			value: string;
+			directions?: ChoiceOption[];
+			min?: number;
+			max: number;
+			initial?: number;
+			step?: number;
+	  }
+	/** Campos de número, um por linha. */
+	| { kind: "numbers"; title: string; fields: NumberField[] }
+	/** Cores para escolher, na ordem do jogo. */
+	| { kind: "palette"; title: string; colors: { name: string; hex: string; shownWhen?: When }[] }
+	/** "Informações de uso". `link` é o texto sublinhado que algumas mostram abaixo. */
+	| { kind: "info"; text: string; link?: string }
+	/** Campo de texto. */
+	| {
+			kind: "text";
+			title: string;
+			tooltip?: string;
+			placeholder?: string;
+			maxLength: number;
+			/** Campo com várias linhas. `editor` é o botão que abre o editor de mensagens. */
+			multiline?: { height: number; editor?: true };
+			/** Caixa que mostra o campo quando está marcada. */
+			reveal?: string;
+			/** Escolha única e caixas de marcar logo abaixo do campo, na mesma seção. */
+			choice?: ChoiceGroup;
+			checks?: string[];
+			/** As caixas abaixo do campo vêm marcadas. */
+			checked?: true;
+	  }
+	/** Prévia do visual do avatar, com o botão que copia. */
+	| { kind: "avatar"; title: string; copy: string }
+	| {
+			kind: "checks";
+			title: string;
+			options: CheckOption[];
+			/** Caixas que vêm marcadas. */
+			checked?: string[];
+			/** O jogo deixa um espaço a mais abaixo da caixa. */
+			spaced?: true;
+			/** Aviso que o jogo mostra ao marcar uma das caixas. */
+			confirm?: { title: string; body: string };
+	  }
+	/** "Selecionar Mobi [0/20]", com a instrução de como escolher. */
+	| { kind: "picks" }
+	| { kind: "delay" }
+	/** Fontes escondidas atrás de "Mostrar configurações avançadas". */
+	| { kind: "advanced"; sections: SourceSection[] }
+	/** Caixa de marcar com outras seções dentro. */
+	| { kind: "group"; title: string; check: string; sections: WiredSection[] }
+	/** Linha de um dataframe: a chave, o tipo do valor e o valor. */
+	| { kind: "row"; number: number; sections: [SelectSection, ReferenceSection] }
+	| ReferenceSection
+	| SourceSection
+);
+type SelectSection = Extract<WiredSection, { kind: "select" }>;
+
+/** Dados de um tipo de seção, como `SectionOf<"choice">`. */
+export type SectionOf<K extends WiredSection["kind"]> = Extract<WiredSection, { kind: K }>;
+
+export interface WiredWindowDefinition {
+	/** Primeira linha do título da janela, como aparece no jogo. */
+	kind: string;
+	/** Link que algumas janelas mostram abaixo do nome do Wired. */
+	link?: string;
+	/** Largura em px, nas janelas que o jogo mostra mais largas. */
+	width?: number;
+	sections: WiredSection[];
+}
