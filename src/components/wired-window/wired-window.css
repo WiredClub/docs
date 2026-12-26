@@ -588,6 +588,8 @@
 	border: 1px solid #000;
 	border-radius: 6px;
 	background: #ecebe3;
+	/* O aviso é claro em todos os temas, então não usa a cor de texto da janela. */
+	color: #000;
 	box-shadow: 2px 3px 0 rgb(0 0 0 / 0.35);
 	pointer-events: auto;
 }
