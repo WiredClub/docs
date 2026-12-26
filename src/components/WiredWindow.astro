@@ -52,7 +52,7 @@ const themeScript = `{
 )}
 {wired && (
 	<wired-window class="wired-window not-content" role="group" aria-label={label} style={wired.width && `width: ${wired.width}px`} data-pagefind-ignore>
-		<Header kind={wired.kind} name={shortName} link={wired.link} />
+		<Header kind={wired.kind} name={shortName} link={wired.link} targets={wired.targets} />
 		{wired.sections.map((section) => <Section section={section} />)}
 		<Footer />
 		{wired.config.variables && <VariablePicker />}

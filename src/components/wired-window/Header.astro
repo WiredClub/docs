@@ -1,5 +1,7 @@
 ---
 import { t } from "@utils/wiredTexts";
+import type { WiredWindowDefinition } from "../../data/wiredWindows";
+import TargetButtons from "./TargetButtons.astro";
 import ThemeMenu from "./ThemeMenu.astro";
 
 interface Props {
@@ -8,12 +10,14 @@ interface Props {
 	name: string;
 	/** Texto oficial do link que algumas janelas mostram abaixo do nome. */
 	link?: string;
+	/** Botões de tipo ao lado do nome. */
+	targets?: WiredWindowDefinition["targets"];
 }
 
-const { kind, name, link } = Astro.props;
+const { kind, name, link, targets } = Astro.props;
 ---
 
-<div class="ww-header">
+<div class:list={["ww-header", { "ww-header--targets": targets }]} data-section="header">
 	<ThemeMenu />
 	<span class="ww-header-title">{t("wiredfurni.title")}</span>
 	<button type="button" class="ww-button ww-header-close" data-reset aria-label={t("wiredfurni.params.menu.close")}><i class="ww-icon ww-icon--close"></i></button>
@@ -21,4 +25,5 @@ const { kind, name, link } = Astro.props;
 	<span class="ww-name">{name}</span>
 	{/* No jogo, o link age sobre o quarto. Aqui ele é só parte do desenho. */}
 	{link && <span class="ww-header-link">{t(link)}</span>}
+	{targets && <TargetButtons targets={targets.options} initial={targets.initial} label={name} />}
 </div>

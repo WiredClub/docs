@@ -2,6 +2,7 @@
 import { t } from "@utils/wiredTexts";
 import type { CheckOption } from "../../data/wiredWindows";
 import NumberInput from "./NumberInput.astro";
+import OptionField from "./OptionField.astro";
 
 interface Props {
 	option: CheckOption;
@@ -15,7 +16,7 @@ interface Props {
 }
 
 const { option, id, inline, checked, reveals } = Astro.props;
-const { key, number } = typeof option === "string" ? { key: option, number: undefined } : option;
+const { key, icon, label, number, note, field }: Partial<Record<string, any>> = typeof option === "string" ? { key: option } : option;
 ---
 
 {number ? (
@@ -28,7 +29,9 @@ const { key, number } = typeof option === "string" ? { key: option, number: unde
 	</div>
 ) : (
 	<label class:list={["ww-check", { "ww-check--row": inline }]}>
-		<input type="checkbox" data-check data-id={id} data-reveals={reveals && ""} checked={checked} />
-		<span>{t(key)}</span>
+		<input type="checkbox" data-check data-id={id} data-reveals={reveals && ""} data-has-field={field && ""} aria-label={label} checked={checked} />
+		{icon ? <i class={`ww-icon ww-icon--${icon}`}></i> : <span>{t(key)}</span>}
 	</label>
 )}
+{note && <div class="ww-note">{t(note)}</div>}
+{field && <OptionField field={field} label={t(key)} active={!!checked} />}

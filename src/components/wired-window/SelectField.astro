@@ -4,14 +4,14 @@ import { conditions } from "@utils/wiredWindowConfig";
 import { optionText, t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 
-type Props = Pick<SectionOf<"select">, "id" | "options" | "initial" | "advanced"> & { label: string };
+type Props = Pick<SectionOf<"select">, "id" | "options" | "initial" | "placeholder" | "advanced"> & { label: string };
 
-const { id, label, options, initial = 0, advanced = [] } = Astro.props;
+const { id, label, options, placeholder, initial = placeholder ? -1 : 0, advanced = [] } = Astro.props;
 ---
 
 <div class="ww-field-wrap" data-popup-root data-select data-id={id}>
 	<button type="button" class="ww-field ww-select" data-open="select" aria-haspopup="listbox" aria-expanded="false" aria-label={label}>
-		<span class="ww-field-text">{optionText(options[initial])}</span>
+		<span class="ww-field-text">{initial < 0 ? t(placeholder!) : optionText(options[initial])}</span>
 		<i class="ww-icon ww-icon--arrow-down"></i>
 	</button>
 	<div class="ww-popup ww-options" data-popup="select" role="listbox" aria-label={label} hidden>

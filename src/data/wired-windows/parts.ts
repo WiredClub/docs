@@ -51,15 +51,24 @@ export const BOTS: SourceSection = {
 	initial: "users.100",
 };
 
+/** Opções numeradas de uma lista, como `wiredfurni.params.click_settings.user.0`. */
+export const numbered = (key: string, ids: number[]): WiredOption[] =>
+	ids.map((id) => ({ id: String(id), key: `wiredfurni.params.${key}.${id}` }));
+
+/** Nome do bot que o Wired procura no quarto. */
+export const BOT_NAME: SectionOf<"text"> = {
+	kind: "text",
+	title: "wiredfurni.params.bot.name",
+	tooltip: "wiredfurni.tooltip.bot.name",
+	maxLength: 32,
+};
+
 export const TEAMS: SectionOf<"choice"> = {
 	kind: "choice",
 	title: "wiredfurni.params.team",
 	options: [1, 2, 3, 4].map((id) => `wiredfurni.params.team.${id}`),
 	columns: 2,
 };
-/** Opções numeradas de uma lista, como `wiredfurni.params.click_settings.user.0`. */
-export const numbered = (key: string, ids: number[]): WiredOption[] =>
-	ids.map((id) => ({ id: String(id), key: `wiredfurni.params.${key}.${id}` }));
 
 /** As oito direções, na ordem do jogo. */
 export const DIRECTIONS: ChoiceOption[] = [
@@ -76,3 +85,82 @@ export const DIRECTIONS: ChoiceOption[] = [
 /** As quatro equipes e, antes delas, uma opção que ocupa a linha toda. */
 export const teamsAnd = (key: string): WiredSection => ({ ...TEAMS, options: [{ key, wide: true }, ...TEAMS.options] });
 export const ANY_TEAM = teamsAnd("wiredfurni.params.team.any");
+
+/** Os fusos horários que a lista do jogo mostra, com o que vem escolhido primeiro. */
+const TIME_ZONES = [
+	"Europe/Lisbon",
+	...["Acre", "DeNoronha", "East", "West"].map((name) => `Brazil/${name}`),
+	...["Lagos", "Luanda"].map((name) => `Africa/${name}`),
+	...[
+		"Araguaina",
+		"Bahia",
+		"Belem",
+		"Boa_Vista",
+		"Campo_Grande",
+		"Cuiaba",
+		"Eirunepe",
+		"Fortaleza",
+		"Maceio",
+		"Manaus",
+		"Noronha",
+		"Porto_Acre",
+		"Porto_Velho",
+		"Recife",
+		"Rio_Branco",
+		"Santarem",
+		"Sao_Paulo",
+	].map((name) => `America/${name}`),
+	...["Azores", "Madeira"].map((name) => `Atlantic/${name}`),
+];
+export const TIME_ZONE: WiredSection = {
+	kind: "select",
+	title: "wiredfurni.params.time.timezone_selection",
+	options: TIME_ZONES.map((text) => ({ id: text, text })),
+};
+
+// O jogo não tem um texto oficial para esta ação.
+const ACTION_67 = { id: "67", text: "67 (temporary)" };
+// A fonte do jogo desenha um coração e uma caveira no lugar do texto destes dois.
+const SIGN_DRAWINGS: Record<number, string> = { 11: "♡", 12: "☠" };
+/** Ação do usuário. Sinais e Dançar abrem uma seção para filtrar qual deles. */
+export const USER_ACTION: WiredSection[] = [
+	{
+		id: "action",
+		kind: "select",
+		title: "wiredfurni.params.action_selection",
+		options: [...numbered("action", [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11]), ACTION_67],
+	},
+	{
+		kind: "checks",
+		title: "wiredfurni.params.sign_selection",
+		shownWhen: { action: ["10"] },
+		options: [
+			{
+				key: "wiredfurni.params.sign_filter",
+				field: {
+					kind: "select",
+					placeholder: "wiredfurni.tooltip.sign",
+					options: numbered("action.sign", Array.from({ length: 18 }, (_, id) => id)).map((option) => {
+						const text = SIGN_DRAWINGS[Number(option.id)];
+						return text ? { id: option.id, text } : option;
+					}),
+				},
+			},
+		],
+	},
+	{
+		kind: "checks",
+		title: "wiredfurni.params.dance_selection",
+		shownWhen: { action: ["11"] },
+		options: [
+			{
+				key: "wiredfurni.params.dance_filter",
+				field: {
+					kind: "select",
+					placeholder: "wiredfurni.tooltip.dance",
+					options: numbered("action.dance", [1, 2, 3, 4]),
+				},
+			},
+		],
+	},
+];

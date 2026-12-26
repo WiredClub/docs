@@ -1,6 +1,7 @@
 // Janelas dos Efeitos.
 
 import {
+	BOT_NAME,
 	BOTS,
 	CHESTS,
 	DIRECTIONS,
@@ -15,7 +16,7 @@ import {
 	USERS,
 	VARIABLE_SOURCES,
 } from "./parts";
-import type { ChoiceGroup, SectionOf, WiredOption, WiredSection, WiredWindowDefinition } from "./types";
+import type { ChoiceGroup, WiredOption, WiredSection, WiredWindowDefinition } from "./types";
 
 const SCORE: WiredSection[] = [
 	{ kind: "amount", title: "wiredfurni.params.setpoints2", min: 1, max: 1000, initial: 5 },
@@ -44,12 +45,6 @@ const BUBBLE_WIDTH: WiredSection = {
 	folded: true,
 };
 
-const BOT_NAME: SectionOf<"text"> = {
-	kind: "text",
-	title: "wiredfurni.params.bot.name",
-	tooltip: "wiredfurni.tooltip.bot.name",
-	maxLength: 32,
-};
 /** O que o bot fala: a mensagem, a forma de falar e a largura do balão. */
 const botSpeech = (choice: ChoiceGroup): WiredSection[] => [
 	BOT_NAME,
@@ -540,7 +535,7 @@ export const EFFECTS: Record<string, WiredWindowDefinition> = {
 				kind: "choice",
 				title: "wiredfurni.params.movefurni",
 				options: [
-					"wiredfurni.params.movefurni.0",
+					{ key: "wiredfurni.params.movefurni.0", wide: true },
 					...DIRECTIONS,
 					{ icon: "move-diagonal", label: "Setas para cima e para a esquerda e para baixo e para a direita" },
 					{ icon: "move-vertical", label: "Setas para cima e para a direita e para baixo e para a esquerda" },
@@ -568,14 +563,14 @@ export const EFFECTS: Record<string, WiredWindowDefinition> = {
 			{
 				kind: "choice",
 				title: "wiredfurni.params.moveuser",
-				options: ["wiredfurni.params.movefurni.0", ...DIRECTIONS],
+				options: [{ key: "wiredfurni.params.movefurni.0", wide: true }, ...DIRECTIONS],
 				columns: 4,
 			},
 			{
 				kind: "choice",
 				title: "wiredfurni.params.rotateuser",
 				options: [
-					"wiredfurni.params.rotatefurni.0",
+					{ key: "wiredfurni.params.rotatefurni.0", wide: true },
 					...DIRECTIONS,
 					{ icon: "rotate-cw", label: "Seta circular no sentido horário" },
 					{ icon: "rotate-ccw", label: "Seta circular no sentido anti-horário" },

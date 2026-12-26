@@ -1,0 +1,27 @@
+---
+// Entradas de interface. Cada linha abre a lista de tipos, e cada tipo, as entradas dele.
+import { t } from "@utils/wiredTexts";
+
+const MAX_INPUTS = 10;
+const placeholder = t("wired.ui.input.select");
+const remove = t("wired.ui.input.remove");
+---
+
+<div class="ww-section ww-section--inputs" data-section="inputs">
+	<strong class="ww-label">{t("wired.ui.input.title")}</strong>
+	{Array.from({ length: MAX_INPUTS }, (_, index) => (
+		<div class="ww-row" data-input-row hidden={index > 0}>
+			<div class="ww-field-wrap" data-popup-root>
+				<button type="button" class="ww-field ww-combo" data-open="inputs" aria-haspopup="menu" aria-expanded="false">
+					<span class="ww-field-text">{placeholder}</span>
+					<i class="ww-icon ww-icon--arrow-down"></i>
+				</button>
+				<div class="ww-popup ww-popup--inputs" data-popup="inputs" hidden>
+					<div class="ww-picker" data-tree><div class="ww-variables" data-level="0"></div></div>
+				</div>
+			</div>
+			<button type="button" class="ww-button" data-input-remove aria-label={remove} title={remove} disabled><i class="ww-icon ww-icon--close"></i></button>
+		</div>
+	))}
+	<button type="button" class="ww-action ww-action--wide" data-input-add>{t("wired.ui.input.add")}</button>
+</div>

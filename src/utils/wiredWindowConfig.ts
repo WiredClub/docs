@@ -7,6 +7,7 @@ import {
 	WIRED_VARIABLES,
 	WIRED_WINDOWS,
 	type NumberField,
+	type OptionField,
 	type ReferenceSection,
 	type SectionOf,
 	type SourceKey,
@@ -38,6 +39,7 @@ export type SectionView = (
 	| ContainerOf<"advanced">
 	| ContainerOf<"group">
 	| ContainerOf<"row">
+	| ContainerOf<"capture">
 ) & {
 	/** Como a seção começa, pelas condições dela. */
 	starts?: { hidden: boolean; disabled: boolean };
@@ -66,7 +68,9 @@ export function buildWindow(classname: string) {
 	const references = ofKind("reference");
 	const sources = ofKind("source");
 	const confirm = ofKind("checks").find((section) => section.confirm)?.confirm;
-	const target: VariableTarget = variable?.initial ?? "user";
+	const target: VariableTarget = variable?.initial ?? definition.targets?.initial ?? "user";
+	const inputs = ofKind("inputs")[0]?.inputs;
+	const captures = ofKind("capture").length;
 
 	const lists = [...sources, ...references].flatMap(keysOf).map((key) => PICK_LISTS[key]);
 	const dualPicks = lists.includes(1) && lists.includes(2);
@@ -77,8 +81,17 @@ export function buildWindow(classname: string) {
 	const config: WindowConfig = {
 		target,
 		requires: variable?.requires,
-		variables: variable || references.length ? WIRED_VARIABLES : undefined,
-		selects: ofKind("select").map(selectConfig),
+		variables: variable || references.length || captures ? WIRED_VARIABLES : undefined,
+		captures,
+		inputs: inputs && {
+			paths: inputs,
+			placeholder: t("wired.ui.input.select"),
+			error: t("wired.ui.input.invalid_selection"),
+		},
+		selects: all.flatMap((section) => [
+			...(section.kind === "select" ? [selectConfig(section)] : []),
+			...optionFields(section).flatMap((field) => (field.kind === "select" ? [selectConfig(field)] : [])),
+		]),
 		amounts: all.flatMap((section) => {
 			if (section.kind !== "amount" && section.kind !== "slider") return [];
 			const { min = 0, max, initial = 0, step = 1 } = section;
@@ -108,12 +121,17 @@ export function buildWindow(classname: string) {
 			collapse: t("wiredfurni.params.sources.collapse"),
 			variableOrEmpty: t("wiredfurni.params.variables.reference_value.variable_or_empty"),
 		},
-		rowErrors: ofKind("row").length
+		rowErrors: ofKind("row").length || captures
 			? {
 					row: t("wiredfurni.params.link.row_error"),
 					keyLength: t("wiredfurni.error.link.key_length"),
 					keySyntax: t("wiredfurni.error.variables.name_syntax"),
 					keyRepeated: t("wiredfurni.error.variables.name_uniq"),
+					variable: t("wiredfurni.error.link.invalid_capture_variable"),
+					repeated: t("wiredfurni.error.link.destination_conflict"),
+					nameLength: t("wiredfurni.error.placeholder.name_length"),
+					nameSyntax: t("wiredfurni.error.placeholder.name_syntax"),
+					nameReserved: t("wiredfurni.error.placeholder.reserved"),
 				}
 			: undefined,
 	};
@@ -143,8 +161,8 @@ export function buildWindow(classname: string) {
 		return section;
 	};
 
-	const { kind, link, width } = definition;
-	return { kind, link, width, sections: definition.sections.map(view), config };
+	const { kind, link, targets, width } = definition;
+	return { kind, link, targets, width, sections: definition.sections.map(view), config };
 }
 
 /** O que vem escolhido em cada seção com `id`, no formato das condições. */
@@ -170,18 +188,37 @@ export function conditions(when?: When) {
 	);
 }
 
-function numberFields(section: WiredSection): NumberField[] {
-	if (section.kind === "numbers") return section.fields;
-	if (section.kind !== "checks") return [];
-	return section.options.flatMap((option) => (typeof option === "string" ? [] : [option.number]));
+/** Campos que ficam dentro das opções de uma seção, na ordem em que aparecem. */
+function optionFields(section: WiredSection): OptionField[] {
+	if (section.kind !== "choice" && section.kind !== "checks") return [];
+	return section.options.flatMap((option) =>
+		typeof option !== "string" && "field" in option && option.field ? [option.field] : [],
+	);
 }
 
-function selectConfig({ options, initial = 0, advanced = [], notice }: SectionOf<"select">) {
+function numberFields(section: WiredSection): NumberField[] {
+	if (section.kind === "numbers") return section.fields;
+	const inOptions = optionFields(section).flatMap((field) => (field.kind === "numbers" ? field.fields : []));
+	if (section.kind !== "checks") return inOptions;
+	return [
+		...section.options.flatMap((option) => (typeof option !== "string" && "number" in option && option.number ? [option.number] : [])),
+		...inOptions,
+	];
+}
+
+function selectConfig({
+	options,
+	placeholder,
+	initial = placeholder ? -1 : 0,
+	advanced = [],
+	notice,
+}: Pick<SectionOf<"select">, "options" | "placeholder" | "initial" | "advanced" | "notice">) {
 	const all = [...options, ...advanced];
 	return {
 		ids: all.map(({ id }) => id),
 		texts: all.map(optionText),
 		initial,
+		placeholder: placeholder && t(placeholder),
 		levels: all.some(({ level }) => level) ? all.map(({ level }) => level ?? { value: 0, from: 0 }) : undefined,
 		notice: notice && { option: notice.option, title: t(notice.title), body: t(notice.body) },
 	};
