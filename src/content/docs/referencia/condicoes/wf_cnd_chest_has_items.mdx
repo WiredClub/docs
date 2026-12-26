@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Baú Possui X Itens** passa quando o baú selecionado tem a quantidade de itens configurada.
 
@@ -54,7 +55,7 @@ A **Condição: Baú Possui X Itens** passa quando o baú selecionado tem a quan
 
 Na janela, você escolhe os baús verificados e como a quantidade de itens dentro deles é comparada com o **Comparar valor**. As fontes aparecem direto na janela.
 
-![Janela da Condição Baú Possui X Itens com o tipo > selecionado, o valor de comparação em 0, a condição de correspondência em Todos os mobis coincidem e os baús em Use mobis escolhidos [0/20].](@assets/wf_cnd_chest_has_items/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Baú Possui X Itens com o tipo > selecionado, o valor de comparação em 0, a condição de correspondência em Todos os mobis coincidem e os baús em Use mobis escolhidos [0/20]." />
 
 ### Escolha o tipo
 
@@ -65,18 +66,18 @@ Na janela, você escolhe os baús verificados e como a quantidade de itens dentr
 - **&lt;** menor que
 - **≠** diferente de
 
-Por padrão, a opção **>** vem marcada.
+**>** vem marcado.
 
 ### Comparar valor
 
-Por padrão, o valor é **0**. O ícone **Escolha uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
+O valor começa em **0**. O ícone **Escolha uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
 
 ### Condição de correspondência se
 
 - Todos os mobis coincidem
 - Qualquer um dos mobis coincide
 
-Por padrão, a opção **Todos os mobis coincidem** vem marcada.
+**Todos os mobis coincidem** vem marcado.
 
 ### Baús
 

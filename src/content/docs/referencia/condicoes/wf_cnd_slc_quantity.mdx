@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Selecionar Quantidade** passa quando a quantidade de mobis ou de usuários da fonte escolhida coincide com o valor configurado.
 
@@ -54,7 +55,7 @@ A **Condição: Selecionar Quantidade** passa quando a quantidade de mobis ou de
 
 Na janela, você escolhe o tipo de comparação, o valor e a fonte que será contada. A fonte aparece direto na janela.
 
-![Janela da Condição Selecionar Quantidade com Menor que selecionado, o valor de comparação em 5 e a fonte em Usar mobis do seletor.](@assets/wf_cnd_slc_quantity/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Selecionar Quantidade com Menor que selecionado, o valor de comparação em 5 e a fonte em Usar mobis do seletor." />
 
 ### Escolha o tipo
 
@@ -62,17 +63,17 @@ Na janela, você escolhe o tipo de comparação, o valor e a fonte que será con
 - Igual
 - Maior que
 
-Por padrão, a opção **Menor que** vem marcada.
+**Menor que** vem marcado.
 
 ### Comparar com
 
 Digite o valor no campo ou ajuste pelas setas e pelo controle deslizante. O valor vai de **0 a 100**.
 
-Por padrão, o valor é **5**.
+O valor começa em **5**.
 
 ### Selecione a fonte
 
-Os dois ícones ao lado do título escolhem o que será contado: **Mobi** ou **Usuário**. Por padrão, o ícone **Mobi** vem marcado.
+Os dois ícones ao lado do título escolhem o que será contado: **Mobi** ou **Usuário**. O ícone **Mobi** vem marcado.
 
 Com **Mobi**:
 
