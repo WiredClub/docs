@@ -47,6 +47,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 O **Wired Ativador: Final de Jogo** é bem específico: ele só é ativado quando um mobi do tipo **Cronômetro de Jogos**, que não seja do tipo wired nem ascendente, chega ao tempo 00:00.
 
@@ -54,7 +55,7 @@ O **Wired Ativador: Final de Jogo** é bem específico: ele só é ativado quand
 
 Esse wired **não possui** configurações adicionais ou avançadas. Ele simplesmente é ativado ao detectar que um cronômetro de jogos no quarto chegou ao fim da contagem.
 
-![Janela do Ativador Final de Jogo, sem campos de configuração, apenas com os botões Pronto e Cancelar.](@assets/wf_trg_game_ends/01-janela-do-wired.png)
+<WiredWindow label="Janela do Ativador Final de Jogo, sem campos de configuração, apenas com os botões Pronto e Cancelar." />
 
 ## Cronômetros que ativam esse wired
 - Cronômetro Banzai

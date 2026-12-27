@@ -55,7 +55,7 @@ const flatten = (sections: WiredSection[]): WiredSection[] =>
 export function buildWindow(classname: string) {
 	const definition = WIRED_WINDOWS[classname];
 	if (!definition) {
-		throw new Error(`<WiredWindow />: não há janela descrita para "${classname}" em src/data/wiredWindows.ts`);
+		throw new Error(`<WiredWindow />: não há janela descrita para "${classname}" em src/data/wired-windows/`);
 	}
 
 	const all = flatten(definition.sections);
@@ -81,8 +81,8 @@ export function buildWindow(classname: string) {
 		selects: ofKind("select").map(selectConfig),
 		amounts: all.flatMap((section) => {
 			if (section.kind !== "amount" && section.kind !== "slider") return [];
-			const { min, initial } = section.kind === "amount" ? section : { min: 0, initial: 0 };
-			return [{ min, max: section.max, initial, step: section.step ?? 1 }];
+			const { min = 0, max, initial = 0, step = 1 } = section;
+			return [{ min, max, initial, step }];
 		}),
 		numbers: all.flatMap(numberFields).map(({ min, max, initial }) => ({ min, max, initial })),
 		references: references.map((section) => ({

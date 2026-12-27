@@ -334,11 +334,13 @@
 	flex: 1;
 	min-width: 0;
 	height: 18px;
-	margin-inline: 6.5px;
+	margin-inline: 7px;
 	background:
-		repeating-linear-gradient(90deg, var(--ww-track) 0 1px, transparent 1px 10%) 14px 9px / calc(100% - 21px) 3px no-repeat,
-		repeating-linear-gradient(90deg, var(--ww-track-faint) 0 1px, transparent 1px 10%) 14px 4px / calc(100% - 21px) 1px no-repeat,
-		linear-gradient(var(--ww-track) 0 1px, var(--ww-track-fill) 1px 2px, var(--ww-track) 3px 4px) 10px 8px / calc(100% - 10px) 4px no-repeat;
+		repeating-linear-gradient(90deg, var(--ww-track) 0 1px, transparent 1px calc(100% / 11)) 10px 9px / calc(110% - 23px) 3px no-repeat,
+		repeating-linear-gradient(90deg, var(--ww-track-faint) 0 1px, transparent 1px calc(100% / 11)) 3px 4px / calc(100% - 7px) 1px no-repeat,
+		linear-gradient(var(--ww-track-faint) 0 0) 3px 4px / 1px 3px no-repeat,
+		linear-gradient(var(--ww-track-faint) 0 0) right 3px top 4px / 1px 3px no-repeat,
+		linear-gradient(var(--ww-track) 0 1px, var(--ww-track-fill) 1px 2px, var(--ww-track) 3px 4px) 0 8px / 100% 4px no-repeat;
 	cursor: pointer;
 }
 
@@ -420,6 +422,12 @@
 }
 
 .ww-section--info .ww-hint { line-height: 12.37px; }
+.ww-info-link {
+	display: block;
+	margin-top: 8px;
+	text-align: center;
+	text-decoration: underline;
+}
 
 .ww-section--checks .ww-check {
 	min-height: 25px;
@@ -449,6 +457,7 @@
 .ww-field-wrap + .ww-choices { margin-bottom: -2px; }
 .ww-choices--columns-2 { display: grid; grid-template-columns: 111px 1fr; margin-bottom: 4px; }
 .ww-choices--columns-4 { display: grid; grid-template-columns: repeat(3, 55px) 1fr; margin-bottom: 4px; }
+.ww-choice--wide,
 .ww-choices--columns-4 .ww-choice:not(.ww-choice--icon) { grid-column: 1 / -1; }
 
 .wired-window .ww-choice {

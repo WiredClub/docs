@@ -25,7 +25,7 @@ interface Props {
 	section: SectionView;
 }
 
-/** Componente que desenha cada tipo de seção de `src/data/wiredWindows.ts`. */
+/** Componente que desenha cada tipo de seção de `src/data/wired-windows/types.ts`. */
 const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	variable: VariableSection,
 	select: SelectSection,
