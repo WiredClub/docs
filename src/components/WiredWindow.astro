@@ -37,7 +37,7 @@ try {
 const shown = Astro.props.negative ? infobox?.negative_version : infobox;
 const { classname = shown?.classname ?? "", name = shown?.name ?? "" } = Astro.props;
 // Algumas fichas trazem o tipo junto do nome, como "WIRED EFEITO: Abrir Interface".
-const shortName = name.replace(/^(wired \S+|\S+ wired):\s*/i, "");
+const shortName = name.replace(/^[^:]+:\s*/, "");
 const { label = `Janela interativa do Wired ${shortName}` } = Astro.props;
 const wired = insidePage ? buildWindow(classname) : undefined;
 
@@ -56,7 +56,7 @@ const themeScript = `{
 )}
 {wired && (
 	<wired-window class="wired-window not-content" role="group" aria-label={label} style={wired.width && `width: ${wired.width}px`} data-pagefind-ignore>
-		<Header kind={wired.kind} name={shortName} link={wired.link} targets={wired.targets} />
+		<Header kind={wired.kind} name={shortName} hideName={wired.hideName} link={wired.link} targets={wired.targets} />
 		{wired.sections.map((section) => <Section section={section} />)}
 		<Footer />
 		{wired.config.variables && <VariablePicker />}

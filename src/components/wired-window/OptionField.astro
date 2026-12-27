@@ -20,21 +20,26 @@ const { field, label, active } = Astro.props;
 <fieldset class="ww-option-field" data-option-field disabled={!active}>
 	{field.kind === "select" && <SelectField {...field} label={label} />}
 	{field.kind === "text" && (
-		<input
-			type="text"
-			class="ww-field ww-text"
-			data-text
-			maxlength={field.maxLength}
-			autocomplete="off"
-			spellcheck="false"
-			title={field.tooltip && t(field.tooltip)}
-			aria-label={label}
-		/>
+		<label class="ww-option-text">
+			{field.title && <span>{t(field.title)}</span>}
+			<input
+				type="text"
+				class="ww-field ww-text"
+				data-text
+				maxlength={field.maxLength}
+				autocomplete="off"
+				spellcheck="false"
+				title={field.tooltip && t(field.tooltip)}
+				aria-label={field.title ? undefined : label}
+				style={field.width && `width: ${field.width}px`}
+			/>
+		</label>
 	)}
-	{field.kind === "numbers" && field.fields.map(({ initial }, index) => (
+	{field.kind === "copy" && <input type="text" class="ww-field ww-text" value={field.text} readonly aria-label={label} />}
+	{field.kind === "numbers" && field.fields.map(({ key, initial }, index) => (
 		<>
 			{index > 0 && <span>-</span>}
-			<NumberInput label={label} initial={initial} width={field.width} />
+			<NumberInput text={key && t(key)} label={key ? undefined : label} initial={initial} width={field.width} />
 		</>
 	))}
 	{field.kind === "checks" && field.options.map((option) => <CheckOption option={option} checked={field.checked} />)}

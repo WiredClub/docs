@@ -1,0 +1,19 @@
+---
+// Nome de um espaço ou de uma captura, com a prévia de como ele entra no texto.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"name">;
+
+const { title, mark } = Astro.props;
+// O texto oficial traz a cor do nome em uma marcação que só o jogo lê.
+const [before, after] = t("wiredfurni.params.texts.placeholder_preview").split(/<font[^>]*>%placeholder%<\/font>/);
+---
+
+<div class="ww-section" data-section="name" data-mark={mark}>
+	<strong class="ww-label">{t(title)}</strong>
+	<div class="ww-field-wrap">
+		<input type="text" class="ww-field ww-text" data-text data-name maxlength="32" autocomplete="off" spellcheck="false" aria-label={t(title)} />
+	</div>
+	<div class="ww-name-preview">{before}<span data-name-preview>{mark}()</span>{after}</div>
+</div>

@@ -41,6 +41,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 O **Extra: Executa na Ordem** faz os Efeitos da pilha serem executados na ordem em que foram empilhados, de baixo para cima.
 
@@ -50,7 +51,7 @@ O **Extra: Executa na Ordem** faz os Efeitos da pilha serem executados na ordem 
 
 A janela não tem opções, só os botões **Pronto** e **Cancelar**.
 
-![Janela do Extra Executa na Ordem sem opções, só com os botões Pronto e Cancelar.](@assets/wf_xtra_exec_in_order/01-janela-do-wired.png)
+<WiredWindow label="Janela do Extra Executa na Ordem sem opções, só com os botões Pronto e Cancelar." />
 
 Sem este Extra, a posição dos Efeitos na pilha não define a ordem em que eles são processados. A página [Como os Wireds Funcionam](/vamos-comecar/como-funciona/#o-fluxo-de-execução) explica o fluxo de execução de uma pilha.
 

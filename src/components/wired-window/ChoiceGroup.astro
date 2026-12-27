@@ -1,22 +1,28 @@
 ---
 // Opções de escolha única: textos oficiais, desenhos ou os dois juntos.
+import { conditions } from "@utils/wiredWindowConfig";
 import { t } from "@utils/wiredTexts";
 import type { ChoiceGroup } from "../../data/wiredWindows";
 import OptionField from "./OptionField.astro";
 
-type Props = ChoiceGroup & { id?: string; label: string };
+type Props = ChoiceGroup & {
+	id?: string;
+	label: string;
+	/** Opções que começam desativadas. */
+	blocked?: boolean[];
+};
 
-const { id, options, initial = 0, columns, label: groupLabel } = Astro.props;
+const { id, options, initial = 0, columns, label: groupLabel, blocked = [] } = Astro.props;
 const choices = options.map((option) => {
 	if (typeof option === "string") return { text: t(option) };
-	const { icon, label, note, wide, field, beside }: Partial<Record<string, any>> = option;
+	const { icon, label, note, faintNote, wide, field, beside, disabledWhen }: Partial<Record<string, any>> = option;
 	const text: string | undefined = "text" in option ? option.text : option.key && t(option.key);
-	return { text, icon, label, note, wide, field, beside };
+	return { text, icon, label, note, faintNote, wide, field, beside, disabledWhen };
 });
 ---
 
 <div class:list={["ww-choices", columns && `ww-choices--columns-${columns}`]} role="radiogroup" aria-label={groupLabel} data-choices={initial} data-id={id}>
-	{choices.map(({ text, icon, label, note, wide, field, beside }, index) => beside ? (
+	{choices.map(({ text, icon, label, note, faintNote, wide, field, beside, disabledWhen }, index) => beside ? (
 		<div class="ww-option-row">
 			<button type="button" role="radio" class="ww-choice" data-choice={index} aria-checked={String(index === initial)}>{text}</button>
 			<OptionField field={field} label={text!} active={index === initial} />
@@ -30,11 +36,13 @@ const choices = options.map((option) => {
 				data-choice={index}
 				aria-checked={String(index === initial)}
 				aria-label={label}
+				data-disabled-when={JSON.stringify(conditions(disabledWhen))}
+				disabled={blocked[index]}
 			>
 				{icon && <i class={`ww-icon ww-icon--${icon}`}></i>}
 				{text}
 			</button>
-			{note && <div class="ww-note">{t(note)}</div>}
+			{note && <div class:list={["ww-note", { "ww-note--faint": faintNote }]}>{t(note)}</div>}
 			{field && <OptionField field={field} label={text!} active={index === initial} />}
 		</>
 	))}

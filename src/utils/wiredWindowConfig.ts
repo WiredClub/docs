@@ -6,6 +6,7 @@ import {
 	PICK_LISTS,
 	WIRED_VARIABLES,
 	WIRED_WINDOWS,
+	type ChoiceOption,
 	type NumberField,
 	type OptionField,
 	type ReferenceSection,
@@ -43,6 +44,8 @@ export type SectionView = (
 ) & {
 	/** Como a seção começa, pelas condições dela. */
 	starts?: { hidden: boolean; disabled: boolean };
+	/** Opções de uma escolha única que começam desativadas. */
+	blocked?: boolean[];
 };
 
 type Sources = Pick<SourceSection, "sources" | "initial">;
@@ -142,6 +145,8 @@ export function buildWindow(classname: string) {
 		conditions(when)!.some((condition) =>
 			Object.entries(condition).every(([id, values]) => values.includes(chosen[id])),
 		);
+	const blocks = (option: ChoiceOption) =>
+		typeof option !== "string" && "disabledWhen" in option && !!option.disabledWhen && holds(option.disabledWhen);
 	const view = (section: WiredSection): SectionView => ({
 		...sectionView(section),
 		starts: {
@@ -159,11 +164,12 @@ export function buildWindow(classname: string) {
 		}
 		if (section.kind === "reference") return { ...section, current: currentSource(groupsOf(section), section.target) };
 		if ("sections" in section) return { ...section, sections: section.sections.map(view) } as SectionView;
+		if (section.kind === "choice") return { ...section, blocked: section.options.map((option) => blocks(option)) };
 		return section;
 	};
 
-	const { kind, link, targets, width } = definition;
-	return { kind, link, targets, width, sections: definition.sections.map(view), config };
+	const { kind, hideName, link, targets, width } = definition;
+	return { kind, hideName, link, targets, width, sections: definition.sections.map(view), config };
 }
 
 /** O que vem escolhido em cada seção com `id`, no formato das condições. */
@@ -174,9 +180,9 @@ function initialChoices(sections: WiredSection[], target: VariableTarget) {
 		if (section.kind === "select") choices[section.id] = section.options[section.initial ?? 0].id;
 		else if (section.kind === "choice") choices[section.id] = String(section.initial ?? 0);
 		else if (section.kind === "source") choices[section.id] = section.target ?? target;
-		else if (section.kind === "group") choices[section.id] = "off";
+		else if (section.kind === "group") choices[section.id] = section.checked ? "on" : "off";
 		else if (section.kind === "checks") choices[section.id] = section.checked?.length ? "on" : "off";
-		else choices[section.id] = choices[`${section.id}.created`] = "";
+		else choices[section.id] = choices[`${section.id}.created`] = choices[`${section.id}.text`] = "";
 	}
 	return choices;
 }

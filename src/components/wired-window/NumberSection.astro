@@ -10,12 +10,14 @@ interface Props {
 	min: number;
 	max: number;
 	initial: number;
+	/** Texto inicial do campo, quando cada passo não vale 1. */
+	value?: number;
 	inputmode: "decimal" | "numeric";
 	decrease: string;
 	increase: string;
 }
 
-const { name, title, min, max, initial, inputmode, decrease, increase } = Astro.props;
+const { name, title, min, max, initial, value = initial, inputmode, decrease, increase } = Astro.props;
 ---
 
 <div class="ww-section ww-section--delay" data-section={name}>
@@ -23,7 +25,7 @@ const { name, title, min, max, initial, inputmode, decrease, increase } = Astro.
 		<label class="ww-label ww-delay-label">
 			<strong>{title}</strong>
 			<span class="ww-field ww-delay-field">
-				<input type="text" inputmode={inputmode} value={initial} autocomplete="off" {...{ [`data-${name}-text`]: "" }} />
+				<input type="text" inputmode={inputmode} value={value} autocomplete="off" {...{ [`data-${name}-text`]: "" }} />
 			</span>
 		</label>
 		<div class="ww-bubble" role="alert" hidden></div>

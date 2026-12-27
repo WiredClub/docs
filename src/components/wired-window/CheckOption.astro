@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { option, id, inline, checked, reveals } = Astro.props;
-const { key, icon, label, number, note, field }: Partial<Record<string, any>> = typeof option === "string" ? { key: option } : option;
+const { key, icon, label, number, locked, note, faintNote, field, beside }: Partial<Record<string, any>> = typeof option === "string" ? { key: option } : option;
 ---
 
 {number ? (
@@ -28,10 +28,11 @@ const { key, icon, label, number, note, field }: Partial<Record<string, any>> = 
 		<NumberInput text={number.key && t(number.key)} label={number.key ? undefined : t(key)} initial={number.initial} disabled={!checked} />
 	</div>
 ) : (
-	<label class:list={["ww-check", { "ww-check--row": inline }]}>
-		<input type="checkbox" data-check data-id={id} data-reveals={reveals && ""} data-has-field={field && ""} aria-label={label} checked={checked} />
+	<label class:list={["ww-check", { "ww-check--row": inline, "ww-check--beside": beside }]}>
+		<input type="checkbox" data-check data-id={id} data-reveals={reveals && ""} data-has-field={field && ""} aria-label={label} checked={checked} disabled={locked} />
 		{icon ? <i class={`ww-icon ww-icon--${icon}`}></i> : <span>{t(key)}</span>}
 	</label>
 )}
-{note && <div class="ww-note">{t(note)}</div>}
-{field && <OptionField field={field} label={t(key)} active={!!checked} />}
+{field && beside && <OptionField field={field} label={t(key)} active={!!checked} />}
+{note && <div class:list={["ww-note", { "ww-note--faint": faintNote }]}>{t(note)}</div>}
+{field && !beside && <OptionField field={field} label={t(key)} active={!!checked} />}

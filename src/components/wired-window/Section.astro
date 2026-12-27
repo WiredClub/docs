@@ -14,6 +14,8 @@ import FloorSection from "./FloorSection.astro";
 import GroupSection from "./GroupSection.astro";
 import InfoSection from "./InfoSection.astro";
 import InputsSection from "./InputsSection.astro";
+import KeySection from "./KeySection.astro";
+import NameSection from "./NameSection.astro";
 import NumbersSection from "./NumbersSection.astro";
 import PaletteSection from "./PaletteSection.astro";
 import PicksSection from "./PicksSection.astro";
@@ -40,6 +42,8 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	palette: PaletteSection,
 	info: InfoSection,
 	text: TextSection,
+	name: NameSection,
+	key: KeySection,
 	avatar: AvatarSection,
 	reference: ReferenceSection,
 	checks: ChecksSection,

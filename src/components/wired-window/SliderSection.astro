@@ -3,11 +3,12 @@
 import { t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 import ChoiceGroup from "./ChoiceGroup.astro";
+import FoldButton from "./FoldButton.astro";
 import Slider from "./Slider.astro";
 
 type Props = SectionOf<"slider">;
 
-const { title, value, directions, min = 0, max, initial = 0, step = 1 } = Astro.props;
+const { title, value, directions, min = 0, max, initial = 0, step = 1, folded } = Astro.props;
 const text = t(value);
 const initialText = text.replace(/%\w+%/, String(initial));
 ---
@@ -16,13 +17,16 @@ const initialText = text.replace(/%\w+%/, String(initial));
 	{title && <strong class="ww-label">{t(title)}</strong>}
 	{directions && <ChoiceGroup options={directions} columns={4} label={t(title ?? value)} />}
 	<div class:list={["ww-label", { "ww-label--plain": title }]} data-amount-label={text}>{initialText}</div>
-	<Slider
-		name="amount"
-		label={title ? t(title) : initialText}
-		min={Math.round(min / step)}
-		max={Math.round(max / step)}
-		initial={Math.round(initial / step)}
-		decrease="Diminuir o valor"
-		increase="Aumentar o valor"
-	/>
+	{folded !== undefined && <FoldButton label={title ? t(title) : initialText} folded={folded} />}
+	<div data-fold hidden={folded}>
+		<Slider
+			name="amount"
+			label={title ? t(title) : initialText}
+			min={Math.round(min / step)}
+			max={Math.round(max / step)}
+			initial={Math.round(initial / step)}
+			decrease="Diminuir o valor"
+			increase="Aumentar o valor"
+		/>
+	</div>
 </div>

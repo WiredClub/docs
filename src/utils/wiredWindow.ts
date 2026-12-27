@@ -103,6 +103,8 @@ interface State {
 	delay: { mode: number; values: [number, number] };
 	checks: boolean[];
 	activePicks: 1 | 2;
+	/** Variável que deu nome ao espaço de texto, quando a janela tem um. */
+	namedAfter?: string;
 }
 
 interface VariableNode {
@@ -292,6 +294,7 @@ export class WiredWindow extends HTMLElement {
 			this.renderSource(section, config.sources[index], chosen, target);
 		});
 		this.all("[data-reference]").forEach((field, index) => this.renderReference(field, index, syncInputs));
+		this.followVariable();
 		this.renderInputs();
 		this.renderFloor();
 		this.renderDelay(syncInputs);
@@ -301,6 +304,26 @@ export class WiredWindow extends HTMLElement {
 		const field = this.one(".ww-field-text", section);
 		field.textContent = name ?? field.dataset.placeholder ?? "";
 		field.classList.toggle("ww-placeholder", !name);
+	}
+
+	/** O nome vazio, ou que ainda é o da variável anterior, acompanha a variável escolhida. */
+	private followVariable() {
+		const input = this.querySelector<HTMLInputElement>("[data-name]");
+		if (!input) return;
+		const { state } = this;
+		const flat = (path = "") => path.replace("@", "").replace("~", "").replaceAll(".", "_");
+		const path = state.variables[state.target];
+		if (path !== state.namedAfter && (!input.value || input.value === flat(state.namedAfter))) input.value = flat(path);
+		state.namedAfter = path;
+		this.renderName(input);
+	}
+
+	/** O jogo troca os espaços por sublinhados e mostra como o nome entra no texto. */
+	private renderName(input: HTMLInputElement) {
+		const name = input.value.replace(/[^\w ]/g, "").replaceAll(" ", "_").toLowerCase();
+		if (input.value !== name) input.value = name;
+		const section = input.closest<HTMLElement>("[data-section]")!;
+		this.one("[data-name-preview]", section).textContent = `${section.dataset.mark}(${name})`;
 	}
 
 	/** O campo de uma opção vem logo depois dela e só vale com ela marcada. */
@@ -345,6 +368,10 @@ export class WiredWindow extends HTMLElement {
 			const path = this.state.variables[this.state.target];
 			return !path ? "" : originOf(path) === "user_created" ? "on" : "off";
 		}
+		if (id.endsWith(".text")) {
+			const path = this.state.variables[this.state.target];
+			return !path ? "" : this.leaves(this.state.target, "text").some((leaf) => leaf.selectable && leaf.path === path) ? "on" : "off";
+		}
 		const { state, config } = this;
 		const field = this.one(`[data-id="${id}"]`);
 		const position = (selector: string) => this.all(selector).indexOf(field);
@@ -377,6 +404,7 @@ export class WiredWindow extends HTMLElement {
 		}
 		for (const element of this.all<HTMLFieldSetElement>("[data-disabled-when]")) {
 			element.disabled = this.holds(parse(element.dataset.disabledWhen!));
+			if (element.disabled && "choice" in element.dataset) this.replaceChoice(element);
 		}
 	}
 
@@ -396,7 +424,7 @@ export class WiredWindow extends HTMLElement {
 		const group = choice.closest<HTMLElement>("[data-choices]")!;
 		const index = this.all("[data-choices]").indexOf(group);
 		if (this.state.choices[index] !== Number(choice.dataset.choice)) return;
-		const next = this.all("[data-choice]", group).find(({ dataset }) => !dataset.shownWhen);
+		const next = this.all("[data-choice]", group).find(({ dataset }) => !dataset.shownWhen && !dataset.disabledWhen);
 		this.state.choices[index] = Number(next?.dataset.choice ?? 0);
 	}
 
@@ -559,6 +587,7 @@ export class WiredWindow extends HTMLElement {
 		else if (input.matches("[data-amount-range]")) this.setAmount(input, Number(input.value));
 		else if (input.matches("[data-amount-text]")) this.typeAmount(input);
 		else if (input.matches("[data-number]")) this.typeNumber(input);
+		else if (input.matches("[data-name]")) this.renderName(input);
 		else if (input.matches(".ww-reference input")) {
 			const { reference, config } = this.referenceOf(input)!;
 			this.setReferenceText(reference, config, input.value);

@@ -8,6 +8,7 @@
 
 import { CONDITIONS } from "./wired-windows/conditions";
 import { EFFECTS } from "./wired-windows/effects";
+import { EXTRAS } from "./wired-windows/extras";
 import { SELECTORS } from "./wired-windows/selectors";
 import { TRIGGERS } from "./wired-windows/triggers";
 import type { WiredWindowDefinition } from "./wired-windows/types";
@@ -17,4 +18,10 @@ export { MAX_PICKED_FURNI, PICK_LISTS } from "./wired-windows/parts";
 export { WIRED_VARIABLES } from "./wired-windows/room-variables";
 
 /** Janela de cada Wired, pelo `classname`. */
-export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = { ...TRIGGERS, ...EFFECTS, ...CONDITIONS, ...SELECTORS };
+export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
+	...TRIGGERS,
+	...EFFECTS,
+	...CONDITIONS,
+	...SELECTORS,
+	...EXTRAS,
+};
