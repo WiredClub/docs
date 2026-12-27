@@ -7,7 +7,7 @@ import ChoiceGroup from "./ChoiceGroup.astro";
 
 type Props = SectionOf<"text">;
 
-const { title, tooltip, placeholder, maxLength, multiline, reveal, choice, checks = [], checked } = Astro.props;
+const { title, tooltip, placeholder, value, maxLength, multiline, reveal, choice, checks = [], checked } = Astro.props;
 const field = {
 	"data-text": "",
 	class: "ww-field ww-text",
@@ -24,7 +24,7 @@ const field = {
 	<strong class="ww-label">{t(title)}</strong>
 	{reveal && <CheckOption option={reveal} reveals inline />}
 	<div class="ww-field-wrap" data-revealed={reveal && ""} hidden={!!reveal}>
-		{!multiline && <input type="text" {...field} />}
+		{!multiline && <input type="text" value={value} {...field} />}
 		{multiline && (
 			<div class="ww-row">
 				<textarea {...field} style={`height: ${multiline.height}px`}></textarea>

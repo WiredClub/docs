@@ -1,0 +1,41 @@
+---
+// Campo dentro de uma opção. O script só libera o campo com a opção marcada.
+import { t } from "@utils/wiredTexts";
+import type { OptionField } from "../../data/wiredWindows";
+import CheckOption from "./CheckOption.astro";
+import NumberInput from "./NumberInput.astro";
+import SelectField from "./SelectField.astro";
+
+interface Props {
+	field: OptionField;
+	/** Texto da opção, que serve de nome para o campo. */
+	label: string;
+	/** A opção vem marcada. */
+	active: boolean;
+}
+
+const { field, label, active } = Astro.props;
+---
+
+<fieldset class="ww-option-field" data-option-field disabled={!active}>
+	{field.kind === "select" && <SelectField {...field} label={label} />}
+	{field.kind === "text" && (
+		<input
+			type="text"
+			class="ww-field ww-text"
+			data-text
+			maxlength={field.maxLength}
+			autocomplete="off"
+			spellcheck="false"
+			title={field.tooltip && t(field.tooltip)}
+			aria-label={label}
+		/>
+	)}
+	{field.kind === "numbers" && field.fields.map(({ initial }, index) => (
+		<>
+			{index > 0 && <span>-</span>}
+			<NumberInput label={label} initial={initial} width={field.width} />
+		</>
+	))}
+	{field.kind === "checks" && field.options.map((option) => <CheckOption option={option} checked={field.checked} />)}
+</fieldset>

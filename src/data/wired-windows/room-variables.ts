@@ -23,12 +23,19 @@ const variable =
 		children: children?.map((child) => (typeof child === "string" ? { name: child, access } : child)),
 	});
 
-const created = variable("created", "value", "write", "remove");
+/** A variável pode não existir no mobi, no usuário ou na execução. As outras existem sempre. */
+const optional = (item: WiredVariable): WiredVariable => ({
+	...item,
+	access: [...item.access, "optional"],
+	children: item.children?.map(optional),
+});
+
+const created = variable("created", "value", "write", "remove", "optional");
 const readOnly = variable("value");
 const writable = variable("value", "write");
 /** Sem valor: a variável só existe ou não. */
-const flag = variable();
-const removableFlag = variable("remove");
+const flag = variable("optional");
+const removableFlag = variable("remove", "optional");
 /** O valor tem um texto associado. */
 const labelled = variable("value", "text");
 const writableLabelled = variable("value", "text", "write");
@@ -36,7 +43,7 @@ const writableLabelled = variable("value", "text", "write");
 export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 	furni: [
 		created("wired_club"),
-		readOnly("~area_hide", [
+		optional(readOnly("~area_hide", [
 			removableFlag("hiding_wallitems"),
 			removableFlag("inverted"),
 			removableFlag("is_invisible_furni"),
@@ -44,16 +51,16 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 			writable("root_x"),
 			writable("root_y"),
 			writable("width"),
-		]),
-		readOnly("~chest", [
+		])),
+		optional(readOnly("~chest", [
 			"available_amount",
 			"capacity",
 			flag("is_auto_lock"),
 			flag("is_donatable"),
 			flag("is_open"),
 			flag("locked"),
-		]),
-		readOnly("~clock", [flag("is_game_aware"), writable("pulse_count"), labelled("state")]),
+		])),
+		optional(readOnly("~clock", [flag("is_game_aware"), writable("pulse_count"), labelled("state")])),
 		readOnly("~walk_helper", [removableFlag("is_multi_walk")]),
 		readOnly("@id"),
 		readOnly("@class_id"),
@@ -71,8 +78,8 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 		flag("@can_lay_on"),
 		readOnly("@dimensions", ["x", "y"]),
 		readOnly("@owner_id"),
-		writable("@wallitem_offset"),
-		readOnly("@projectile", [
+		optional(writable("@wallitem_offset")),
+		optional(readOnly("@projectile", [
 			readOnly("animation", [
 				"tiles_travelled",
 				"user_collisions",
@@ -80,7 +87,7 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 				readOnly("position", ["x", "y", "altitude"]),
 				flag("is_travelling"),
 			]),
-		]),
+		])),
 	],
 	user: [
 		created("wired_club"),
@@ -96,30 +103,30 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 		writable("@position", ["x", "y"]),
 		writableLabelled("@direction"),
 		readOnly("@altitude"),
-		readOnly("@team", [writable("score"), labelled("color"), labelled("type")]),
-		variable("value", "text", "write", "remove")("@handitem"),
-		labelled("@effect"),
+		optional(readOnly("@team", [writable("score"), labelled("color"), labelled("type")])),
+		optional(variable("value", "text", "write", "remove")("@handitem")),
+		optional(labelled("@effect")),
 		flag("@is_frozen"),
 		flag("@is_muted"),
 		flag("@is_trading"),
 		flag("@is_camera_controlled"),
 		writableLabelled("@wired_effect"),
-		readOnly("@favourite_group_id"),
-		labelled("@dance"),
-		labelled("@sign"),
+		optional(readOnly("@favourite_group_id")),
+		optional(labelled("@dance")),
+		optional(labelled("@sign")),
 		flag("@is_idle"),
-		readOnly("@room_entry", [labelled("method"), "teleport_id"]),
-		readOnly("@user_id"),
-		readOnly("@pet_id"),
-		readOnly("@bot_id"),
-		readOnly("@transaction", [
+		readOnly("@room_entry", [labelled("method"), optional(readOnly("teleport_id"))]),
+		optional(readOnly("@user_id")),
+		optional(readOnly("@pet_id")),
+		optional(readOnly("@bot_id")),
+		optional(readOnly("@transaction", [
 			flag("in_trade"),
 			"start_time",
 			"contract_id",
 			labelled("state"),
 			flag("can_accept"),
 			"current_multiplier",
-		]),
+		])),
 	],
 	global: [
 		created("wired_club"),
@@ -151,7 +158,7 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 		readOnly("@selector_user_count"),
 		readOnly("@signal_furni_count"),
 		readOnly("@signal_user_count"),
-		readOnly("@event", [
+		optional(readOnly("@event", [
 			readOnly("signal", ["antenna_id"]),
 			labelled("chat", ["type", "style"]),
 			readOnly("link", ["source_room_id"]),
@@ -169,6 +176,6 @@ export const WIRED_VARIABLES: Record<VariableTarget, WiredVariable[]> = {
 				readOnly("withdrawal", ["furni_count", "coins_count"]),
 			]),
 			labelled("transaction_failed", ["reason"]),
-		]),
+		])),
 	],
 };

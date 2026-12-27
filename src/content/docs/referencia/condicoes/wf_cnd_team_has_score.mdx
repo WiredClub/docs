@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Equipe marcou ponto** passa quando a pontuação da equipe escolhida atende à comparação configurada.
 
@@ -54,7 +55,7 @@ A **Condição: Equipe marcou ponto** passa quando a pontuação da equipe escol
 
 Na janela, você escolhe a equipe, o tipo de comparação e a pontuação. A forma de comparar e os usuários verificados ficam nas configurações avançadas.
 
-![Janela da Condição Equipe marcou ponto com Ativador da equipe e Menor que selecionados, a pontuação em 0, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_team_has_score/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Equipe marcou ponto com Ativador da equipe e Menor que selecionados, a pontuação em 0, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador." />
 
 ### Escolha um time
 
@@ -64,7 +65,7 @@ Na janela, você escolhe a equipe, o tipo de comparação e a pontuação. A for
 - Azul
 - Amarelo
 
-Por padrão, a opção **Ativador da equipe** vem marcada.
+**Ativador da equipe** vem marcado.
 
 ### Escolha o tipo
 
@@ -72,13 +73,13 @@ Por padrão, a opção **Ativador da equipe** vem marcada.
 - Igual
 - Maior que
 
-Por padrão, a opção **Menor que** vem marcada.
+**Menor que** vem marcado.
 
 ### Equipe tem que marcar
 
 Digite a pontuação no campo ou ajuste pelas setas e pelo controle deslizante. O valor vai de **0 a 1000**.
 
-Por padrão, o valor é **0**.
+O valor começa em **0**.
 
 ## Configurações avançadas
 
@@ -87,7 +88,7 @@ Por padrão, o valor é **0**.
 - Todos os usuários coincidem
 - Qualquer um dos usuários coincide
 
-Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+**Todos os usuários coincidem** vem marcado.
 
 **Selecionar usuários fonte:**
 

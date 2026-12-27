@@ -368,6 +368,7 @@
 }
 
 .ww-section--source .ww-row { height: 14px; }
+.ww-section--shaded { background: var(--ww-base); }
 
 .wired-window .ww-picking {
 	display: grid;
@@ -457,8 +458,8 @@
 .ww-field-wrap + .ww-choices { margin-bottom: -2px; }
 .ww-choices--columns-2 { display: grid; grid-template-columns: 111px 1fr; margin-bottom: 4px; }
 .ww-choices--columns-4 { display: grid; grid-template-columns: repeat(3, 55px) 1fr; margin-bottom: 4px; }
-.ww-choice--wide,
-.ww-choices--columns-4 .ww-choice:not(.ww-choice--icon) { grid-column: 1 / -1; }
+.ww-choices--columns-6 { display: grid; grid-template-columns: repeat(5, 37px) 1fr; }
+.ww-choice--wide { grid-column: 1 / -1; }
 
 .wired-window .ww-choice {
 	position: relative;
@@ -497,6 +498,34 @@
 		radial-gradient(circle at center, var(--ww-radio-dot) 3.2px, transparent 3.8px),
 		var(--ww-radio);
 }
+
+/* Campo dentro de uma opção: abaixo dela ou, em .ww-option-row, ao lado. */
+.wired-window .ww-option-field {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.wired-window .ww-option-field:disabled { opacity: 0.5; }
+.ww-choices > .ww-option-field,
+.ww-section--checks .ww-option-field { padding: 1px 0 3px 25px; }
+.ww-option-field > .ww-field-wrap { margin-top: 0; }
+.ww-option-row {
+	display: flex;
+	align-items: center;
+	height: 25px;
+}
+.wired-window .ww-option-row .ww-choice {
+	width: auto;
+	padding-inline-end: 5px;
+}
+.ww-option-row .ww-option-field {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+.wired-window .ww-option-row .ww-number label { padding: 0; opacity: 1; }
+.ww-option-row .ww-option-field > span { padding-inline: 4px; }
 
 .ww-note {
 	padding: 3px 0 4px 26px;
@@ -677,6 +706,29 @@
 	width: 100%;
 	margin-top: 6px;
 }
+
+/* Caixas de marcar em colunas */
+[class*="ww-checks--columns-"] { display: grid; }
+/* Uma última linha com mais de uma caixa tem um espaço a mais abaixo. */
+.ww-section--checks .ww-checks--columns-3,
+.ww-section--checks .ww-checks--columns-4 { margin-bottom: 2px; }
+.ww-checks--columns-2 { grid-template-columns: 111px 1fr; }
+.ww-checks--columns-3 { grid-template-columns: 74px 74px 1fr; }
+.ww-checks--columns-4 { grid-template-columns: repeat(3, 55px) 1fr; }
+
+/* Entradas de interface */
+.ww-section--inputs .ww-row { gap: 6px; margin-top: 5px; }
+.ww-section--inputs .ww-label + .ww-row,
+.wired-window .ww-section--inputs .ww-action { margin-top: 7px; }
+.ww-section--inputs .ww-field-wrap { flex: 1; margin-top: 0; }
+.ww-section--inputs .ww-combo .ww-field-text { font-size: inherit; }
+.ww-popup--inputs { overflow: visible; }
+.wired-window [data-tree] .ww-variable { min-height: 22px; font-size: inherit; line-height: 16px; }
+.ww-section--inputs .ww-row .ww-button:disabled { opacity: 0.5; }
+
+/* Tipos ao lado do nome do Wired */
+.ww-header .ww-targets { position: absolute; top: 42px; right: 9px; }
+.ww-header--targets .ww-name { padding-inline-end: 50px; }
 
 /* Seções dentro de uma caixa de marcar */
 .ww-nested { margin: 0 0 -3px 25px; }

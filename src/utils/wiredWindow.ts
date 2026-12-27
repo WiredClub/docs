@@ -29,7 +29,9 @@ export interface SourceGroupConfig {
 interface SelectConfig {
 	ids: string[];
 	texts: string[];
+	/** Posição da opção que vem escolhida, ou -1 quando o campo começa com `placeholder`. */
 	initial: number;
+	placeholder?: string;
 	/** Quanto cada opção vale e a partir de quanto ela é escolhida quando a lista muda. */
 	levels?: { value: number; from: number }[];
 	notice?: { option: string; title: string; body: string };
@@ -53,6 +55,10 @@ export interface WindowConfig {
 	amounts: { min: number; max: number; initial: number; step: number }[];
 	numbers: { min: number; max: number; initial: number }[];
 	references: ReferenceConfig[];
+	/** Quantas linhas de dataframe guardam o valor em uma variável de contexto. */
+	captures: number;
+	/** Entradas de interface que a lista mostra, pelo nome completo. */
+	inputs?: { paths: string[]; placeholder: string; error: string };
 	/** `target`: tipo que vem escolhido, nas fontes com os próprios botões de mobi e usuário. */
 	sources: (SourceGroupConfig & { target?: Target })[];
 	confirm?: { title: string; body: string };
@@ -63,7 +69,7 @@ export interface WindowConfig {
 		string
 	>;
 	/** Erros das linhas de um dataframe. */
-	rowErrors?: Record<"row" | "keyLength" | "keySyntax" | "keyRepeated", string>;
+	rowErrors?: Record<"row" | "keyLength" | "keySyntax" | "keyRepeated" | "variable" | "repeated" | "nameLength" | "nameSyntax" | "nameReserved", string>;
 }
 
 interface Reference {
@@ -86,6 +92,10 @@ interface State {
 	amounts: number[];
 	numbers: number[];
 	references: Reference[];
+	/** Variável escolhida em cada linha de um dataframe recebido. */
+	captures: (string | undefined)[];
+	/** Entrada escolhida em cada linha. A que ainda não tem nenhuma fica vazia. */
+	inputs: string[];
 	sources: { target?: Target; chosen: Record<string, number> }[];
 	delay: { mode: number; values: [number, number] };
 	checks: boolean[];
@@ -196,6 +206,8 @@ export class WiredWindow extends HTMLElement {
 				variables: {},
 				sources: {},
 			})),
+			captures: Array.from({ length: config.captures }, () => undefined),
+			inputs: [""],
 			sources: config.sources.map(({ target }) => ({ target, chosen: {} })),
 			delay: { mode: 0, values: [0, 0] },
 			checks: this.all<HTMLInputElement>("[data-check]").map(({ defaultChecked }) => defaultChecked),
@@ -212,7 +224,7 @@ export class WiredWindow extends HTMLElement {
 			const more = select.querySelector<HTMLElement>("[data-show-advanced]");
 			if (more) more.hidden = false;
 		}
-		for (const field of this.all<HTMLInputElement>("[data-text]")) field.value = "";
+		for (const field of this.all<HTMLInputElement>("[data-text]")) field.value = field.defaultValue;
 		for (const button of this.all("[data-fold-toggle]")) this.toggleFold(button, button.dataset.foldToggle === "open");
 		this.toggleAdvanced(false);
 		for (const section of this.all("[data-section='delay'], [data-section='amount']")) this.setNumberError(section, "");
@@ -224,17 +236,14 @@ export class WiredWindow extends HTMLElement {
 		const { state, config } = this;
 		this.applyConditions();
 
-		for (const section of this.all("[data-section='variable']")) {
-			this.markTarget(section, state.target);
-			const name = state.variables[state.target];
-			const field = this.one(".ww-field-text", section);
-			field.textContent = name ?? field.dataset.placeholder ?? "";
-			field.classList.toggle("ww-placeholder", !name);
-		}
+		for (const section of this.all("[data-section='variable'], [data-section='header']")) this.markTarget(section, state.target);
+		for (const section of this.all("[data-section='variable']")) this.renderVariable(section, state.variables[state.target]);
+		this.all("[data-capture]").forEach((field, index) => this.renderVariable(field, state.captures[index]));
 
 		this.all("[data-select]").forEach((section, index) => {
 			const selected = state.selects[index];
-			this.one(".ww-field-text", section).textContent = config.selects[index].texts[selected];
+			const { texts, placeholder = "" } = config.selects[index];
+			this.one(".ww-field-text", section).textContent = texts[selected] ?? placeholder;
 			this.all("[data-option]", section).forEach((option, position) =>
 				option.setAttribute("aria-selected", String(position === selected)),
 			);
@@ -245,6 +254,7 @@ export class WiredWindow extends HTMLElement {
 				const checked = position === state.choices[index];
 				option.setAttribute("aria-checked", String(checked));
 				option.tabIndex = checked ? 0 : -1;
+				this.enableField(option, checked);
 			});
 		});
 		this.all("[data-section='amount']").forEach((section, index) => this.renderAmount(section, index, syncInputs));
@@ -256,6 +266,7 @@ export class WiredWindow extends HTMLElement {
 			}
 			const number = input.closest("[data-check-number]")?.querySelector<HTMLInputElement>("[data-number]");
 			if (number) number.disabled = !input.checked;
+			if ("hasField" in input.dataset) this.enableField(input.closest<HTMLElement>("label")!, input.checked);
 		});
 		this.all<HTMLInputElement>("[data-number]").forEach((input, index) => {
 			if (syncInputs) input.value = String(state.numbers[index]);
@@ -266,7 +277,21 @@ export class WiredWindow extends HTMLElement {
 			this.renderSource(section, config.sources[index], chosen, target);
 		});
 		this.all("[data-reference]").forEach((field, index) => this.renderReference(field, index, syncInputs));
+		this.renderInputs();
 		this.renderDelay(syncInputs);
+	}
+
+	private renderVariable(section: HTMLElement, name?: string) {
+		const field = this.one(".ww-field-text", section);
+		field.textContent = name ?? field.dataset.placeholder ?? "";
+		field.classList.toggle("ww-placeholder", !name);
+	}
+
+	/** O campo de uma opção vem logo depois dela e só vale com ela marcada. */
+	private enableField(option: HTMLElement, enabled: boolean) {
+		const next = option.nextElementSibling;
+		const field = next?.matches(".ww-note") ? next.nextElementSibling : next;
+		if (field?.matches("[data-option-field]")) (field as HTMLFieldSetElement).disabled = !enabled;
 	}
 
 	private markTarget(section: HTMLElement, target: Target) {
@@ -488,7 +513,10 @@ export class WiredWindow extends HTMLElement {
 		else if (dataset.step) this.moveSource(button, Number(dataset.step));
 		else if (dataset.tab) this.chooseTab(button);
 		else if (button.matches(".ww-search-clear")) this.clearSearch(button);
+		else if (button.closest("[data-tree]")) this.chooseInput(button);
 		else if (button.matches(".ww-variable")) this.chooseVariable(button);
+		else if ("inputAdd" in dataset) this.addInput();
+		else if ("inputRemove" in dataset) this.removeInput(button);
 		else if (button.matches("[data-show-advanced]")) this.showAdvancedOptions(button);
 		else if (dataset.delayMode) this.chooseDelayMode(button);
 		else if (dataset.option) this.chooseOption(button);
@@ -584,7 +612,10 @@ export class WiredWindow extends HTMLElement {
 		const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[key];
 		if (!group || !step || target.tagName !== "BUTTON") return;
 		event.preventDefault();
-		const buttons = this.all<HTMLButtonElement>("button:not([hidden], :disabled)", group);
+		const role = target.getAttribute("role");
+		const buttons = this.all<HTMLButtonElement>("button:not([hidden], :disabled)", group).filter(
+			(button) => button.getAttribute("role") === role,
+		);
 		const next = buttons[(buttons.indexOf(target as HTMLButtonElement) + step + buttons.length) % buttons.length];
 		next.focus();
 		if (group.matches("[role='radiogroup'], [role='tablist']")) next.click();
@@ -621,8 +652,11 @@ export class WiredWindow extends HTMLElement {
 
 	/** Primeiro erro da janela, na ordem em que o jogo confere. */
 	private saveError() {
-		const { rowErrors } = this.config;
+		const { rowErrors, inputs } = this.config;
+		const { inputs: chosen } = this.state;
 		const keys: string[] = [];
+		if (inputs && chosen.join("") && (chosen.includes("") || new Set(chosen).size < chosen.length)) return inputs.error;
+		if (rowErrors && this.config.captures) return this.captureError(rowErrors);
 		for (const field of this.all("[data-reference]")) {
 			const { reference, config } = this.referenceOf(field)!;
 			const error = this.isActive(field) ? this.referenceError(reference, config) : "";
@@ -638,6 +672,36 @@ export class WiredWindow extends HTMLElement {
 			if (rowError) return rowErrors.row.replace("%number%", row.dataset.row!).replace("%error%", rowError);
 			if (keys.includes(key)) return rowErrors.keyRepeated;
 			keys.push(key);
+		}
+		return "";
+	}
+
+	/** Primeiro erro das linhas de um dataframe recebido. */
+	private captureError(errors: NonNullable<WindowConfig["rowErrors"]>) {
+		const keys: string[] = [];
+		const destinations: string[] = [];
+		for (const row of this.all("[data-section='capture']")) {
+			if (!this.isActive(row)) continue;
+			const index = Number(row.dataset.row) - 1;
+			const key = this.normalizeKey(this.one<HTMLInputElement>("[data-key]", row).value);
+			const name = this.one<HTMLInputElement>("[data-placeholder-name]", row);
+			const usesVariable = !this.isActive(name);
+			const variable = this.state.captures[index];
+			const placeholder = this.normalizeKey(name.value);
+			const keyError = !key || key.length > 40 ? errors.keyLength : !/^\w+$/.test(key) ? errors.keySyntax : "";
+			const nameError =
+				!placeholder || placeholder.length > 40 ? errors.nameLength
+				: !/^\w+$/.test(placeholder) ? errors.nameSyntax
+				: placeholder === "trigger_text" ? errors.nameReserved
+				: "";
+			const error = keyError || (!usesVariable ? nameError : variable ? "" : errors.variable);
+			if (error) return errors.row.replace("%number%", row.dataset.row!).replace("%error%", error);
+			if (keys.includes(key)) return errors.keyRepeated;
+			keys.push(key);
+
+			const destination = usesVariable ? `variable:${variable}` : placeholder;
+			if (destinations.includes(destination)) return errors.repeated;
+			destinations.push(destination);
 		}
 		return "";
 	}
@@ -716,6 +780,12 @@ export class WiredWindow extends HTMLElement {
 		if (picker) {
 			this.one<HTMLInputElement>(".ww-search", picker).value = this.selectedIn(picker) ?? "";
 			this.renderVariables(picker);
+		}
+		const tree = popup.querySelector<HTMLElement>("[data-tree] > .ww-variables");
+		if (tree) {
+			this.closeSubmenus(tree);
+			const leaves = this.config.inputs!.paths.map((path) => ({ path, selectable: true }));
+			tree.replaceChildren(...this.tree(leaves, false).map((node) => this.variableRow(node, tree)));
 		}
 		popup
 			.querySelector<HTMLElement>("[role='option'][aria-selected='true'], .ww-search")
@@ -880,18 +950,27 @@ export class WiredWindow extends HTMLElement {
 
 	// ── Escolha de variável ────────────────────────────────────────
 
+	/** Posição da linha de dataframe onde está um elemento, ou -1 fora delas. */
+	private captureOf(element: HTMLElement) {
+		return this.all("[data-capture]").indexOf(element.closest<HTMLElement>("[data-capture]")!);
+	}
+
 	private targetOf(element: HTMLElement) {
+		if (this.captureOf(element) >= 0) return "context";
 		return this.referenceOf(element)?.reference.target ?? this.state.target;
 	}
 
 	/** O que uma variável precisa ter para servir no campo dessa lista. */
 	private requiresIn(picker: HTMLElement) {
+		if (this.captureOf(picker) >= 0) return "write";
 		const inside = this.referenceOf(picker);
 		if (!inside) return this.config.requires;
 		return this.needsText(inside.config) ? "text" : "value";
 	}
 
 	private selectedIn(picker: HTMLElement) {
+		const capture = this.captureOf(picker);
+		if (capture >= 0) return this.state.captures[capture];
 		const reference = this.referenceOf(picker)?.reference;
 		if (!reference) return this.state.variables[this.state.target];
 		return reference.usesVariable ? reference.variables[reference.target] : undefined;
@@ -899,7 +978,9 @@ export class WiredWindow extends HTMLElement {
 
 	private select(picker: HTMLElement, path: string | undefined) {
 		const reference = this.referenceOf(picker)?.reference;
-		if (reference) this.setReferenceVariable(reference, path);
+		const capture = this.captureOf(picker);
+		if (capture >= 0) this.state.captures[capture] = path;
+		else if (reference) this.setReferenceVariable(reference, path);
 		else this.state.variables[this.state.target] = path;
 		delete picker.dataset.typed;
 	}
@@ -1007,7 +1088,7 @@ export class WiredWindow extends HTMLElement {
 
 	/** O grupo abre um menu ao lado da lista; sem espaço na tela, ele fica por cima. */
 	private openSubmenu(row: HTMLElement): HTMLElement | null {
-		const picker = row.closest<HTMLElement>("[data-picker]")!;
+		const picker = row.closest<HTMLElement>("[data-picker], [data-tree]")!;
 		const parent = row.closest<HTMLElement>("[data-level]")!;
 		const level = Number(parent.dataset.level) + 1;
 		if (row.getAttribute("aria-expanded") === "true") {
@@ -1036,7 +1117,7 @@ export class WiredWindow extends HTMLElement {
 	private closeSubmenus(from: HTMLElement) {
 		const container = from.closest<HTMLElement>("[data-level]")!;
 		const level = Number(container.dataset.level);
-		for (const submenu of this.all(".ww-submenu", from.closest<HTMLElement>("[data-picker]")!)) {
+		for (const submenu of this.all(".ww-submenu", from.closest<HTMLElement>("[data-picker], [data-tree]")!)) {
 			if (Number(submenu.dataset.level) > level) submenu.remove();
 		}
 		for (const row of this.all("[data-group]", container)) row.setAttribute("aria-expanded", "false");
@@ -1088,6 +1169,46 @@ export class WiredWindow extends HTMLElement {
 		this.select(picker, match?.path);
 		this.render(true);
 		return true;
+	}
+
+	// ── Entradas de interface ──────────────────────────────────────
+
+	private renderInputs() {
+		const { inputs: config } = this.config;
+		if (!config) return;
+		const { inputs } = this.state;
+		const rows = this.all("[data-input-row]");
+		rows.forEach((row, index) => {
+			row.hidden = index >= inputs.length;
+			this.one(".ww-field-text", row).textContent = inputs[index]?.replaceAll(".", " > ") || config.placeholder;
+			this.one<HTMLButtonElement>("[data-input-remove]", row).disabled = inputs.length < 2;
+		});
+		this.one("[data-input-add]").hidden = inputs.length >= rows.length;
+	}
+
+	private inputRowOf(element: HTMLElement) {
+		return this.all("[data-input-row]").indexOf(element.closest<HTMLElement>("[data-input-row]")!);
+	}
+
+	private chooseInput(row: HTMLElement) {
+		if (!row.dataset.path) return void this.openSubmenu(row);
+		const index = this.inputRowOf(row);
+		this.state.inputs[index] = row.dataset.path;
+		this.closePopups();
+		this.render();
+		this.one("[data-open]", this.all("[data-input-row]")[index]).focus();
+	}
+
+	private addInput() {
+		this.closePopups();
+		this.state.inputs.push("");
+		this.render();
+	}
+
+	private removeInput(button: HTMLElement) {
+		this.closePopups();
+		this.state.inputs.splice(this.inputRowOf(button), 1);
+		this.render();
 	}
 
 	// ── Atraso ─────────────────────────────────────────────────────

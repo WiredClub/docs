@@ -22,6 +22,11 @@ const HAND_ITEMS = [0, 2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128];
 const EXTRA_KEYS = [
 	"cancel",
 	"generic.ok",
+	"wired.ui.input.add",
+	"wired.ui.input.invalid_selection",
+	"wired.ui.input.remove",
+	"wired.ui.input.select",
+	"wired.ui.input.title",
 	"wired.ui.replacement",
 	"wired.ui.window_id",
 	...HAND_ITEMS.map((id) => `handitem${id}`),

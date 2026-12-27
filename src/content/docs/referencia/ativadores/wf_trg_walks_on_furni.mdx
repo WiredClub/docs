@@ -45,12 +45,13 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 Este ativador é responsável por detectar quando um usuário interage diretamente com uma mobília ao pisar ou sentar sobre ela. Seu funcionamento consiste na seleção prévia de um ou mais mobis, que passam a atuar como pontos de ativação: sempre que alguém ocupa a mesma posição desses itens, os efeitos conectados ao Wired são disparados. Para que a ativação ocorra corretamente, o mobi precisa estar diretamente abaixo do usuário, sem bloqueios causados por empilhamento de outros itens. Essa característica torna o ativador fundamental para qualquer lógica baseada em movimentação dentro do quarto, permitindo transformar áreas específicas em gatilhos de execução automática.
 
 <Infobox />
 
-![Janela de configuração do Ativador Habbo anda no Mobi, com a opção Ativar também a cada passo sobre o mesmo mobi desmarcada, a seleção de até 20 mobis e a fonte do mobi em Use mobis escolhidos.](@assets/wf_trg_walks_on_furni/01-janela-do-wired.png)
+<WiredWindow label="Janela de configuração do Ativador Habbo anda no Mobi, com a opção Ativar também a cada passo sobre o mesmo mobi desmarcada, a seleção de até 20 mobis e a fonte do mobi em Use mobis escolhidos." />
 
 ## Exemplos de uso
 

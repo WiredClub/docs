@@ -1,6 +1,6 @@
 // Janelas dos Ativadores.
 
-import { ANY_TEAM, PICKED_FURNI } from "./parts";
+import { ANY_TEAM, BOT_NAME, BOTS, LINK_TOWER, PICKED_FURNI, USER_ACTION } from "./parts";
 import type { SourceSection, WiredSection, WiredWindowDefinition } from "./types";
 
 /** Mobis que acionam um Ativador: os escolhidos ou os do seletor. */
@@ -11,7 +11,30 @@ const FURNI_TRIGGER: WiredWindowDefinition = { kind: "ATIVADOR WIRED", sections:
 /** Janela sem nada para configurar. */
 const PLAIN_TRIGGER: WiredWindowDefinition = { kind: "ATIVADOR WIRED", sections: [] };
 
+/** Mobis que acionam o Ativador, sem a seção de escolher mobis acima deles. */
+const triggerFurni = (title: string): SourceSection => ({ ...TRIGGER_FURNI, title });
+const TRIGGER_BOT_NAME: WiredSection = { ...BOT_NAME, tooltip: "wiredfurni.tooltip.botname" };
+const TRIGGER_BOTS: SourceSection = { ...BOTS, sources: ["users.100", "users.200"] };
+
+const DATAFRAME_ROWS = 12;
+/** Linha do Receber Dataframe da Rede. Ela aparece quando o Número de linhas chega até ela. */
+const captureRow = (row: number): WiredSection => ({
+	kind: "capture",
+	number: row,
+	shownWhen: { rows: Array.from({ length: DATAFRAME_ROWS - row + 1 }, (_, index) => String(row + index)) },
+	sections: [
+		{
+			id: `destination${row}`,
+			kind: "select",
+			title: "wiredfurni.params.link.destination",
+			options: ["placeholder", "variable"].map((id) => ({ id, key: `wiredfurni.params.link.destination.${id}` })),
+		},
+	],
+});
+
 const BLOCK_AVATAR_MENU = "wiredfurni.params.click_user.block_menu_open";
+const HIDE_MESSAGE = "wiredfurni.params.chat.hide";
+const INTERFACES = "wiredfurni.params.sources.furni.title.wired_ui";
 
 export const TRIGGERS: Record<string, WiredWindowDefinition> = {
 	wf_trg_click_furni: FURNI_TRIGGER,
@@ -35,6 +58,73 @@ export const TRIGGERS: Record<string, WiredWindowDefinition> = {
 		],
 	},
 
+	wf_trg_walks_on_furni: {
+		kind: "ATIVADOR WIRED",
+		sections: [
+			{
+				kind: "checks",
+				title: "wiredfurni.params.select_options",
+				options: ["wiredfurni.params.walk_on.each_step"],
+			},
+			...TRIGGER_PICKS,
+		],
+	},
+
+	wf_trg_bot_reached_avtr: {
+		kind: "ATIVADOR WIRED",
+		sections: [TRIGGER_BOT_NAME, { kind: "advanced", sections: [TRIGGER_BOTS] }],
+	},
+
+	wf_trg_bot_reached_stf: {
+		kind: "ATIVADOR WIRED",
+		sections: [
+			TRIGGER_BOT_NAME,
+			{ kind: "picks" },
+			{ kind: "advanced", sections: [TRIGGER_FURNI, TRIGGER_BOTS] },
+		],
+	},
+
+	wf_trg_user_performs_action: { kind: "ATIVADOR WIRED", sections: USER_ACTION },
+
+	wf_trg_says_something: {
+		kind: "ATIVADOR WIRED",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.says_keyword.usage_info", folded: true },
+			{
+				kind: "text",
+				title: "wiredfurni.params.whatissaid",
+				tooltip: "wiredfurni.tooltip.chatinput",
+				maxLength: 1000,
+				// Concordar com todo o texto.
+				disabledWhen: { match: [2] },
+			},
+			{
+				id: "match",
+				kind: "choice",
+				title: "wiredfurni.params.chattriggertype",
+				options: ["chatcontains", "exactmatch", "allmatch"].map((key) => `wiredfurni.params.${key}`),
+			},
+			{
+				kind: "checks",
+				title: "wiredfurni.params.select_options",
+				options: [HIDE_MESSAGE, "wiredfurni.params.chat.onlyowner"],
+				checked: [HIDE_MESSAGE],
+			},
+		],
+	},
+
+	wf_trg_click_context_menu: {
+		kind: "WIRED ATIVADOR",
+		targets: { options: ["furni", "user"], initial: "user" },
+		sections: [
+			{
+				kind: "select",
+				title: "wiredfurni.context_menu.id",
+				options: [{ id: "", key: "wiredfurni.context_menu.unconfigured" }],
+			},
+		],
+	},
+
 	wf_trg_click_user: {
 		kind: "ATIVADOR WIRED",
 		sections: [
@@ -54,6 +144,11 @@ export const TRIGGERS: Record<string, WiredWindowDefinition> = {
 			{ kind: "slider", value: "wiredfurni.params.clock_seconds_elapsed", max: 59.5, step: 0.5 },
 			...TRIGGER_PICKS,
 		],
+	},
+
+	wf_trg_at_given_time: {
+		kind: "ATIVADOR WIRED",
+		sections: [{ kind: "amount", title: "wiredfurni.params.settime2", min: 0.5, max: 600, initial: 0.5, step: 0.5 }],
 	},
 
 	wf_trg_periodically: {
@@ -91,6 +186,103 @@ export const TRIGGERS: Record<string, WiredWindowDefinition> = {
 				options: ["wiredfurni.params.state_trigger.1", "wiredfurni.params.state_trigger.0"],
 			},
 			...TRIGGER_PICKS,
+		],
+	},
+
+	wf_trg_var_changed: {
+		kind: "ATIVADOR WIRED",
+		sections: [
+			{
+				id: "mode",
+				kind: "choice",
+				title: "wiredfurni.params.variables.trigger_mode",
+				options: [0, 1].map((id) => `wiredfurni.params.variables.trigger_mode.${id}`),
+			},
+			{
+				kind: "variable",
+				title: "wiredfurni.params.variables.variable_selection",
+				targets: ["furni", "user", "global"],
+				initial: "user",
+				requires: "created",
+				// Caixas de variável escolhidas.
+				disabledWhen: { mode: [1] },
+			},
+			{
+				kind: "checks",
+				title: "wiredfurni.params.variables.trigger_options",
+				options: [
+					"wiredfurni.params.variables.trigger_options.0",
+					{
+						key: "wiredfurni.params.variables.trigger_options.1",
+						field: {
+							kind: "checks",
+							options: [0, 1, 2].map((id) => `wiredfurni.params.variables.trigger_options.1.${id}`),
+							checked: true,
+						},
+					},
+					"wiredfurni.params.variables.trigger_options.2",
+				],
+				// Tudo vem marcado, menos Apagada.
+				checked: [0, 1].map((id) => `wiredfurni.params.variables.trigger_options.${id}`),
+				folded: true,
+			},
+			{
+				kind: "checks",
+				title: "wiredfurni.params.variables.trigger_origin",
+				options: [
+					"wiredfurni.params.variables.trigger_origin.0",
+					"wiredfurni.params.variables.trigger_origin.1",
+					...[2, 3].map((id) => ({
+						key: `wiredfurni.params.variables.trigger_origin.${id}`,
+						note: `wiredfurni.params.variables.trigger_origin.${id}.info`,
+					})),
+				],
+				checked: [0, 1, 2, 3].map((id) => `wiredfurni.params.variables.trigger_origin.${id}`),
+				folded: true,
+			},
+			{ kind: "picks" },
+		],
+	},
+
+	wf_trg_receive_message: {
+		kind: "WIRED ATIVADOR",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.link.receive_message_info", fixed: true },
+			triggerFurni(LINK_TOWER),
+		],
+	},
+
+	wf_trg_receive_dataframe: {
+		kind: "WIRED ATIVADOR",
+		width: 333,
+		sections: [
+			{
+				id: "rows",
+				kind: "select",
+				title: "wiredfurni.params.link.row_count",
+				options: Array.from({ length: DATAFRAME_ROWS + 1 }, (_, rows) => ({ id: String(rows), text: String(rows) })),
+			},
+			...Array.from({ length: DATAFRAME_ROWS }, (_, index) => captureRow(index + 1)),
+			{ kind: "advanced", sections: [triggerFurni(LINK_TOWER)] },
+		],
+	},
+
+	wf_trg_ui_closed: { kind: "WIRED ATIVADOR", sections: [triggerFurni(INTERFACES)] },
+
+	wf_trg_ui_input: {
+		kind: "WIRED ATIVADOR",
+		width: 286,
+		sections: [
+			{
+				kind: "inputs",
+				inputs: [
+					...["close", "primary", "secondary"].map((name) => `confirmation.${name}`),
+					...["key_left", "key_right", "key_up", "key_down", "key_space"].map((name) => `keyboard.${name}`),
+					...["close", "primary"].map((name) => `notification.${name}`),
+					...["close", "primary"].map((name) => `warning.${name}`),
+				],
+			},
+			triggerFurni(INTERFACES),
 		],
 	},
 

@@ -38,9 +38,9 @@ export type WiredOption = {
 /**
  * `value`: a variável tem valor. `text`: o valor tem um texto associado.
  * `write`: o valor pode ser alterado. `remove`: a variável pode ser dada e removida.
- * `created`: criada pelo usuário.
+ * `created`: criada pelo usuário. `optional`: nem todo mobi ou usuário tem a variável.
  */
-export type VariableAccess = "value" | "text" | "write" | "remove" | "created";
+export type VariableAccess = "value" | "text" | "write" | "remove" | "created" | "optional";
 
 interface Sources {
 	/** Uma lista fixa de fontes ou uma lista para cada tipo de variável. */
@@ -80,14 +80,37 @@ export interface NumberField {
 	key?: string;
 }
 
+/** Campo dentro de uma opção. Ele só vale com a opção marcada. */
+export type OptionField =
+	| ({ kind: "select" } & Pick<SelectSection, "options" | "initial" | "placeholder">)
+	| { kind: "text"; maxLength: number; tooltip?: string }
+	/** Um número ou os dois lados de um período. `width` é a largura de cada campo, em px. */
+	| { kind: "numbers"; fields: NumberField[]; width?: number }
+	/** Outras caixas de marcar. */
+	| { kind: "checks"; options: string[]; checked?: true };
+
+interface OptionExtras {
+	field?: OptionField;
+	/** O campo fica ao lado da opção, e não abaixo dela. */
+	beside?: true;
+	/** Explicação que o jogo mostra abaixo da opção. */
+	note?: string;
+}
+
 /** Caixa de marcar. O campo de `number` só vale com ela marcada. */
-export type CheckOption = string | { key: string; number: NumberField };
+export type CheckOption =
+	| string
+	| ({ key: string; number?: NumberField; icon?: undefined } & OptionExtras)
+	/** Desenho sem texto. `label` descreve o desenho para leitores de tela. */
+	| { icon: string; label: string; key?: undefined };
 
 /** Opção de escolha única: um texto oficial, um desenho (`icon`) ou os dois. */
 export type ChoiceOption =
 	| string
-	/** `note` é a explicação que o jogo mostra abaixo da opção. Com `wide`, ela ocupa a linha toda. */
-	| { key: string; icon?: string; label?: undefined; note?: string; wide?: true }
+	/** Com `wide`, a opção ocupa a linha toda. */
+	| ({ key: string; icon?: string; label?: undefined; wide?: true } & OptionExtras)
+	/** Texto que o jogo não traduz, como ">". */
+	| { text: string; label: string }
 	/** Desenho sem texto. `label` descreve o desenho para leitores de tela. */
 	| { icon: string; key?: undefined; label: string };
 
@@ -95,8 +118,7 @@ export interface ChoiceGroup {
 	options: ChoiceOption[];
 	/** Posição da opção que vem marcada. */
 	initial?: number;
-	/** Com quatro colunas, as opções em texto ocupam a linha toda. */
-	columns?: 2 | 4;
+	columns?: 2 | 4 | 6;
 }
 
 export type WiredSection = SectionBase & (
@@ -116,6 +138,8 @@ export type WiredSection = SectionBase & (
 			options: WiredOption[];
 			/** Posição da opção que vem escolhida. */
 			initial?: number;
+			/** Texto do campo quando nenhuma opção vem escolhida. */
+			placeholder?: string;
 			/** Opções que só aparecem depois de "... mostrar avançado". */
 			advanced?: WiredOption[];
 			/** Aviso abaixo da lista. */
@@ -128,7 +152,12 @@ export type WiredSection = SectionBase & (
 			copy?: string;
 	  }
 	/** Escolha única. */
-	| ({ kind: "choice"; title: string } & ChoiceGroup)
+	| ({
+			kind: "choice";
+			title: string;
+			/** Fundo mais escuro, igual ao das fontes. */
+			shaded?: true;
+	  } & ChoiceGroup)
 	/** Número com campo e barra deslizante. `step` é quanto cada passo da barra vale. */
 	| { kind: "amount"; title: string; min: number; max: number; initial: number; step?: number }
 	/** Barra deslizante sem campo. Sem `min` e `initial`, ela começa em 0. */
@@ -147,14 +176,19 @@ export type WiredSection = SectionBase & (
 	| { kind: "numbers"; title: string; fields: NumberField[] }
 	/** Cores para escolher, na ordem do jogo. */
 	| { kind: "palette"; title: string; colors: { name: string; hex: string; shownWhen?: When }[] }
-	/** "Informações de uso". `link` é o texto sublinhado que algumas mostram abaixo. */
-	| { kind: "info"; text: string; link?: string }
+	/**
+	 * "Informações de uso". `link` é o texto sublinhado que algumas mostram abaixo.
+	 * Com `fixed`, a seção não tem a seta que abre e recolhe.
+	 */
+	| { kind: "info"; text: string; link?: string; fixed?: true }
 	/** Campo de texto. */
 	| {
 			kind: "text";
 			title: string;
 			tooltip?: string;
 			placeholder?: string;
+			/** Texto que já vem no campo. */
+			value?: string;
 			maxLength: number;
 			/** Campo com várias linhas. `editor` é o botão que abre o editor de mensagens. */
 			multiline?: { height: number; editor?: true };
@@ -172,6 +206,7 @@ export type WiredSection = SectionBase & (
 			kind: "checks";
 			title: string;
 			options: CheckOption[];
+			columns?: 2 | 3 | 4;
 			/** Caixas que vêm marcadas. */
 			checked?: string[];
 			/** O jogo deixa um espaço a mais abaixo da caixa. */
@@ -182,12 +217,16 @@ export type WiredSection = SectionBase & (
 	/** "Selecionar Mobi [0/20]", com a instrução de como escolher. */
 	| { kind: "picks" }
 	| { kind: "delay" }
-	/** Fontes escondidas atrás de "Mostrar configurações avançadas". */
-	| { kind: "advanced"; sections: SourceSection[] }
+	/** Entradas de interface, até 10. Cada uma é o nome completo, como `keyboard.key_up`. */
+	| { kind: "inputs"; inputs: string[] }
+	/** Fontes e outras seções escondidas atrás de "Mostrar configurações avançadas". */
+	| { kind: "advanced"; sections: WiredSection[] }
 	/** Caixa de marcar com outras seções dentro. */
 	| { kind: "group"; title: string; check: string; sections: WiredSection[] }
 	/** Linha de um dataframe: a chave, o tipo do valor e o valor. */
 	| { kind: "row"; number: number; sections: [SelectSection, ReferenceSection] }
+	/** Linha de um dataframe recebido: a chave e o destino do valor. */
+	| { kind: "capture"; number: number; sections: [SelectSection] }
 	| ReferenceSection
 	| SourceSection
 );
@@ -201,6 +240,8 @@ export interface WiredWindowDefinition {
 	kind: string;
 	/** Link que algumas janelas mostram abaixo do nome do Wired. */
 	link?: string;
+	/** Botões de tipo ao lado do nome do Wired, com o que vem escolhido. */
+	targets?: { options: VariableTarget[]; initial: VariableTarget };
 	/** Largura em px, nas janelas que o jogo mostra mais largas. */
 	width?: number;
 	sections: WiredSection[];
