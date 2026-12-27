@@ -17,13 +17,16 @@ interface Props {
 	classname?: string;
 	/** Nome do Wired. Sem ele, usa o nome da ficha da página atual. */
 	name?: string;
+	/** Mostra a versão negativa da Condição, que também está na ficha da página. */
+	negative?: boolean;
 	/** Descrição da janela para leitores de tela. */
 	label?: string;
 }
 
 // Fora de uma página do Starlight, como no llms-full.txt, `starlightRoute` não
 // existe. Nesse caso sai só a descrição, no papel do texto alternativo da imagem.
-let infobox: { classname?: string; name?: string } | undefined;
+type Wired = { classname?: string; name?: string };
+let infobox: (Wired & { negative_version?: Wired }) | undefined;
 let insidePage = true;
 try {
 	infobox = Astro.locals.starlightRoute.entry.data.infobox;
@@ -31,7 +34,8 @@ try {
 	insidePage = false;
 }
 
-const { classname = infobox?.classname ?? "", name = infobox?.name ?? "" } = Astro.props;
+const shown = Astro.props.negative ? infobox?.negative_version : infobox;
+const { classname = shown?.classname ?? "", name = shown?.name ?? "" } = Astro.props;
 // Algumas fichas trazem o tipo junto do nome, como "WIRED EFEITO: Abrir Interface".
 const shortName = name.replace(/^(wired \S+|\S+ wired):\s*/i, "");
 const { label = `Janela interativa do Wired ${shortName}` } = Astro.props;

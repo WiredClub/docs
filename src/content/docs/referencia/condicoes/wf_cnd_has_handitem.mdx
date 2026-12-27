@@ -44,6 +44,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Usuário tem item de mão** passa quando o usuário está segurando o item de mão selecionado.
 
@@ -53,7 +54,7 @@ A **Condição: Usuário tem item de mão** passa quando o usuário está segura
 
 Na janela, você escolhe o item de mão verificado. A forma de comparar e os usuários verificados ficam nas configurações avançadas.
 
-![Janela da Condição Usuário tem item de mão com o item Suco, o botão Copiar meu item de mão, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_has_handitem/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Usuário tem item de mão com o item Suco, o botão Copiar meu item de mão, a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador." />
 
 ### Item de mão
 
@@ -66,7 +67,7 @@ Na janela, você escolhe o item de mão verificado. A forma de comparar e os usu
 - Café com leite
 - Chá Árabe
 
-Por padrão, o item selecionado é **Suco**.
+O item **Suco** vem selecionado.
 
 O botão **Copiar meu item de mão** seleciona na lista o item que o seu avatar está segurando.
 
@@ -77,7 +78,7 @@ O botão **Copiar meu item de mão** seleciona na lista o item que o seu avatar 
 - Todos os usuários coincidem
 - Qualquer um dos usuários coincide
 
-Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+**Todos os usuários coincidem** vem marcado.
 
 **Selecionar usuários fonte:**
 
@@ -89,9 +90,9 @@ Por padrão, a opção **Todos os usuários coincidem** vem marcada.
 
 A versão negativa desta condição, chamada **Habbo NÃO tem item de mão**, inverte a lógica: ela passa quando o usuário não está segurando o item de mão selecionado. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
 
-- Qualquer um dos usuários não
+- Qualquer um dos usuários não coincide
 - Nenhum dos usuários coincide
 
-Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+**Qualquer um dos usuários não coincide** vem marcado.
 
-![Janela da Condição Habbo NÃO tem item de mão com o item Suco, o botão Copiar meu item de mão, a condição de correspondência em Qualquer um dos usuários não e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_has_handitem/02-janela-da-versao-negativa.png)
+<WiredWindow negative label="Janela da Condição Habbo NÃO tem item de mão com o item Suco, o botão Copiar meu item de mão, a condição de correspondência em Qualquer um dos usuários não coincide e os usuários fonte em Use o usuário acionador." />

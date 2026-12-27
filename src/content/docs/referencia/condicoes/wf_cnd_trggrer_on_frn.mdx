@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Habbo Ativador está no Mobi** passa quando o usuário está em cima de um dos mobis selecionados.
 
@@ -54,7 +55,7 @@ A **Condição: Habbo Ativador está no Mobi** passa quando o usuário está em 
 
 Na janela, você seleciona os mobis verificados. A forma de comparar, a fonte dos mobis e os usuários verificados ficam nas configurações avançadas.
 
-![Janela da Condição Habbo Ativador está no Mobi com a seleção de até 20 mobis, a condição de correspondência em Todos os usuários coincidem, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_trggrer_on_frn/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Habbo Ativador está no Mobi com a seleção de até 20 mobis, a condição de correspondência em Todos os usuários coincidem, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador." />
 
 ### Selecionar Mobi
 
@@ -67,7 +68,7 @@ Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode 
 - Todos os usuários coincidem
 - Qualquer um dos usuários coincide
 
-Por padrão, a opção **Todos os usuários coincidem** vem marcada.
+**Todos os usuários coincidem** vem marcado.
 
 **Selecione a fonte do Mobi:**
 
@@ -86,9 +87,9 @@ Por padrão, a opção **Todos os usuários coincidem** vem marcada.
 
 A versão negativa desta condição, chamada **Ativador NÃO está no Mobi**, inverte a lógica: ela passa quando o usuário não está em cima dos mobis selecionados. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
 
-- Qualquer um dos usuários não
+- Qualquer um dos usuários não coincide
 - Nenhum dos usuários coincide
 
-Por padrão, a opção **Qualquer um dos usuários não** vem marcada.
+**Qualquer um dos usuários não coincide** vem marcado.
 
-![Janela da Condição Ativador NÃO está no Mobi com a seleção de até 20 mobis, a condição de correspondência em Qualquer um dos usuários não, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador.](@assets/wf_cnd_trggrer_on_frn/02-janela-da-versao-negativa.png)
+<WiredWindow negative label="Janela da Condição Ativador NÃO está no Mobi com a seleção de até 20 mobis, a condição de correspondência em Qualquer um dos usuários não coincide, a fonte do mobi em Use mobis escolhidos e os usuários fonte em Use o usuário acionador." />
