@@ -41,5 +41,41 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside } from '@astrojs/starlight/components';
+
+O **Ocultador de Área** esconde uma parte selecionada do quarto. Os mobis e Wireds dentro dessa área continuam funcionando; o configurador apenas os oculta da visão dos usuários.
 
 <Infobox />
+
+<Aside type="caution" title="Atenção">
+Ocultar uma área não impede que usuários ou mobis entrem nela e nem bloqueia seus movimentos. Por exemplo, uma bola chutada para dentro da área ocultada continua se movendo, mas fica invisível enquanto estiver ali.
+</Aside>
+
+## Configurações
+Veja abaixo como configurar esse mobi:
+
+### Seleção de Área
+
+Clique em **Selecionar área** e arraste o cursor pelo quarto para marcar a região desejada. Para remover a seleção atual, clique em **Limpar**.
+
+### Opções
+
+- **Esconder itens de parede:** oculta também os mobis de parede que estiverem dentro da área selecionada.
+- **Inverter:** mantém visível a área selecionada e oculta o restante do quarto.
+- **Tornar esse mobi invisível:** permite que o Ocultador de Área também fique invisível quando o quarto usa um [Controlador de Mobi Invisível](/referencia/outros/configuradores/conf_invis_control/).
+
+### Estados
+
+O configurador tem dois estados, controlados pela [variável interna `@state`](/referencia/variaveis/internas/mobi/):
+
+| @state | Estado |
+| --- | --- |
+| 0 | Desligar: mostra a área selecionada |
+| 1 | Ligado: oculta a área selecionada |
+
+
+
+
+## Quando usar?
+
+Use o Ocultador de Área para esconder sistemas Wired ou outras partes do quarto. Como ele pode ser controlado pela variável `@state`, outros Wireds podem mostrar ou ocultar a área automaticamente.
