@@ -2,6 +2,7 @@
 // configuração em JSON; aqui fica o estado da janela e o que cada clique muda.
 
 import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
+import { drawFloor, keyOf, tileAt, tilesBetween, type Tile } from "./wiredFloor";
 
 export type Target = "furni" | "user" | "global" | "context";
 
@@ -97,6 +98,8 @@ interface State {
 	/** Entrada escolhida em cada linha. A que ainda não tem nenhuma fica vazia. */
 	inputs: string[];
 	sources: { target?: Target; chosen: Record<string, number> }[];
+	/** Pisos da vizinhança, o que o clique na grade faz e se ela está ampliada. */
+	floor: { tiles: Set<string>; mode: string; large: boolean };
 	delay: { mode: number; values: [number, number] };
 	checks: boolean[];
 	activePicks: 1 | 2;
@@ -121,6 +124,16 @@ const DELAY_MODES = [
 const INTEGER = /^\d+$/;
 const SIGNED_INTEGER = /^-?\d+$/;
 const DECIMAL = /^(\d+[.,]?|\d*[.,]\d{1,2})$/;
+
+/** Metade da grade de vizinhança, sem contar o piso do meio: normal, ampliada e a parte em azul no começo. */
+const SMALL_RADIUS = 5;
+const LARGE_RADIUS = 10;
+const INITIAL_RADIUS = 2;
+const LARGE_WIDTH = 405;
+const square = (radius: number): Tile[] => {
+	const side = Array.from({ length: radius * 2 + 1 }, (_, index) => index - radius);
+	return side.flatMap((x) => side.map((y) => ({ x, y })));
+};
 
 const toNumber = (text: string) => Number(text.replace(",", "."));
 /** Valor mostrado para uma quantidade de passos, sem os zeros do final. */
@@ -167,6 +180,7 @@ export class WiredWindow extends HTMLElement {
 		this.addEventListener("change", (event) => this.onChange(event));
 		this.addEventListener("keydown", (event) => this.onKeydown(event));
 		this.addEventListener("pointerover", (event) => this.onHover(event));
+		this.querySelector("[data-floor]")?.addEventListener("pointerdown", (event) => this.startDrawing(event as PointerEvent));
 		this.addEventListener("scroll", (event) => this.onScroll(event), true);
 		document.addEventListener("pointerdown", this.onOutside);
 		document.addEventListener("wired-theme", this.markTheme);
@@ -209,6 +223,7 @@ export class WiredWindow extends HTMLElement {
 			captures: Array.from({ length: config.captures }, () => undefined),
 			inputs: [""],
 			sources: config.sources.map(({ target }) => ({ target, chosen: {} })),
+			floor: { tiles: new Set(square(INITIAL_RADIUS).map(keyOf)), mode: "add", large: false },
 			delay: { mode: 0, values: [0, 0] },
 			checks: this.all<HTMLInputElement>("[data-check]").map(({ defaultChecked }) => defaultChecked),
 			activePicks: 1,
@@ -278,6 +293,7 @@ export class WiredWindow extends HTMLElement {
 		});
 		this.all("[data-reference]").forEach((field, index) => this.renderReference(field, index, syncInputs));
 		this.renderInputs();
+		this.renderFloor();
 		this.renderDelay(syncInputs);
 	}
 
@@ -324,7 +340,11 @@ export class WiredWindow extends HTMLElement {
 	// ── Campos que dependem de outros ──────────────────────────────
 
 	/** O que está escolhido em um campo com `data-id`, no formato das condições. */
-	private chosenIn(id: string) {
+	private chosenIn(id: string): string {
+		if (id.endsWith(".created")) {
+			const path = this.state.variables[this.state.target];
+			return !path ? "" : originOf(path) === "user_created" ? "on" : "off";
+		}
 		const { state, config } = this;
 		const field = this.one(`[data-id="${id}"]`);
 		const position = (selector: string) => this.all(selector).indexOf(field);
@@ -515,6 +535,8 @@ export class WiredWindow extends HTMLElement {
 		else if (button.matches(".ww-search-clear")) this.clearSearch(button);
 		else if (button.closest("[data-tree]")) this.chooseInput(button);
 		else if (button.matches(".ww-variable")) this.chooseVariable(button);
+		else if (dataset.floorMode) this.chooseFloorMode(dataset.floorMode);
+		else if ("floorSize" in dataset) this.toggleFloorSize();
 		else if ("inputAdd" in dataset) this.addInput();
 		else if ("inputRemove" in dataset) this.removeInput(button);
 		else if (button.matches("[data-show-advanced]")) this.showAdvancedOptions(button);
@@ -882,6 +904,7 @@ export class WiredWindow extends HTMLElement {
 		if (value < min || value > max) return this.setInputError(input, this.betweenText(min, max));
 		this.state.numbers[index] = value;
 		this.setInputError(input, "");
+		this.renderFloor();
 	}
 
 	private setInputError(input: HTMLInputElement, text: string) {
@@ -1169,6 +1192,100 @@ export class WiredWindow extends HTMLElement {
 		this.select(picker, match?.path);
 		this.render(true);
 		return true;
+	}
+
+	// ── Grade de vizinhança ────────────────────────────────────────
+
+	/** Os campos x e y, na ordem em que aparecem entre os números da janela. */
+	private rootFields() {
+		return this.all<HTMLInputElement>("[data-section='floor'] [data-number]");
+	}
+
+	private renderFloor() {
+		const canvas = this.querySelector<HTMLCanvasElement>("[data-floor]");
+		if (!canvas) return;
+		const { tiles, mode, large } = this.state.floor;
+		const numbers = this.all("[data-number]");
+		const [x, y] = this.rootFields().map((field) => this.state.numbers[numbers.indexOf(field)]);
+		drawFloor(canvas, large ? LARGE_RADIUS : SMALL_RADIUS, tiles, { x, y });
+
+		for (const button of this.all("[data-floor-mode]")) {
+			const checked = button.dataset.floorMode === mode;
+			button.setAttribute("aria-checked", String(checked));
+			button.tabIndex = checked ? 0 : -1;
+		}
+		// Com pisos fora da grade normal, o jogo não deixa recolher.
+		const outside = square(LARGE_RADIUS).some((tile) => Math.max(Math.abs(tile.x), Math.abs(tile.y)) > SMALL_RADIUS && tiles.has(keyOf(tile)));
+		const size = this.one<HTMLButtonElement>("[data-floor-size]");
+		const label = large ? "Recolher a grade" : "Ampliar a grade";
+		size.disabled = outside;
+		size.setAttribute("aria-pressed", String(large));
+		size.setAttribute("aria-label", label);
+		size.title = label;
+		this.one(".ww-icon", size).className = `ww-icon ww-icon--${large ? "floor-reduce" : "message-editor"}`;
+		this.style.width = large ? `${LARGE_WIDTH}px` : "";
+	}
+
+	private chooseFloorMode(mode: string) {
+		this.state.floor.mode = mode;
+		this.renderFloor();
+	}
+
+	private toggleFloorSize() {
+		this.state.floor.large = !this.state.floor.large;
+		this.renderFloor();
+	}
+
+	/** Desenha enquanto o ponteiro arrasta. Com Shift, marca um retângulo. */
+	private startDrawing(event: PointerEvent) {
+		const canvas = event.currentTarget as HTMLCanvasElement;
+		const { floor } = this.state;
+		const radius = floor.large ? LARGE_RADIUS : SMALL_RADIUS;
+		const before = new Set(floor.tiles);
+		const start = tileAt(canvas, radius, event);
+		const rectangle = event.shiftKey && floor.mode !== "root";
+		let last = start;
+
+		const draw = (tile: Tile) => {
+			if (Math.max(Math.abs(tile.x), Math.abs(tile.y)) > radius) return;
+			if (floor.mode === "add") floor.tiles.add(keyOf(tile));
+			else if (floor.mode === "remove") floor.tiles.delete(keyOf(tile));
+			else this.setRoot(tile);
+		};
+		const move = (moved: PointerEvent) => {
+			const tile = tileAt(canvas, radius, moved);
+			if (tile.x === last.x && tile.y === last.y) return;
+			if (rectangle) {
+				floor.tiles = new Set(before);
+				for (let x = Math.min(start.x, tile.x); x <= Math.max(start.x, tile.x); x++) {
+					for (let y = Math.min(start.y, tile.y); y <= Math.max(start.y, tile.y); y++) draw({ x, y });
+				}
+			} else tilesBetween(last, tile).forEach(draw);
+			last = tile;
+			this.renderFloor();
+		};
+		const stop = () => {
+			canvas.removeEventListener("pointermove", move);
+			canvas.removeEventListener("pointerup", stop);
+			canvas.removeEventListener("pointercancel", stop);
+		};
+		event.preventDefault();
+		canvas.setPointerCapture(event.pointerId);
+		canvas.addEventListener("pointermove", move);
+		canvas.addEventListener("pointerup", stop);
+		canvas.addEventListener("pointercancel", stop);
+		draw(start);
+		this.renderFloor();
+	}
+
+	private setRoot({ x, y }: Tile) {
+		const numbers = this.all("[data-number]");
+		this.rootFields().forEach((field, index) => {
+			const value = index ? y : x;
+			this.state.numbers[numbers.indexOf(field)] = value;
+			field.value = String(value);
+			this.setInputError(field, "");
+		});
 	}
 
 	// ── Entradas de interface ──────────────────────────────────────

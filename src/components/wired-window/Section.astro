@@ -4,11 +4,13 @@
 import { conditions, type SectionView } from "@utils/wiredWindowConfig";
 import AdvancedSection from "./AdvancedSection.astro";
 import AmountSection from "./AmountSection.astro";
+import AreaSection from "./AreaSection.astro";
 import AvatarSection from "./AvatarSection.astro";
 import CaptureSection from "./CaptureSection.astro";
 import ChecksSection from "./ChecksSection.astro";
 import ChoiceSection from "./ChoiceSection.astro";
 import DelaySection from "./DelaySection.astro";
+import FloorSection from "./FloorSection.astro";
 import GroupSection from "./GroupSection.astro";
 import InfoSection from "./InfoSection.astro";
 import InputsSection from "./InputsSection.astro";
@@ -49,6 +51,8 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	row: RowSection,
 	capture: CaptureSection,
 	inputs: InputsSection,
+	area: AreaSection,
+	floor: FloorSection,
 };
 
 const { section } = Astro.props;
