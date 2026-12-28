@@ -20,10 +20,10 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import { Steps, TabItem, Tabs } from "@astrojs/starlight/components";
-import JanelaDoWired from "@assets/wf_trg_ui_closed/01-janela-do-wired.png";
 import ExemploNomeDaInterface from "@assets/wf_trg_ui_closed/03-exemplo-nome-da-interface.mp4";
 import ExemploNomeDaInterfaceDescriptionsUrl from "@assets/wf_trg_ui_closed/03-exemplo-nome-da-interface-descriptions.vtt?url";
 import ExemploNomeDaInterfaceDescriptionsRaw from "@assets/wf_trg_ui_closed/03-exemplo-nome-da-interface-descriptions.vtt?raw";
@@ -39,11 +39,7 @@ Clique duas vezes no ativador para abrir a janela de configuração. Na seção 
 - Com **Use mobis escolhidos**, clique nos mobis de interface enquanto a janela de configuração estiver aberta. Você pode selecionar até **20** interfaces.
 - Com **Usar mobis do seletor**, o ativador considera os mobis encontrados por um [Seletor de mobis](/referencia/seletores/visao-geral/) da pilha.
 
-<img
-  src={JanelaDoWired.src}
-  alt="Configuração do Ativador Interface Fechada com as opções Use mobis escolhidos e Usar mobis do seletor lado a lado."
-  style={{ width: "400px", maxWidth: "100%" }}
-/>
+<WiredWindow label="Janela de configuração do Ativador Interface Fechada, com a seleção de até 20 interfaces Wired em Use mobis escolhidos." />
 
 Se você selecionar um mobi que não seja uma Interface Wired e clicar em **Pronto**, aparecerá o aviso **“Selecione os mobis de interface”**. Retire esse mobi da seleção para conseguir salvar a configuração.
 

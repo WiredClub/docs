@@ -1,0 +1,20 @@
+---
+// Menu ☰. No jogo ele tem as ações da janela; aqui, serve só para escolher o tema.
+import { WIRED_THEMES } from "../../data/wiredThemes";
+
+const label = "Tema da janela";
+---
+
+<div class="ww-header-menu" data-popup-root>
+	<button type="button" class="ww-button" data-open="theme" aria-haspopup="listbox" aria-expanded="false" aria-label={label} title={label}>
+		<i class="ww-icon ww-icon--menu"></i>
+	</button>
+	<div class="ww-popup ww-options ww-popup--theme" data-popup="theme" role="listbox" aria-label={label} hidden>
+		<div class="ww-theme-title" aria-hidden="true">{label}</div>
+		{WIRED_THEMES.map(({ id, name }) => (
+			<button type="button" role="option" class="ww-option ww-theme-option" data-theme-option={id} aria-selected="false" lang="en">
+				<i class="ww-swatch" data-wired-theme={id}></i>{name}
+			</button>
+		))}
+	</div>
+</div>

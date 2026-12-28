@@ -2,28 +2,40 @@
 // Opções de escolha única: textos oficiais, desenhos ou os dois juntos.
 import { t } from "@utils/wiredTexts";
 import type { ChoiceGroup } from "../../data/wiredWindows";
+import OptionField from "./OptionField.astro";
 
 type Props = ChoiceGroup & { id?: string; label: string };
 
-const { id, options, initial = 0, columns, label } = Astro.props;
-const choices = options.map((option) => (typeof option === "string" ? { key: option } : { note: undefined, ...option }));
+const { id, options, initial = 0, columns, label: groupLabel } = Astro.props;
+const choices = options.map((option) => {
+	if (typeof option === "string") return { text: t(option) };
+	const { icon, label, note, wide, field, beside }: Partial<Record<string, any>> = option;
+	const text: string | undefined = "text" in option ? option.text : option.key && t(option.key);
+	return { text, icon, label, note, wide, field, beside };
+});
 ---
 
-<div class:list={["ww-choices", columns && `ww-choices--columns-${columns}`]} role="radiogroup" aria-label={label} data-choices={initial} data-id={id}>
-	{choices.map(({ key, icon, label, note }, index) => (
+<div class:list={["ww-choices", columns && `ww-choices--columns-${columns}`]} role="radiogroup" aria-label={groupLabel} data-choices={initial} data-id={id}>
+	{choices.map(({ text, icon, label, note, wide, field, beside }, index) => beside ? (
+		<div class="ww-option-row">
+			<button type="button" role="radio" class="ww-choice" data-choice={index} aria-checked={String(index === initial)}>{text}</button>
+			<OptionField field={field} label={text!} active={index === initial} />
+		</div>
+	) : (
 		<>
 			<button
 				type="button"
 				role="radio"
-				class:list={["ww-choice", { "ww-choice--icon": icon }]}
+				class:list={["ww-choice", { "ww-choice--icon": icon, "ww-choice--wide": wide }]}
 				data-choice={index}
 				aria-checked={String(index === initial)}
 				aria-label={label}
 			>
 				{icon && <i class={`ww-icon ww-icon--${icon}`}></i>}
-				{key && t(key)}
+				{text}
 			</button>
 			{note && <div class="ww-note">{t(note)}</div>}
+			{field && <OptionField field={field} label={text!} active={index === initial} />}
 		</>
 	))}
 </div>

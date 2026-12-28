@@ -5,11 +5,13 @@ import { conditions, type SectionView } from "@utils/wiredWindowConfig";
 import AdvancedSection from "./AdvancedSection.astro";
 import AmountSection from "./AmountSection.astro";
 import AvatarSection from "./AvatarSection.astro";
+import CaptureSection from "./CaptureSection.astro";
 import ChecksSection from "./ChecksSection.astro";
 import ChoiceSection from "./ChoiceSection.astro";
 import DelaySection from "./DelaySection.astro";
 import GroupSection from "./GroupSection.astro";
 import InfoSection from "./InfoSection.astro";
+import InputsSection from "./InputsSection.astro";
 import NumbersSection from "./NumbersSection.astro";
 import PaletteSection from "./PaletteSection.astro";
 import PicksSection from "./PicksSection.astro";
@@ -25,7 +27,7 @@ interface Props {
 	section: SectionView;
 }
 
-/** Componente que desenha cada tipo de seção de `src/data/wiredWindows.ts`. */
+/** Componente que desenha cada tipo de seção de `src/data/wired-windows/types.ts`. */
 const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	variable: VariableSection,
 	select: SelectSection,
@@ -45,6 +47,8 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	advanced: AdvancedSection,
 	group: GroupSection,
 	row: RowSection,
+	capture: CaptureSection,
+	inputs: InputsSection,
 };
 
 const { section } = Astro.props;

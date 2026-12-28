@@ -47,6 +47,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import { Aside } from '@astrojs/starlight/components';
 
 
@@ -68,7 +69,7 @@ Esse wired pode ativar uma pilha a cada 50 milissegundos no mínimo! Dependendo 
 O que difere ele dos wireds [Repetir Efeito](/referencia/ativadores/wf_trg_periodically) e [Duração periódica](/referencia/ativadores/wf_trg_period_long) é que na sua configuração de tempo é usado milissegundos.
 </Aside>
 
-![Janela de configuração do Ativador Repetir Efeito (curto), com a barra Configurar intervalo em 200 milissegundos.](@assets/wf_trg_period_short/01-janela-do-wired.png)
+<WiredWindow label="Janela de configuração do Ativador Repetir Efeito (curto), com a barra Configurar intervalo em 200 milissegundos." />
 
 ## Dicas de uso 
 - Sempre que precisar ativar uma pilha repetidamente sem a intervenção de um usuário ou mobi, use esse wired.

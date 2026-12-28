@@ -47,6 +47,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import { Aside } from '@astrojs/starlight/components';
 
 
@@ -86,7 +87,7 @@ Oferece duas opções interessantes:
 - **Ocultar a mensagem do gatilho:** se selecionado, ao falar a mensagem que ativa esse wired, ela ficará oculta para todos os usuários do quarto, desmarcar faz com que apareça para todos. Por padrão, ao colocar este Wired no quarto, essa opção já vem marcada.
 - **Somente o proprietário da sala pode acionar:** como diz o nome, se selecionado somente o dono do quarto poderá ativar, desmarcar faz com que todos acionem
 
-![Janela de configuração do Ativador Habbo diz algo, com o campo O que é dito vazio, o tipo Contém palavra-chave selecionado e a opção Ocultar a mensagem do gatilho marcada.](@assets/wf_trg_says_something/01-janela-do-wired.png)
+<WiredWindow label="Janela de configuração do Ativador Habbo diz algo, com o campo O que é dito vazio, o tipo Contém palavra-chave selecionado e a opção Ocultar a mensagem do gatilho marcada." />
 
 ## Dicas de uso
 - Esse wired também detecta mensagens de gatilho que vieram de pets ou bots, pois são considerados usuários, considere combinar com a [Condição: Ativador Coincide](/referencia/condicoes/wf_cnd_triggerer_match)

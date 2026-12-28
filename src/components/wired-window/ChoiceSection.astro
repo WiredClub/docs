@@ -6,10 +6,10 @@ import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"choice">;
 
-const { id, title, options, initial, columns, folded } = Astro.props;
+const { id, title, options, initial, columns, folded, shaded } = Astro.props;
 ---
 
-<div class="ww-section ww-section--choice" data-section="choice">
+<div class:list={["ww-section ww-section--choice", { "ww-section--shaded": shaded }]} data-section="choice">
 	<strong class="ww-label">{t(title)}</strong>
 	{folded !== undefined && <FoldButton label={t(title)} folded={folded} />}
 	<div data-fold hidden={folded}>

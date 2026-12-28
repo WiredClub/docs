@@ -1,0 +1,586 @@
+/* Cores das janelas de Wired em cada tema do jogo. O tema escolhido fica em
+   `data-wired-theme`, no <html>. A amostra de cada tema no menu usa o mesmo atributo. */
+:root,
+[data-wired-theme="light"] {
+	--ww-body: #e2e2e2;
+	--ww-foot: #d3d3d3;
+	--ww-base: #ccc;
+	--ww-frame: transparent;
+	--ww-header: url("../../assets/wired-window/header.png");
+
+	--ww-ink: #000;
+	--ww-text: #222;
+	--ww-soft: #5a5a5a;
+	--ww-name: #5a5a5a;
+	--ww-split: #aaa;
+	--ww-split-light: #f6f6f6;
+
+	--ww-field: #fff;
+	--ww-field-top: #f1f1f1;
+	--ww-field-ink: #5a5a5a;
+	--ww-placeholder: #8f8f8f;
+	--ww-muted: #6f6f6f;
+	--ww-border: #808080;
+	--ww-etch: #f6f6f6;
+
+	--ww-button: linear-gradient(#fff 0 4px, #e6e6e6 4px 9px, #d9d9d9 9px);
+	--ww-button-hover: #fff;
+	--ww-button-off: #e0e0e0;
+	--ww-button-border: #919191;
+	--ww-button-etch: #fff;
+
+	--ww-check: #fff;
+	--ww-check-mark: #222;
+	--ww-radio: #fff;
+	--ww-radio-border: #585858 #747474 #808080 #626262;
+	--ww-radio-shade: #b5b5b5;
+	--ww-radio-dot: #000;
+	--ww-radio-shine: #535353;
+
+	--ww-track: #808080;
+	--ww-track-faint: #a5a5a5;
+	--ww-track-fill: #f1f1f1;
+	--ww-thumb-light: #f5f5f5;
+	--ww-thumb-dark: #d9d9d9;
+	--ww-thumb-border: #808080;
+
+	--ww-popup: #fff;
+	--ww-popup-line: #ccc;
+	--ww-option-active: #dcdcdc;
+	--ww-tab: #f5f5f5;
+	--ww-tab-hover: #ececec;
+	--ww-tab-active: #dcdcdc;
+	--ww-row-odd: #efefef;
+	--ww-row-even: #fafafa;
+	--ww-row-active: #dfdfdf;
+	--ww-row-ink: #444;
+	--ww-blocked: #9c9c9c;
+	--ww-faint: #8a8a8a;
+	--ww-scroll: #443b3c;
+
+	--ww-warning: #b45f06;
+	--ww-invalid: #ffc4c4;
+	--ww-icons: none;
+	--ww-icons-active: brightness(0.55);
+	--ww-target-icon: brightness(0.7);
+}
+
+[data-wired-theme="dark"] {
+	--ww-body: #323232;
+	--ww-foot: #2e2e2e;
+	--ww-base: #1c1c1c;
+	--ww-frame: #050505;
+	--ww-header: url("../../assets/wired-window/themes/dark.png?no-inline");
+
+	--ww-ink: #f2f2f2;
+	--ww-text: #f2f2f2;
+	--ww-soft: #c8c8c8;
+	--ww-name: #b6b6b6;
+	--ww-split: #080808;
+	--ww-split-light: #505050;
+
+	--ww-field: #242424;
+	--ww-field-top: #1b1b1b;
+	--ww-field-ink: #f2f2f2;
+	--ww-placeholder: #bebebe;
+	--ww-muted: #bebebe;
+	--ww-border: #050505;
+	--ww-etch: #505050;
+
+	--ww-button: linear-gradient(#505050 0 3px, #333 3px 10px, #252525 10px);
+	--ww-button-hover: #333;
+	--ww-button-off: #252525;
+	--ww-button-border: #050505;
+	--ww-button-etch: #505050;
+
+	--ww-check: #343434;
+	--ww-check-mark: #f2f2f2;
+	--ww-radio: #333;
+	--ww-radio-border: #050505;
+	--ww-radio-shade: #1c1c1c;
+	--ww-radio-dot: #fff;
+	--ww-radio-shine: #fff;
+
+	--ww-track: #969696;
+	--ww-track-faint: #969696;
+	--ww-track-fill: #464646;
+	--ww-thumb-light: #d2d2d2;
+	--ww-thumb-dark: #a3a3a3;
+	--ww-thumb-border: #080808;
+
+	--ww-popup: #242424;
+	--ww-popup-line: #505050;
+	--ww-option-active: #16555b;
+	--ww-tab: #303030;
+	--ww-tab-hover: #414141;
+	--ww-tab-active: #16555b;
+	--ww-row-odd: #2d2d2d;
+	--ww-row-even: #242424;
+	--ww-row-active: #16555b;
+	--ww-row-ink: #f2f2f2;
+	--ww-blocked: #818181;
+	--ww-faint: #818181;
+	--ww-scroll: #bebebe;
+
+	--ww-warning: #ffbd70;
+	--ww-invalid: #86343d;
+	--ww-icons: invert(1) brightness(1.5);
+	--ww-icons-active: invert(1) brightness(1.5) brightness(1.25);
+	--ww-target-icon: invert(1) brightness(1.5);
+}
+
+[data-wired-theme="midnight"],
+[data-wired-theme="holidays"] {
+	--ww-body: #223449;
+	--ww-foot: #1f3044;
+	--ww-base: #122132;
+	--ww-frame: #060d17;
+	--ww-header: url("../../assets/wired-window/themes/midnight.png?no-inline");
+
+	--ww-ink: #f0f6ff;
+	--ww-text: #f0f6ff;
+	--ww-soft: #c6ceda;
+	--ww-name: #a4acb7;
+	--ww-split: #09121d;
+	--ww-split-light: #485565;
+
+	--ww-field: #162537;
+	--ww-field-top: #111e2d;
+	--ww-field-ink: #f0f6ff;
+	--ww-placeholder: #bac2cd;
+	--ww-muted: #bac2cd;
+	--ww-border: #060d17;
+	--ww-etch: #485565;
+
+	--ww-button: linear-gradient(#54697e 0 3px, #304860 3px 10px, #213346 10px);
+	--ww-button-hover: #304860;
+	--ww-button-off: #213346;
+	--ww-button-border: #060d17;
+	--ww-button-etch: #485565;
+
+	--ww-check: #24364b;
+	--ww-check-mark: #f0f6ff;
+	--ww-radio: #23354a;
+	--ww-radio-border: #060d17;
+	--ww-radio-shade: #122132;
+	--ww-radio-dot: #f0f6ff;
+	--ww-radio-shine: #f0f6ff;
+
+	--ww-track: #919dab;
+	--ww-track-faint: #919dab;
+	--ww-track-fill: #38495d;
+	--ww-thumb-light: #d1d8e3;
+	--ww-thumb-dark: #9faab7;
+	--ww-thumb-border: #09121d;
+
+	--ww-popup: #162537;
+	--ww-popup-line: #485565;
+	--ww-option-active: #176273;
+	--ww-tab: #304860;
+	--ww-tab-hover: #354557;
+	--ww-tab-active: #176273;
+	--ww-row-odd: #1e2f43;
+	--ww-row-even: #162537;
+	--ww-row-active: #176273;
+	--ww-row-ink: #f0f6ff;
+	--ww-blocked: #788391;
+	--ww-faint: #788391;
+	--ww-scroll: #bac2cd;
+
+	--ww-warning: #ffbd70;
+	--ww-invalid: #86343d;
+	--ww-icons: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52);
+	--ww-icons-active: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52) brightness(1.25);
+	--ww-target-icon: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52);
+}
+
+[data-wired-theme="twilight"] {
+	--ww-body: #48385f;
+	--ww-foot: #433459;
+	--ww-base: #31253f;
+	--ww-frame: #160f23;
+	--ww-header: url("../../assets/wired-window/themes/twilight.png?no-inline");
+
+	--ww-ink: #fff5ff;
+	--ww-text: #fff5ff;
+	--ww-soft: #dacfde;
+	--ww-name: #b7acbd;
+	--ww-split: #1c142a;
+	--ww-split-light: #60546d;
+
+	--ww-field: #302441;
+	--ww-field-top: #281e38;
+	--ww-field-ink: #fff5ff;
+	--ww-placeholder: #cbc1d0;
+	--ww-muted: #cbc1d0;
+	--ww-border: #160f23;
+	--ww-etch: #60546d;
+
+	--ww-button: linear-gradient(#7e6b94 0 3px, #604b7b 3px 10px, #45355b 10px);
+	--ww-button-hover: #604b7b;
+	--ww-button-off: #45355b;
+	--ww-button-border: #160f23;
+	--ww-button-etch: #60546d;
+
+	--ww-check: #4a3a61;
+	--ww-check-mark: #fff5ff;
+	--ww-radio: #493960;
+	--ww-radio-border: #160f23;
+	--ww-radio-shade: #31253f;
+	--ww-radio-dot: #fff5ff;
+	--ww-radio-shine: #fff5ff;
+
+	--ww-track: #ab9eb5;
+	--ww-track-faint: #ab9eb5;
+	--ww-track-fill: #5c4c70;
+	--ww-thumb-light: #e3d8e7;
+	--ww-thumb-dark: #b7abc0;
+	--ww-thumb-border: #1c142a;
+
+	--ww-popup: #302441;
+	--ww-popup-line: #60546d;
+	--ww-option-active: #765295;
+	--ww-tab: #604b7b;
+	--ww-tab-hover: #544666;
+	--ww-tab-active: #765295;
+	--ww-row-odd: #403255;
+	--ww-row-even: #302441;
+	--ww-row-active: #765295;
+	--ww-row-ink: #fff5ff;
+	--ww-blocked: #8d8296;
+	--ww-faint: #8d8296;
+	--ww-scroll: #cbc1d0;
+
+	--ww-warning: #ffbd70;
+	--ww-invalid: #86343d;
+	--ww-icons: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56);
+	--ww-icons-active: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56) brightness(1.25);
+	--ww-target-icon: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56);
+}
+
+[data-wired-theme="forest"] {
+	--ww-body: #234439;
+	--ww-foot: #203f35;
+	--ww-base: #132d25;
+	--ww-frame: #061710;
+	--ww-header: url("../../assets/wired-window/themes/forest.png?no-inline");
+
+	--ww-ink: #f0fff2;
+	--ww-text: #f0fff2;
+	--ww-soft: #c6d9cc;
+	--ww-name: #a3b6ac;
+	--ww-split: #091c15;
+	--ww-split-light: #465e56;
+
+	--ww-field: #132e27;
+	--ww-field-top: #0f2720;
+	--ww-field-ink: #f0fff2;
+	--ww-placeholder: #b9cbbf;
+	--ww-muted: #b9cbbf;
+	--ww-border: #061710;
+	--ww-etch: #465e56;
+
+	--ww-button: linear-gradient(#577a69 0 3px, #335b49 3px 10px, #234334 10px);
+	--ww-button-hover: #335b49;
+	--ww-button-off: #234334;
+	--ww-button-border: #061710;
+	--ww-button-etch: #465e56;
+
+	--ww-check: #25463b;
+	--ww-check-mark: #f0fff2;
+	--ww-radio: #24453a;
+	--ww-radio-border: #061710;
+	--ww-radio-shade: #132d25;
+	--ww-radio-dot: #f0fff2;
+	--ww-radio-shine: #f0fff2;
+
+	--ww-track: #92a99d;
+	--ww-track-faint: #92a99d;
+	--ww-track-fill: #39584d;
+	--ww-thumb-light: #d1e2d6;
+	--ww-thumb-dark: #9fb5a9;
+	--ww-thumb-border: #091c15;
+
+	--ww-popup: #132e27;
+	--ww-popup-line: #465e56;
+	--ww-option-active: #226b53;
+	--ww-tab: #335b49;
+	--ww-tab-hover: #345147;
+	--ww-tab-active: #226b53;
+	--ww-row-odd: #1e3d33;
+	--ww-row-even: #132e27;
+	--ww-row-active: #226b53;
+	--ww-row-ink: #f0fff2;
+	--ww-blocked: #768c82;
+	--ww-faint: #768c82;
+	--ww-scroll: #b9cbbf;
+
+	--ww-warning: #ffbd70;
+	--ww-invalid: #86343d;
+	--ww-icons: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52);
+	--ww-icons-active: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52) brightness(1.25);
+	--ww-target-icon: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52);
+}
+
+[data-wired-theme="rose"] {
+	--ww-body: #ffedf4;
+	--ww-foot: #fde3ee;
+	--ww-base: #fcdeeb;
+	--ww-frame: #7d495f;
+	--ww-header: url("../../assets/wired-window/themes/rose.png?no-inline");
+
+	--ww-ink: #231d20;
+	--ww-text: #231d20;
+	--ww-soft: #50464b;
+	--ww-name: #594c52;
+	--ww-split: #c898ab;
+	--ww-split-light: #feeaf2;
+
+	--ww-field: #fffdfe;
+	--ww-field-top: #fef6f9;
+	--ww-field-ink: #231d20;
+	--ww-placeholder: #75656d;
+	--ww-muted: #75656d;
+	--ww-border: #c595a7;
+	--ww-etch: #feeaf2;
+
+	--ww-button: linear-gradient(#fffdfe 0 3px, #ffd9e7 3px 10px, #edc5d4 10px);
+	--ww-button-hover: #ffd9e7;
+	--ww-button-off: #edc5d4;
+	--ww-button-border: #ad7e91;
+	--ww-button-etch: #feeaf2;
+
+	--ww-check: #fffdfe;
+	--ww-check-mark: #522c40;
+	--ww-radio: #fffdfe;
+	--ww-radio-border: #936176;
+	--ww-radio-shade: #f0cedc;
+	--ww-radio-dot: #8f5c72;
+	--ww-radio-shine: #8f5c71;
+
+	--ww-track: #c090a2;
+	--ww-track-faint: #c090a2;
+	--ww-track-fill: #f2dae4;
+	--ww-thumb-light: #ffedf4;
+	--ww-thumb-dark: #fee7f0;
+	--ww-thumb-border: #bc8b9f;
+
+	--ww-popup: #fffdfe;
+	--ww-popup-line: #c898ab;
+	--ww-option-active: #f8b8d2;
+	--ww-tab: #fffafc;
+	--ww-tab-hover: #fef2f7;
+	--ww-tab-active: #f8b8d2;
+	--ww-row-odd: #fef2f7;
+	--ww-row-even: #fffafc;
+	--ww-row-active: #f8b8d2;
+	--ww-row-ink: #30282c;
+	--ww-blocked: #a29da0;
+	--ww-faint: #a29da0;
+	--ww-scroll: #594c52;
+
+	--ww-warning: #b45f06;
+	--ww-invalid: #ffc6c9;
+	--ww-icons: sepia(0.3) hue-rotate(300deg) saturate(2.7) brightness(1.06);
+	--ww-icons-active: sepia(0.3) hue-rotate(300deg) saturate(2.7) brightness(1.06) brightness(0.7);
+	--ww-target-icon: brightness(0.7);
+}
+
+[data-wired-theme="frost"] {
+	--ww-body: #eff9ff;
+	--ww-foot: #e5f1fa;
+	--ww-base: #dfedf7;
+	--ww-frame: #47677d;
+	--ww-header: url("../../assets/wired-window/themes/frost.png?no-inline");
+
+	--ww-ink: #192127;
+	--ww-text: #192127;
+	--ww-soft: #414b52;
+	--ww-name: #45525c;
+	--ww-split: #97b3c3;
+	--ww-split-light: #ecf7fd;
+
+	--ww-field: #fff;
+	--ww-field-top: #f7fbfd;
+	--ww-field-ink: #192127;
+	--ww-placeholder: #606d77;
+	--ww-muted: #606d77;
+	--ww-border: #93afbf;
+	--ww-etch: #ecf7fd;
+
+	--ww-button: linear-gradient(#fff 0 3px, #d8ecf7 3px 10px, #c4d9e6 10px);
+	--ww-button-hover: #d8ecf7;
+	--ww-button-off: #c4d9e6;
+	--ww-button-border: #7d98aa;
+	--ww-button-etch: #ecf7fd;
+
+	--ww-check: #fff;
+	--ww-check-mark: #273e54;
+	--ww-radio: #fff;
+	--ww-radio-border: #5f7e92;
+	--ww-radio-shade: #cedfeb;
+	--ww-radio-dot: #5b7a8e;
+	--ww-radio-shine: #5a798d;
+
+	--ww-track: #8eaabb;
+	--ww-track-faint: #8eaabb;
+	--ww-track-fill: #dce9f1;
+	--ww-thumb-light: #eff9ff;
+	--ww-thumb-dark: #e9f4fc;
+	--ww-thumb-border: #8aa7b7;
+
+	--ww-popup: #fff;
+	--ww-popup-line: #97b3c3;
+	--ww-option-active: #b5e3f7;
+	--ww-tab: #fbfdfe;
+	--ww-tab-hover: #f4f9fc;
+	--ww-tab-active: #b5e3f7;
+	--ww-row-odd: #f4f9fc;
+	--ww-row-even: #fbfdfe;
+	--ww-row-active: #b5e3f7;
+	--ww-row-ink: #253039;
+	--ww-blocked: #9da2a6;
+	--ww-faint: #9da2a6;
+	--ww-scroll: #45525c;
+
+	--ww-warning: #b45f06;
+	--ww-invalid: #ffc6c9;
+	--ww-icons: sepia(0.5) hue-rotate(170deg) saturate(1.8);
+	--ww-icons-active: sepia(0.5) hue-rotate(170deg) saturate(1.8) brightness(0.7);
+	--ww-target-icon: brightness(0.7);
+}
+
+[data-wired-theme="crimson"] {
+	--ww-body: #70232c;
+	--ww-foot: #682029;
+	--ww-base: #47141b;
+	--ww-frame: #1f070b;
+	--ww-header: url("../../assets/wired-window/themes/crimson.png?no-inline");
+
+	--ww-ink: #fff2ec;
+	--ww-text: #fff2ec;
+	--ww-soft: #e2c8c5;
+	--ww-name: #bea4a3;
+	--ww-split: #290a0f;
+	--ww-split-light: #67474b;
+
+	--ww-field: #39141b;
+	--ww-field-top: #311016;
+	--ww-field-ink: #fff2ec;
+	--ww-placeholder: #cebab8;
+	--ww-muted: #cebab8;
+	--ww-border: #1f070b;
+	--ww-etch: #67474b;
+
+	--ww-button: linear-gradient(#ac5961 0 3px, #983541 3px 10px, #6c242e 10px);
+	--ww-button-hover: #983541;
+	--ww-button-off: #6c242e;
+	--ww-button-border: #1f070b;
+	--ww-button-etch: #67474b;
+
+	--ww-check: #72252e;
+	--ww-check-mark: #fff2ec;
+	--ww-radio: #71242d;
+	--ww-radio-border: #1f070b;
+	--ww-radio-shade: #47141b;
+	--ww-radio-dot: #fff2ec;
+	--ww-radio-shine: #fff2ec;
+
+	--ww-track: #bd9394;
+	--ww-track-faint: #bd9394;
+	--ww-track-fill: #7f3941;
+	--ww-thumb-light: #e9d2cf;
+	--ww-thumb-dark: #c7a1a1;
+	--ww-thumb-border: #290a0f;
+
+	--ww-popup: #39141b;
+	--ww-popup-line: #67474b;
+	--ww-option-active: #b52236;
+	--ww-tab: #983541;
+	--ww-tab-hover: #6b353c;
+	--ww-tab-active: #b52236;
+	--ww-row-odd: #5e1e27;
+	--ww-row-even: #39141b;
+	--ww-row-active: #b52236;
+	--ww-row-ink: #fff2ec;
+	--ww-blocked: #927879;
+	--ww-faint: #927879;
+	--ww-scroll: #cebab8;
+
+	--ww-warning: #ffbd70;
+	--ww-invalid: #86343d;
+	--ww-icons: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42);
+	--ww-icons-active: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42) brightness(1.25);
+	--ww-target-icon: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42);
+}
+
+/* Festas: a paleta do Midnight, com o cabeçalho que o jogo usa de 26 de dezembro a 6 de janeiro. */
+[data-wired-theme="holidays"] {
+	--ww-kind: #ffdb91;
+	--ww-name: #c3e7fb;
+}
+
+.ww-swatch[data-wired-theme="holidays"] { background: linear-gradient(#141f45 35%, #7a4a80); }
+
+/* O `z-index` prende a neve e os fogos atrás do título e deixa o menu por cima das seções. */
+[data-wired-theme="holidays"] .ww-header {
+	z-index: 1;
+	background: url("../../assets/wired-window/themes/holidays.png?no-inline") right bottom no-repeat var(--ww-base);
+}
+
+[data-wired-theme="holidays"] .ww-header::before,
+[data-wired-theme="holidays"] .ww-header::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+}
+
+/* Neve, que desce sem parar e balança para os lados. */
+[data-wired-theme="holidays"] .ww-header::before {
+	inset: 0;
+	border-radius: inherit;
+	background: url("../../assets/wired-window/themes/snow.png?no-inline") -8px 0 repeat-y;
+	animation: ww-snow 4s steps(64) infinite, ww-snow-sway 5.3s ease-in-out infinite alternate;
+}
+
+/* Quatro queimas de fogos de 4 segundos, uma a cada 15. Cada linha da imagem tem 16 quadros. */
+[data-wired-theme="holidays"] .ww-header::after {
+	top: 2px;
+	right: 0;
+	width: 96px;
+	height: 64px;
+	background: url("../../assets/wired-window/themes/fireworks.webp?no-inline") 0 64px no-repeat;
+	animation: ww-fireworks 1s steps(16) infinite, ww-fireworks-row 60s step-end infinite;
+}
+
+@keyframes ww-snow { to { background-position-y: 64px; } }
+@keyframes ww-snow-sway { from { background-position-x: -1px; } to { background-position-x: -15px; } }
+@keyframes ww-fireworks { to { background-position-x: -1536px; } }
+
+@keyframes ww-fireworks-row {
+	0% { background-position-y: 0px; }
+	1.667% { background-position-y: -64px; }
+	3.333% { background-position-y: -128px; }
+	5% { background-position-y: -192px; }
+	6.667% { background-position-y: 64px; }
+	25% { background-position-y: -256px; }
+	26.667% { background-position-y: -320px; }
+	28.333% { background-position-y: -384px; }
+	30% { background-position-y: -448px; }
+	31.667% { background-position-y: 64px; }
+	50% { background-position-y: -512px; }
+	51.667% { background-position-y: -576px; }
+	53.333% { background-position-y: -640px; }
+	55% { background-position-y: -704px; }
+	56.667% { background-position-y: 64px; }
+	75% { background-position-y: -768px; }
+	76.667% { background-position-y: -832px; }
+	78.333% { background-position-y: -896px; }
+	80% { background-position-y: -960px; }
+	81.667% { background-position-y: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-wired-theme="holidays"] .ww-header::before,
+	[data-wired-theme="holidays"] .ww-header::after { animation: none; }
+}

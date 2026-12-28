@@ -45,6 +45,7 @@ infobox:
 
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import wiredTimerNoWiredCreatorTools from "@assets/wf_trg_at_given_time/1-wired_timer-no-wired-creator-tools.mp4";
@@ -77,7 +78,7 @@ Esse tempo corresponde ao valor da variável global interna do jogo chamada **`@
 
 O campo de configuração do Wired No Tempo Escolhido permite definir o tempo em intervalos de 0,5, e esse valor será comparado com o valor atual da variável **`@wired_timer`**.
 
-![Janela de configuração do Ativador Wired No tempo escolhido, com o campo Configurar tempo preenchido com 10](@assets/wf_trg_at_given_time/2-wired-no-tempo-escolhido.png)
+<WiredWindow label="Janela de configuração do Ativador No tempo escolhido, com o campo Configurar tempo em 0.5 e a barra para ajustar o tempo." />
 
 Como a variável aumenta uma unidade a cada 0,5 segundo, basta multiplicar o tempo desejado em segundos por **2** para descobrir qual será o valor da variável naquele momento.
 
