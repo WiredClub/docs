@@ -44,6 +44,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Tem Variável** passa quando a variável selecionada existe.
 
@@ -53,18 +54,18 @@ A **Condição: Tem Variável** passa quando a variável selecionada existe.
 
 Na janela, você escolhe o tipo e a variável verificada, a forma de comparar e a origem da variável. Tudo aparece direto na janela.
 
-![Janela da Condição Tem Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a condição de correspondência em Todas as variáveis correspondem e a origem da variável em Use o usuário acionador.](@assets/wf_cnd_has_var/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Tem Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a condição de correspondência em Todas as variáveis correspondem e a origem da variável em Use o usuário acionador." />
 
 ### Selecione uma variável
 
-Os três ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/) ou [Contexto](/referencia/variaveis/wf_var_context/). Por padrão, o tipo Usuário vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
+Os três ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/) ou [Contexto](/referencia/variaveis/wf_var_context/). **Usuário** vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
 
 ### Condição de correspondência se
 
 - Todas as variáveis correspondem
 - Qualquer uma das variáveis corresponde
 
-Por padrão, a opção **Todas as variáveis correspondem** vem marcada.
+**Todas as variáveis correspondem** vem marcado.
 
 ### Origem da variável
 
@@ -91,9 +92,9 @@ As opções desta seção mudam conforme o tipo de variável escolhido.
 
 A versão negativa desta condição, chamada **NÃO tem Variável**, inverte a lógica: ela passa quando a variável selecionada não existe. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
 
-- Qualquer uma das variáveis NÃO
+- Qualquer uma das variáveis NÃO corresponde
 - Nenhuma das variáveis corresponde
 
-Por padrão, a opção **Qualquer uma das variáveis NÃO** vem marcada.
+**Qualquer uma das variáveis NÃO corresponde** vem marcado.
 
-![Janela da Condição NÃO tem Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a condição de correspondência em Qualquer uma das variáveis NÃO e a origem da variável em Use o usuário acionador.](@assets/wf_cnd_has_var/02-janela-da-versao-negativa.png)
+<WiredWindow negative label="Janela da Condição NÃO tem Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, a condição de correspondência em Qualquer uma das variáveis NÃO corresponde e a origem da variável em Use o usuário acionador." />

@@ -2,10 +2,11 @@
 import { conditions, type ReferenceView } from "@utils/wiredWindowConfig";
 import { t } from "@utils/wiredTexts";
 import ReferenceField from "./ReferenceField.astro";
+import SelectField from "./SelectField.astro";
 
 type Props = ReferenceView;
 
-const { title, ...field } = Astro.props;
+const { title, unit, ...field } = Astro.props;
 const titles = typeof title === "string" ? [{ text: title, shownWhen: undefined }] : title;
 ---
 
@@ -13,5 +14,10 @@ const titles = typeof title === "string" ? [{ text: title, shownWhen: undefined 
 	{titles.map(({ text, shownWhen }, index) => (
 		<strong class="ww-label" data-shown-when={JSON.stringify(conditions(shownWhen))} hidden={index > 0}>{t(text)}</strong>
 	))}
-	<ReferenceField {...field} label={t(titles[0].text)} />
+	{unit ? (
+		<div class="ww-row ww-unit-row">
+			<ReferenceField {...field} label={t(titles[0].text)} />
+			<SelectField {...unit} label={t("wiredfurni.params.variables.duration")} />
+		</div>
+	) : <ReferenceField {...field} label={t(titles[0].text)} />}
 </div>

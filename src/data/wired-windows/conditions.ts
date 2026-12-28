@@ -2,17 +2,32 @@
 
 import {
 	ANY_TEAM,
+	CHESTS,
 	DIRECTIONS,
+	FURNI_SOURCES,
 	GROUP,
 	HAND_ITEM,
+	numbered,
 	PICKED_FURNI,
+	REFERENCE_SOURCES,
+	SINGLE_PICK_SOURCES,
 	teamsAnd,
 	TIME_ZONE,
 	USER_ACTION,
+	USER_SOURCES,
 	USER_TYPE,
 	USERS,
+	VALUE_COMPARISON,
+	VARIABLE_SOURCES,
 } from "./parts";
-import type { NumberField, WiredSection, WiredWindowDefinition } from "./types";
+import type {
+	NumberField,
+	ReferenceSection,
+	SectionOf,
+	SourceSection,
+	WiredSection,
+	WiredWindowDefinition,
+} from "./types";
 
 /** "Condição de correspondência se:", com o texto do que a Condição compara. */
 const quantifier = (of: "furni" | "users" | "variables", negative = false): WiredSection => ({
@@ -37,9 +52,9 @@ const withNegative = (
 	positive: string,
 	negative: string,
 	sections: (negative: boolean) => WiredSection[],
-	link?: string,
+	{ kind = "CONDIÇÃO WIRED", link }: Partial<WiredWindowDefinition> = {},
 ): Record<string, WiredWindowDefinition> => ({
-	[positive]: { kind: "CONDIÇÃO WIRED", link, sections: sections(false) },
+	[positive]: { kind, link, sections: sections(false) },
 	[negative]: { kind: "WIRED CONDIÇÃO NEGATIVA", link, sections: sections(true) },
 });
 /** "Permite ativação se:", para um ou para todos os mobis. A negativa tem os próprios textos. */
@@ -53,6 +68,33 @@ const requirement = (ids: [number, number], initial: number) => (negative: boole
 	{ kind: "picks" },
 	{ kind: "advanced", sections: [PICKED_FURNI] },
 ];
+
+/** Fonte de mobis das janelas com duas listas de escolhidos. */
+const furniSource = (title: string): SourceSection => ({
+	kind: "source",
+	title,
+	sources: FURNI_SOURCES,
+	initial: "furni.100",
+});
+const ANY_VARIABLE: SectionOf<"variable"> = {
+	kind: "variable",
+	title: "wiredfurni.params.variables.variable_selection",
+	targets: ["furni", "user", "global", "context"],
+	initial: "user",
+};
+const VARIABLE_SOURCE: SourceSection = {
+	kind: "source",
+	title: "wiredfurni.params.sources.merged.title.variables",
+	sources: VARIABLE_SOURCES,
+};
+/** Quantidade de itens do baú, que também pode vir de uma variável. */
+const CHEST_AMOUNT: Omit<ReferenceSection, "sources"> = {
+	kind: "reference",
+	title: "wiredfurni.params.chest_compare_amount",
+	target: "context",
+	min: 0,
+	max: 1000000,
+};
 
 const COMPARISON: WiredSection = {
 	kind: "choice",
@@ -202,7 +244,7 @@ export const CONDITIONS: Record<string, WiredWindowDefinition> = {
 			},
 			...furniMatch(negative),
 		],
-		"wiredfurni.applysnapshot",
+		{ link: "wiredfurni.applysnapshot" },
 	),
 	...withNegative("wf_cnd_triggerer_match", "wf_cnd_not_triggerer_match", (negative) => [
 		USER_TYPE,
@@ -231,4 +273,137 @@ export const CONDITIONS: Record<string, WiredWindowDefinition> = {
 			],
 		},
 	]),
+
+	wf_cnd_valid_moves: { kind: "CONDIÇÃO WIRED", sections: [] },
+
+	wf_cnd_slc_quantity: {
+		kind: "CONDIÇÃO WIRED",
+		sections: [
+			COMPARISON,
+			{ kind: "amount", title: "wiredfurni.params.setamount2", min: 0, max: 100, initial: 5 },
+			{
+				kind: "source",
+				title: "wiredfurni.params.sources.merged.title",
+				sources: { furni: ["furni.0", "furni.200", "furni.201"], user: USER_SOURCES },
+				initial: { furni: "furni.200", user: "users.200" },
+				target: "furni",
+			},
+		],
+	},
+
+	...withNegative("wf_cnd_user_count_in", "wf_cnd_not_user_count", () => [
+		{ kind: "slider", value: "wiredfurni.params.usercountmin", max: 125, initial: 1 },
+		{ kind: "slider", value: "wiredfurni.params.usercountmax", max: 125, initial: 50 },
+	]),
+	...withNegative("wf_cnd_stuff_is", "wf_cnd_not_stuff_is", (negative) => [
+		{ kind: "picks" },
+		quantifier("furni", negative),
+		{ ...furniSource("wiredfurni.params.sources.furni.title.match.0"), initial: "furni.0" },
+		furniSource("wiredfurni.params.sources.furni.title.match.1"),
+	]),
+	...withNegative(
+		"wf_cnd_ui_is_open",
+		"wf_cnd_ui_not_open",
+		(negative) => [
+			{
+				kind: "checks",
+				title: "wired.ui.window_id",
+				options: ["wiredfurni.params.ui_is_open.option"],
+				folded: true,
+			},
+			quantifier("furni", negative),
+			{ ...PICKED_FURNI, title: "wiredfurni.params.sources.furni.title.wired_ui" },
+			USERS,
+		],
+		{ kind: "WIRED CONDIÇÃO" },
+	),
+
+	wf_cnd_chest_has_items: {
+		kind: "WIRED CONDIÇÃO",
+		sections: [
+			VALUE_COMPARISON,
+			{
+				...CHEST_AMOUNT,
+				sources: { ...VARIABLE_SOURCES, furni: SINGLE_PICK_SOURCES },
+				initial: { furni: "furni.200", user: "users.200" },
+			},
+			quantifier("furni"),
+			{ ...CHESTS, sources: SINGLE_PICK_SOURCES },
+		],
+	},
+
+	wf_cnd_chest_has_item_type: {
+		kind: "WIRED CONDIÇÃO",
+		sections: [
+			VALUE_COMPARISON,
+			{ ...CHEST_AMOUNT, sources: VARIABLE_SOURCES },
+			quantifier("furni"),
+			furniSource("wiredfurni.params.sources.furni.title.item_types"),
+			{ ...CHESTS, initial: "furni.101" },
+		],
+	},
+
+	...withNegative("wf_cnd_has_var", "wf_cnd_neg_has_var", (negative) => [
+		{
+			kind: "variable",
+			title: "wiredfurni.params.variables.variable_selection",
+			targets: ["furni", "user", "context"],
+			initial: "user",
+			requires: "optional",
+		},
+		quantifier("variables", negative),
+		{
+			kind: "source",
+			title: "wiredfurni.params.sources.merged.title.variables",
+			sources: { furni: SINGLE_PICK_SOURCES, user: USER_SOURCES, context: ["context"] },
+			initial: { furni: "furni.100" },
+		},
+	]),
+
+	wf_cnd_var_val_match: {
+		kind: "CONDIÇÃO WIRED",
+		sections: [
+			{ ...ANY_VARIABLE, requires: "value" },
+			VALUE_COMPARISON,
+			{
+				kind: "reference",
+				title: "wiredfurni.params.variables.reference_value",
+				...REFERENCE_SOURCES,
+				target: "global",
+				sameHolder: true,
+			},
+			quantifier("variables"),
+			VARIABLE_SOURCE,
+		],
+	},
+
+	wf_cnd_var_age_match: {
+		kind: "CONDIÇÃO WIRED",
+		width: 334,
+		sections: [
+			// Só as variáveis criadas pelo usuário guardam as duas datas.
+			{ ...ANY_VARIABLE, requires: "created" },
+			{
+				kind: "choice",
+				title: "wiredfurni.params.variables.compare_value",
+				options: [0, 1].map((id) => `wiredfurni.params.variables.compare_value.${id}`),
+				columns: 2,
+			},
+			{
+				kind: "choice",
+				title: "wiredfurni.params.comparison_selection",
+				options: [0, 2].map((id) => `wiredfurni.params.comparison.${id}`),
+				columns: 2,
+			},
+			{
+				kind: "reference",
+				title: "wiredfurni.params.variables.time_selection",
+				...REFERENCE_SOURCES,
+				target: "global",
+				unit: { options: numbered("variables.duration", [0, 1, 2, 3, 4, 5, 6, 7]), initial: 1 },
+			},
+			quantifier("variables"),
+			VARIABLE_SOURCE,
+		],
+	},
 };
