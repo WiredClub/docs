@@ -1,3 +1,10 @@
+/* O coração e a caveira da lista de sinais, com o desenho da fonte do jogo. */
+@font-face {
+	font-family: "Wired Signs";
+	src: url("../../assets/wired-window/signs.woff2") format("woff2");
+	unicode-range: U+2620, U+2661;
+}
+
 /* Medidas em px porque a janela reproduz o tamanho dela no jogo. */
 .wired-window {
 	position: relative;
@@ -12,7 +19,7 @@
 	box-shadow: 0 0 0 1px var(--ww-frame);
 	color: var(--ww-ink);
 	color-scheme: light;
-	font: 400 11.4px/14px Ubuntu, sans-serif;
+	font: 400 11.4px/14px Ubuntu, "Wired Signs", sans-serif;
 	text-align: start;
 }
 
