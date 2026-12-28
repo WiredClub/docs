@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Duas pilhas de Wired ficam atrás de uma fileira de cinco mobis de interface.
+
+00:00:03.000 --> 00:00:07.500
+No primeiro “Habbo Clica no Mobi”, o jogador seleciona os cinco mobis.
+
+00:00:07.500 --> 00:00:11.200
+No efeito “Fechar Interface”, ele escolhe “Use o item de ativação”.
+
+00:00:11.200 --> 00:00:15.400
+Na condição “A Interface está aberta”, a interface verificada também é o item de ativação.
+
+00:00:15.400 --> 00:00:21.800
+No ativador da segunda pilha, o jogador seleciona os mesmos cinco mobis.
+
+00:00:21.800 --> 00:00:26.000
+No efeito “Abrir Interface”, ele usa o item de ativação e mantém “Fechar a janela existente” marcada.
+
+00:00:26.000 --> 00:00:30.500
+Na condição “Interface NÃO está Aberta”, ele também usa o item de ativação.
+
+00:00:30.500 --> 00:00:33.300
+Um clique no mobi com o ponto de interrogação abre a janela de confirmação.
+
+00:00:33.300 --> 00:00:35.516
+Outro clique no mesmo mobi fecha a janela.

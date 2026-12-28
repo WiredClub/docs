@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.500
+No ativador “Habbo Clica no Mobi” da primeira pilha, o jogador seleciona os dois mobis de notificação.
+
+00:00:05.500 --> 00:00:09.900
+No efeito “Fechar Interface”, ele escolhe “Use o item de ativação”.
+
+00:00:09.900 --> 00:00:13.200
+Na condição “A Interface está aberta”, o jogador desmarca “Corresponder janelas do mesmo Grupo de Janelas”.
+
+00:00:13.200 --> 00:00:16.500
+As duas notificações estão selecionadas e a opção “Todos os mobis coincidem” está marcada.
+
+00:00:16.500 --> 00:00:19.700
+Na segunda pilha, o jogador seleciona a própria caixa do ativador.
+
+00:00:19.700 --> 00:00:24.100
+No efeito “Abrir Interface”, ele seleciona a notificação da direita e mantém “Fechar a janela existente” marcada.
+
+00:00:24.100 --> 00:00:27.700
+Na terceira pilha, o jogador também seleciona o próprio ativador.
+
+00:00:27.700 --> 00:00:32.100
+No efeito “Abrir Interface”, ele marca “Fechar a janela existente” e seleciona a notificação da esquerda.
+
+00:00:32.100 --> 00:00:35.800
+O jogador clica no ativador da segunda pilha e arrasta a Janela 2 para a esquerda.
+
+00:00:35.800 --> 00:00:38.383
+Ele clica no mobi da direita e a Janela 2 continua aberta.

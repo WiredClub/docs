@@ -1,73 +1,259 @@
 ---
 title: "Condição Wired: A Interface está aberta"
-description: A condição passa se a interface Wired selecionada estiver aberta.
+description: Aprenda a verificar quais interfaces Wired estão abertas para um jogador e a usar o mesmo mobi para abrir e fechar uma janela.
 sidebar:
   label: "A Interface está aberta"
   badge:
-    text: RASCUNHO
+    text: NOVO
     variant: note
 infobox:
   title: "A Interface está aberta"
   revision: 76351
   classname: wf_cnd_ui_is_open
   name: "WIRED CONDIÇÃO: A Interface está aberta"
-  description: A condição passa se a interface Wired selecionada estiver aberta.
+  description: Verifica se uma ou mais interfaces Wired estão abertas para os usuários selecionados.
   release_date: 2026-12-17
   availability: No catálogo e CA
   type: Condição
   price: 4
+  requires_furni: true
   negative_version:
     name: Interface NÃO está Aberta
     revision: 76351
     classname: wf_cnd_ui_not_open
 ---
 
+import AccessibleVideo from "@components/AccessibleVideo.astro";
 import Infobox from "@components/Infobox.astro";
+import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import WiredWindow from "@components/WiredWindow.astro";
+import { Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+import GrupoMarcado from "@assets/wf_cnd_ui_is_open/03-exemplo-corresponder-janelas-do-mesmo-grupo-de-janelas-marcado.mp4";
+import GrupoMarcadoDescriptionsUrl from "@assets/wf_cnd_ui_is_open/03-exemplo-corresponder-janelas-do-mesmo-grupo-de-janelas-marcado-descriptions.vtt?url";
+import GrupoMarcadoDescriptionsRaw from "@assets/wf_cnd_ui_is_open/03-exemplo-corresponder-janelas-do-mesmo-grupo-de-janelas-marcado-descriptions.vtt?raw";
+import GrupoDesmarcado from "@assets/wf_cnd_ui_is_open/04-exemplo-corresponder-janelas-do-mesmo-grupo-de-janelas-desmarcado.mp4";
+import GrupoDesmarcadoDescriptionsUrl from "@assets/wf_cnd_ui_is_open/04-exemplo-corresponder-janelas-do-mesmo-grupo-de-janelas-desmarcado-descriptions.vtt?url";
+import GrupoDesmarcadoDescriptionsRaw from "@assets/wf_cnd_ui_is_open/04-exemplo-corresponder-janelas-do-mesmo-grupo-de-janelas-desmarcado-descriptions.vtt?raw";
+import AbrirEFecharInterface from "@assets/wf_cnd_ui_is_open/05-exemplo-abrir-e-fechar-a-interface-com-um-clique.mp4";
+import AbrirEFecharInterfaceDescriptionsUrl from "@assets/wf_cnd_ui_is_open/05-exemplo-abrir-e-fechar-a-interface-com-um-clique-descriptions.vtt?url";
+import AbrirEFecharInterfaceDescriptionsRaw from "@assets/wf_cnd_ui_is_open/05-exemplo-abrir-e-fechar-a-interface-com-um-clique-descriptions.vtt?raw";
 
-A **Condição: A Interface está aberta** passa quando a interface Wired selecionada está aberta.
+A **Condição: A Interface está aberta** verifica se o usuário está com uma ou mais [Interfaces Wired](/referencia/outros/interfaces/visao-geral/) abertas. Você pode usá-la, por exemplo, para que o jogador abra uma janela ao clicar em um mobi e a feche ao clicar nele de novo. Para isso, combine a condição com a [versão negativa](#versão-negativa) em duas pilhas.
 
 <Infobox />
 
 ## Como esse Wired funciona?
 
-Na janela, você escolhe a interface verificada, os usuários verificados e a forma de comparar. As fontes aparecem direto na janela.
+Clique duas vezes na condição para escolher quais interfaces e quais usuários a pilha deve verificar. Uma mesma janela pode estar aberta para um jogador e fechada para outro. Se você escolher **Use o usuário acionador**, a condição verifica a janela de quem ativou a pilha.
 
 <WiredWindow label="Janela da Condição A Interface está aberta com a seção Grupo de Janelas aberta e a caixa desmarcada, a condição de correspondência em Todos os mobis coincidem, a interface em Use mobis escolhidos [0/20] e os usuários fonte em Use o usuário acionador." />
 
 ### Grupo de Janelas
 
-Cada Interface Wired tem um campo opcional chamado [Grupo de Janelas](/referencia/outros/interfaces/wf_ui_notification/#grupo-de-janelas), e só pode haver uma janela aberta por grupo. Essa seção começa recolhida e tem a caixa **Corresponder janelas do mesmo Grupo de Janelas**.
+Cada Interface Wired tem um campo opcional chamado [Grupo de Janelas](/referencia/outros/interfaces/visao-geral/#grupo-de-janelas). Se você preencher esse campo com o mesmo nome em duas interfaces, o jogador só poderá manter uma das duas janelas aberta por vez.
 
-Essa opção vem desmarcada.
+Na condição, a seção **Grupo de Janelas** começa recolhida. Ao expandi-la, você encontra a opção **Corresponder janelas do mesmo Grupo de Janelas**, que vem desmarcada.
+
+Imagine que você tenha duas notificações no mesmo grupo, mas tenha selecionado apenas a primeira na condição. Se o jogador estiver com a segunda aberta, a condição não passa. Ao marcar a opção, a janela da segunda notificação também conta como uma correspondência para a primeira.
 
 ### Condição de correspondência se
 
-- Todos os mobis coincidem
-- Qualquer um dos mobis coincide
+Quando você seleciona mais de um mobi, essa configuração define quantas interfaces precisam corresponder para que a pilha execute os efeitos.
 
-**Todos os mobis coincidem** vem marcado.
+| Opção | Quando a condição passa |
+| --- | --- |
+| **Todos os mobis coincidem** (padrão) | Quando todas as interfaces selecionadas estão abertas para o usuário. |
+| **Qualquer um dos mobis coincide** | Quando pelo menos uma das interfaces selecionadas está aberta para o usuário. |
+
+Se você marcar **Corresponder janelas do mesmo Grupo de Janelas**, uma única janela aberta pode contar para todos os mobis selecionados que pertencem àquele grupo. Veja como isso funciona no [exemplo com duas notificações](#exemplo-com-duas-notificações-do-mesmo-grupo).
 
 ### Selecione uma interface Wired
 
-- Use mobis escolhidos [0/20]
-- Usar mobis do seletor
-- Usar mobis do sinal
-- Use o item de ativação
+Use as setas para escolher a [fonte dos mobis](/referencia/configurando-wireds/#fontes-de-mobis) que a condição vai verificar.
+
+| Opção | Quais mobis a condição verifica |
+| --- | --- |
+| **Use mobis escolhidos** | Os mobis de interface que você seleciona ao clicar neles enquanto a janela de configuração está aberta. Você pode escolher até **20**. |
+| **Usar mobis do seletor** | Os mobis encontrados por um [Seletor de mobis](/referencia/seletores/visao-geral/) da pilha. |
+| **Usar mobis do sinal** | Os mobis incluídos em um sinal enviado por [Mandar Sinal](/referencia/efeitos/wf_act_send_signal/) e recebido por [Recebe Sinal](/referencia/ativadores/wf_trg_recv_signal/). |
+| **Use o item de ativação** | O mobi que ativou a pilha. Com o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/), a condição verifica a janela do mobi clicado. |
+
+Se você selecionar um mobi que não seja uma Interface Wired e clicar em **Pronto**, aparecerá o aviso **“Selecione os mobis de interface”**. Retire esse mobi da seleção para conseguir salvar a configuração.
+
+![Janela Falha ao atualizar com o aviso “Selecione os mobis de interface” e o botão Ok.](@assets/wf_ui/02-janela-selecione-mobis-de-interface.png)
 
 ### Selecionar usuários fonte
 
-- Use o usuário acionador
-- Usar usuários do seletor
-- Usar usuários do Sinal
+As setas desta seção permitem escolher a [fonte dos usuários](/referencia/configurando-wireds/#fontes-de-usuários). É para esses jogadores que a condição verifica se a janela está aberta.
+
+| Opção | Quais usuários a condição verifica |
+| --- | --- |
+| **Use o usuário acionador** | O usuário que ativou a pilha. No caso de **Habbo Clica no Mobi**, é quem clicou no mobi. |
+| **Usar usuários do seletor** | Os usuários encontrados por um [Seletor de usuários](/referencia/seletores/visao-geral/) da pilha. |
+| **Usar usuários do sinal** | Os usuários incluídos em um sinal enviado por **Mandar Sinal** e recebido por **Recebe Sinal**. |
 
 ## Versão negativa
 
-A versão negativa desta condição, chamada **Interface NÃO está Aberta**, inverte a lógica: ela passa quando a interface Wired selecionada não está aberta. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
-
-- Algum dos mobis não coincide
-- Nenhum dos mobis coincide
-
-**Algum dos mobis não coincide** vem marcado.
-
 <WiredWindow negative label="Janela da Condição Interface NÃO está Aberta com a seção Grupo de Janelas aberta e a caixa desmarcada, a condição de correspondência em Algum dos mobis não coincide, a interface em Use mobis escolhidos [0/20] e os usuários fonte em Use o usuário acionador." />
+
+A **Condição: Interface NÃO está Aberta** passa quando a janela selecionada está fechada para o usuário. A versão negativa tem as mesmas configurações da positiva, com duas opções diferentes em **Condição de correspondência se**.
+
+| Opção | Quando a condição passa |
+| --- | --- |
+| **Algum dos mobis não coincide** (padrão) | Quando pelo menos uma das interfaces selecionadas está fechada, mesmo que as outras estejam abertas. |
+| **Nenhum dos mobis coincide** | Quando nenhuma das interfaces selecionadas está aberta. |
+
+Por exemplo, selecione uma notificação e um aviso de grupos diferentes. Se o jogador fechar a notificação e continuar com o aviso aberto, **Algum dos mobis não coincide** já permite executar os efeitos. Com **Nenhum dos mobis coincide**, ele precisa fechar o aviso também.
+
+## Exemplo com duas notificações do mesmo grupo
+
+Neste exemplo, vamos comparar o resultado de **Todos os mobis coincidem** com a opção **Corresponder janelas do mesmo Grupo de Janelas** desmarcada e marcada. Coloque duas [Interfaces Wired: Notificação](/referencia/outros/interfaces/wf_ui_notification/) no quarto e dê o mesmo nome ao **Grupo de Janelas** das duas. Para acompanhar o teste, use o título **Janela 2** na notificação que será aberta pela segunda pilha.
+
+<AccessibleVideo
+  id="interface-aberta-grupo-desmarcado"
+  src={GrupoDesmarcado}
+  title="Sem a correspondência por grupo, a Janela 2 continua aberta após o clique no mobi"
+  descriptionsSrc={GrupoDesmarcadoDescriptionsUrl}
+  descriptionsContent={GrupoDesmarcadoDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+
+**Primeira pilha — Fechar a notificação ao clicar no mobi**
+
+<Steps>
+1. No **Ativador: Habbo Clica no Mobi**, selecione os dois mobis de notificação.
+2. Na **Condição: A Interface está aberta**, escolha **Use mobis escolhidos** e selecione os mesmos dois mobis. Mantenha **Todos os mobis coincidem** e deixe **Corresponder janelas do mesmo Grupo de Janelas** desmarcada.
+3. No [Efeito: Fechar Interface](/referencia/efeitos/wf_act_close_ui/), escolha **Use o item de ativação** para fechar a janela do mobi clicado.
+</Steps>
+
+**Segunda e terceira pilhas — Abrir cada notificação separadamente**
+
+<Steps>
+1. Na segunda pilha, configure **Habbo Clica no Mobi** para que o clique neste próprio ativador acione a pilha.
+2. No [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/), marque **Fechar a janela existente**, escolha **Use mobis escolhidos** e selecione a notificação com o título **Janela 2**.
+3. Monte a terceira pilha da mesma forma. Selecione a própria caixa do novo ativador e, no efeito, escolha a outra notificação, que nesse exemplo terá o título **Janela 1**.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock title="Primeira pilha — Fechar a notificação" code={`
+QUANDO
+  - Habbo Clica no Mobi: as duas Interfaces Wired Notificação
+
+SE
+  - A Interface está aberta:
+    Corresponder janelas do mesmo Grupo de Janelas: desmarcada
+    Todos os mobis coincidem
+    Use mobis escolhidos: as duas Interfaces Wired Notificação
+
+ENTÃO
+  - Fechar Interface:
+    Use o item de ativação
+`} />
+    <PseudoWiredCodeBlock title="Segunda pilha — Abrir a primeira notificação" code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface:
+    Fechar a janela existente
+    Use mobis escolhidos: Interface Wired Notificação com o título "Janela 2"
+`} />
+    <PseudoWiredCodeBlock title="Terceira pilha — Abrir a outra notificação" code={`
+QUANDO
+  - Habbo Clica no Mobi: Habbo Clica no Mobi
+
+ENTÃO
+  - Abrir Interface:
+    Fechar a janela existente
+    Use mobis escolhidos: Interface Wired Notificação com o título "Janela 1"
+`} />
+  </TabItem>
+</Tabs>
+
+Clique na caixa do ativador da segunda pilha para abrir a **Janela 2**. Em seguida, clique no mobi de notificação correspondente. A janela continua aberta porque a primeira pilha exige que as duas notificações estejam abertas ao mesmo tempo, o que o grupo impede.
+
+Agora, marque **Corresponder janelas do mesmo Grupo de Janelas** na condição da primeira pilha e salve. Com a **Janela 2** aberta, clique novamente no mobi correspondente. Dessa vez, a janela aberta conta para os dois mobis selecionados. A condição passa e o efeito fecha a **Janela 2**.
+
+<AccessibleVideo
+  id="interface-aberta-grupo-marcado"
+  src={GrupoMarcado}
+  title="Com a correspondência por grupo, o clique no mobi fecha a Janela 2"
+  descriptionsSrc={GrupoMarcadoDescriptionsUrl}
+  descriptionsContent={GrupoMarcadoDescriptionsRaw}
+/>
+
+## Exemplo de uso: abrir e fechar a interface com um clique
+
+Com duas pilhas, você pode usar o próprio mobi de interface para abrir e fechar a janela. O jogador clica uma vez para abrir a janela e outra vez para fechá-la. O mesmo sistema funciona com os cinco tipos de [Interfaces Wired](/referencia/outros/interfaces/visao-geral/).
+
+Nas duas pilhas, mantenha **Use o usuário acionador** nas condições e nos efeitos. Assim, cada clique verifica e altera a janela de quem clicou no mobi.
+
+<AccessibleVideo
+  id="interface-aberta-abrir-e-fechar"
+  src={AbrirEFecharInterface}
+  title="Como abrir e fechar a janela de confirmação com um clique no mesmo mobi"
+  descriptionsSrc={AbrirEFecharInterfaceDescriptionsUrl}
+  descriptionsContent={AbrirEFecharInterfaceDescriptionsRaw}
+/>
+
+<Tabs>
+  <TabItem label="Configuração">
+
+**Primeira pilha — Fechar a janela se ela estiver aberta**
+
+<Steps>
+1. No **Ativador: Habbo Clica no Mobi**, selecione os mobis **Confirmação**, **Opções de Cena**, **Teclado**, **Notificação** e **Aviso**.
+2. Na **Condição: A Interface está aberta**, escolha **Use o item de ativação** para verificar a janela do mobi clicado.
+3. No **Efeito: Fechar Interface**, escolha **Use o item de ativação** para fechar essa mesma janela.
+</Steps>
+
+**Segunda pilha — Abrir a janela se ela estiver fechada**
+
+<Steps>
+1. Em outro **Ativador: Habbo Clica no Mobi**, selecione os mesmos cinco mobis.
+2. Na **Condição: Interface NÃO está Aberta**, escolha **Use o item de ativação**.
+3. No **Efeito: Abrir Interface**, marque **Fechar a janela existente** e escolha **Use o item de ativação**.
+</Steps>
+  </TabItem>
+  <TabItem label="PseudoWired">
+    <PseudoWiredCodeBlock title="Primeira pilha — Fechar a janela se ela estiver aberta" code={`
+QUANDO
+  - Habbo Clica no Mobi:
+    Interface Wired Confirmação
+    Interface Wired Opções de Cena
+    Interface Wired Teclado
+    Interface Wired Notificação
+    Interface Wired Aviso
+
+SE
+  - A Interface está aberta:
+    Use o item de ativação
+
+ENTÃO
+  - Fechar Interface:
+    Use o item de ativação
+`} />
+    <PseudoWiredCodeBlock title="Segunda pilha — Abrir a janela se ela estiver fechada" code={`
+QUANDO
+  - Habbo Clica no Mobi:
+    Interface Wired Confirmação
+    Interface Wired Opções de Cena
+    Interface Wired Teclado
+    Interface Wired Notificação
+    Interface Wired Aviso
+
+SE
+  - Interface NÃO está Aberta:
+    Use o item de ativação
+
+ENTÃO
+  - Abrir Interface:
+    Fechar a janela existente
+    Use o item de ativação
+`} />
+  </TabItem>
+</Tabs>
+
+Para testar como no vídeo, clique no mobi **Confirmação**. Com a janela fechada, a condição da segunda pilha passa e a janela de confirmação aparece. Clique outra vez no mesmo mobi. Agora a condição da primeira pilha passa e a janela se fecha.
