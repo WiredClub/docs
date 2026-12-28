@@ -65,6 +65,21 @@ export const HAND_ITEM: WiredSection = {
 	copy: "wiredfurni.params.capture.handitem",
 };
 
+/** Comparação de um valor. O jogo mostra só os símbolos, sem texto oficial. */
+export const VALUE_COMPARISON: SectionOf<"choice"> = {
+	kind: "choice",
+	title: "wiredfurni.params.comparison_selection",
+	options: [
+		{ text: ">", label: "Maior que" },
+		{ text: "≥", label: "Maior ou igual a" },
+		{ text: "=", label: "Igual a" },
+		{ text: "≤", label: "Menor ou igual a" },
+		{ text: "<", label: "Menor que" },
+		{ text: "≠", label: "Diferente de" },
+	],
+	columns: 6,
+};
+
 /** Habbo, mascote ou bot. */
 export const USER_TYPE: WiredSection = {
 	kind: "choice",

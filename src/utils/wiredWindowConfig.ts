@@ -90,6 +90,7 @@ export function buildWindow(classname: string) {
 		},
 		selects: all.flatMap((section) => [
 			...(section.kind === "select" ? [selectConfig(section)] : []),
+			...(section.kind === "reference" && section.unit ? [selectConfig(section.unit)] : []),
 			...optionFields(section).flatMap((field) => (field.kind === "select" ? [selectConfig(field)] : [])),
 		]),
 		amounts: all.flatMap((section) => {

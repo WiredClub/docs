@@ -456,9 +456,10 @@
 .ww-section--choice:has(> [data-fold][hidden]) { padding-bottom: 6px; }
 .ww-choices { margin-top: 3px; }
 .ww-field-wrap + .ww-choices { margin-bottom: -2px; }
-.ww-choices--columns-2 { display: grid; grid-template-columns: 111px 1fr; margin-bottom: 4px; }
-.ww-choices--columns-4 { display: grid; grid-template-columns: repeat(3, 55px) 1fr; margin-bottom: 4px; }
-.ww-choices--columns-6 { display: grid; grid-template-columns: repeat(5, 37px) 1fr; }
+[class*="ww-choices--columns-"] { display: grid; column-gap: 5px; white-space: nowrap; }
+.ww-choices--columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 4px; }
+.ww-choices--columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 4px; }
+.ww-choices--columns-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 4px; }
 .ww-choice--wide { grid-column: 1 / -1; }
 
 .wired-window .ww-choice {
@@ -708,15 +709,19 @@
 }
 
 /* Caixas de marcar em colunas */
-[class*="ww-checks--columns-"] { display: grid; }
+[class*="ww-checks--columns-"] { display: grid; column-gap: 5px; }
 /* Uma última linha com mais de uma caixa tem um espaço a mais abaixo. */
 .ww-section--checks .ww-checks--columns-3,
 .ww-section--checks .ww-checks--columns-4 { margin-bottom: 2px; }
-.ww-checks--columns-2 { grid-template-columns: 111px 1fr; }
-.ww-checks--columns-3 { grid-template-columns: 74px 74px 1fr; }
-.ww-checks--columns-4 { grid-template-columns: repeat(3, 55px) 1fr; }
-
+.ww-checks--columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ww-checks--columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ww-checks--columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ww-check > .ww-icon { margin-top: 4px; }
+
+/* Número com uma lista de unidades ao lado */
+.ww-unit-row { gap: 5px; margin-top: 6px; }
+.ww-unit-row > .ww-field-wrap { flex: 1; margin-top: 0; }
+.ww-unit-row > [data-select] { flex: none; width: 90px; }
 
 /* Entradas de interface */
 .ww-section--inputs .ww-row { gap: 6px; margin-top: 5px; }

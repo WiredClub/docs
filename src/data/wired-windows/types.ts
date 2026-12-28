@@ -70,6 +70,8 @@ export interface ReferenceSection extends SectionBase, Sources {
 	sameHolder?: true;
 	/** Quando vale, o campo pede uma variável com texto e pode ficar vazio. */
 	textWhen?: When;
+	/** Lista de unidades ao lado do campo. */
+	unit?: { options: WiredOption[]; initial?: number };
 }
 
 export interface NumberField {

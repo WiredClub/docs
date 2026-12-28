@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Valor Variável** passa quando o valor da variável selecionada coincide com o configurado.
 
@@ -54,11 +55,11 @@ A **Condição: Valor Variável** passa quando o valor da variável selecionada 
 
 Na janela, você escolhe a variável, o tipo de comparação, o valor de referência, a forma de comparar e a origem da variável. Tudo aparece direto na janela.
 
-![Janela da Condição Valor Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, o tipo > selecionado, o Valor referência em 0, a condição de correspondência em Todas as variáveis correspondem e a origem da variável em Use o usuário acionador.](@assets/wf_cnd_var_val_match/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Valor Variável com o tipo de variável de usuário selecionado, a busca de variável vazia, o tipo > selecionado, o Valor referência em 0, a condição de correspondência em Todas as variáveis correspondem e a origem da variável em Use o usuário acionador." />
 
 ### Selecione uma variável
 
-Os quatro ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/), [Global](/referencia/variaveis/wf_var_room/) ou [Contexto](/referencia/variaveis/wf_var_context/). Por padrão, o tipo Usuário vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
+Os quatro ícones ao lado do título escolhem o tipo de variável: [Mobi](/referencia/variaveis/wf_var_furni/), [Usuário](/referencia/variaveis/wf_var_user/), [Global](/referencia/variaveis/wf_var_room/) ou [Contexto](/referencia/variaveis/wf_var_context/). **Usuário** vem selecionado. Depois, escolha a variável na lista **Buscar uma variável**.
 
 ### Escolha o tipo
 
@@ -69,18 +70,18 @@ Os quatro ícones ao lado do título escolhem o tipo de variável: [Mobi](/refer
 - **&lt;** menor que
 - **≠** diferente de
 
-Por padrão, a opção **>** vem marcada.
+**>** vem marcado.
 
 ### Valor referência
 
-Por padrão, o valor é **0**. O ícone **Escolha uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
+O valor começa em **0**. O ícone **Escolha uma variável**, dentro do campo, permite usar uma variável no lugar de um número.
 
 ### Condição de correspondência se
 
 - Todas as variáveis correspondem
 - Qualquer uma das variáveis corresponde
 
-Por padrão, a opção **Todas as variáveis correspondem** vem marcada.
+**Todas as variáveis correspondem** vem marcado.
 
 ### Origem da variável
 

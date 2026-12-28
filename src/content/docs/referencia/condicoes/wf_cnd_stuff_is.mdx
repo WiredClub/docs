@@ -45,6 +45,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 A **Condição: Tipo de Mobis coincidem** passa quando os mobis comparados são os mesmos mobis escolhidos ou do mesmo tipo deles.
 
@@ -54,7 +55,7 @@ A **Condição: Tipo de Mobis coincidem** passa quando os mobis comparados são 
 
 Na janela, você escolhe os mobis que serão comparados e os mobis usados como referência. As fontes aparecem direto na janela.
 
-![Janela da Condição Tipo de Mobis coincidem com a seleção de até 20 mobis, a condição de correspondência em Todos os mobis coincidem, os mobis para combinar em Use o item de ativação e os mobis para comparar em Use mobis escolhidos [0/20].](@assets/wf_cnd_stuff_is/01-janela-do-wired.png)
+<WiredWindow label="Janela da Condição Tipo de Mobis coincidem com a seleção de até 20 mobis, a condição de correspondência em Todos os mobis coincidem, os mobis para combinar em Use o item de ativação e os mobis para comparar em Use mobis escolhidos [0/20]." />
 
 ### Selecionar Mobi
 
@@ -65,7 +66,7 @@ Com a janela aberta, clique nos mobis do quarto para selecioná-los. Você pode 
 - Todos os mobis coincidem
 - Qualquer um dos mobis coincide
 
-Por padrão, a opção **Todos os mobis coincidem** vem marcada.
+**Todos os mobis coincidem** vem marcado.
 
 ### Os mobis para combinar
 
@@ -92,6 +93,6 @@ A versão negativa desta condição, chamada **Mobi NÃO coincide**, inverte a l
 - Algum dos mobis não coincide
 - Nenhum dos mobis coincide
 
-Por padrão, a opção **Algum dos mobis não coincide** vem marcada.
+**Algum dos mobis não coincide** vem marcado.
 
-![Janela da Condição Mobi NÃO coincide com a seleção de até 20 mobis, a condição de correspondência em Algum dos mobis não coincide, os mobis para combinar em Use o item de ativação e os mobis para comparar em Use mobis escolhidos [0/20].](@assets/wf_cnd_stuff_is/02-janela-da-versao-negativa.png)
+<WiredWindow negative label="Janela da Condição Mobi NÃO coincide com a seleção de até 20 mobis, a condição de correspondência em Algum dos mobis não coincide, os mobis para combinar em Use o item de ativação e os mobis para comparar em Use mobis escolhidos [0/20]." />
