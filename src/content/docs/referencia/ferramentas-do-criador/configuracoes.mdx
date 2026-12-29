@@ -17,6 +17,15 @@ import ReloadERollback from "@assets/ferramentas-do-criador/configuracoes/08-exe
 import ReloadERollbackDescriptionsUrl from "@assets/ferramentas-do-criador/configuracoes/08-exemplo-recarregar-e-reverter-descriptions.vtt?url";
 import ReloadERollbackDescriptionsRaw from "@assets/ferramentas-do-criador/configuracoes/08-exemplo-recarregar-e-reverter-descriptions.vtt?raw";
 import AvisoModoDeTeste from "@assets/ferramentas-do-criador/configuracoes/13-aviso-modo-de-teste.png";
+import EstiloFestasDeAnoNovo from "@assets/ferramentas-do-criador/configuracoes/14-estilo-festas-fim-de-ano.gif";
+import EstiloClaro from "@assets/wf_xtra_exec_in_order/01-janela-do-wired.png";
+import EstiloEscuro from "@assets/ferramentas-do-criador/configuracoes/14-estilo-escuro.png";
+import EstiloMeiaNoite from "@assets/ferramentas-do-criador/configuracoes/14-estilo-meia-noite.png";
+import EstiloCrepusculo from "@assets/ferramentas-do-criador/configuracoes/14-estilo-crepusculo.png";
+import EstiloFloresta from "@assets/ferramentas-do-criador/configuracoes/14-estilo-floresta.png";
+import EstiloRosa from "@assets/ferramentas-do-criador/configuracoes/14-estilo-rosa.png";
+import EstiloGeada from "@assets/ferramentas-do-criador/configuracoes/14-estilo-geada.png";
+import EstiloCarmesim from "@assets/ferramentas-do-criador/configuracoes/14-estilo-carmesim.png";
 
 A aba **Configurações** reúne opções para ajustar o funcionamento do quarto e a forma como você utiliza as ferramentas. Quer permitir que outras pessoas consultem seus Wireds sem alterá-los? Ou testar um jogo sem que os seus direitos no quarto interfiram? É aqui que você encontra esses controles.
 
@@ -140,7 +149,7 @@ Nesse exemplo, **Recarregar** salva o estado que você quer manter, enquanto **R
 
 ## Preferências da conta
 
-Na seção **Geral**, você encontra quatro caixas de seleção para ajustar a exibição de atalhos e notificações, além de ativar o modo de teste para jogos.
+Na seção **Geral**, você encontra quatro caixas de seleção para ajustar a exibição de atalhos e notificações e ativar o modo de teste para jogos. Nas preferências da conta, você também pode escolher o [estilo da interface dos Wireds](#estilo-da-interface-dos-wireds).
 
 ![Preferências da conta com opções para mostrar o menu Wired, exibir o botão de inspeção, habilitar o modo de teste e mostrar notificações do sistema](@assets/ferramentas-do-criador/configuracoes/09-preferencias-da-conta.png)
 
@@ -195,3 +204,68 @@ Esta opção permite visualizar as notificações que aparecem no lado direito d
 Essas mensagens são acompanhadas de ícones que lembram um **fio conector**, nas cores vermelho, verde ou azul. Ative a opção para acompanhar as notificações enquanto utiliza os seus sistemas.
 
 ![Exemplos de notificações Wired com ícones vermelho, verde e azul: excesso de comandos, MARKED_AS_HEAVY e modo de teste desativado](@assets/ferramentas-do-criador/configuracoes/12-mostrar-todas-as-notificacoes-do-sistema.png)
+
+### Estilo da interface dos Wireds
+
+Aqui você escolhe a aparência da janela de configuração que se abre ao clicar duas vezes em um Wired. O estilo escolhido vale para todos os Wireds.
+
+Para comparar os estilos, usamos a mesma janela do [Extra: Executa na Ordem](/referencia/extras/wf_xtra_exec_in_order/) em todas as imagens. Entre parênteses, você encontra o nome de cada estilo em inglês.
+
+<div style={{ overflowX: "auto" }}>
+  <table style={{ display: "table", tableLayout: "fixed", width: "100%", minWidth: "38rem" }}>
+    <thead>
+      <tr>
+        <th scope="col" style={{ width: "20%" }}>Estilo</th>
+        <th scope="col" style={{ width: "40%" }}>Aparência</th>
+        <th scope="col" style={{ width: "40%" }}>Prévia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Festas de Ano Novo<br /><em>(Default (Holidays))</em></th>
+        <td>Fogos de artifício iluminam o céu estrelado sobre os prédios. O tipo do Wired aparece em dourado.</td>
+        <td><img src={EstiloFestasDeAnoNovo.src} alt="Fogos de artifício animados sobre a cidade na janela do Extra Executa na Ordem." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Claro<br /><em>(Light)</em></th>
+        <td>O fundo é cinza-claro, com letras escuras e botões quase brancos.</td>
+        <td><img src={EstiloClaro.src} alt="Janela do Extra Executa na Ordem em tons de cinza-claro." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Escuro<br /><em>(Dark)</em></th>
+        <td>O fundo é quase preto, com letras claras e botões em cinza-escuro.</td>
+        <td><img src={EstiloEscuro.src} alt="Janela do Extra Executa na Ordem com fundo quase preto e botões cinza-escuros." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Meia-noite<br /><em>(Midnight)</em></th>
+        <td>O fundo é azul-marinho e os botões têm um tom de azul acinzentado.</td>
+        <td><img src={EstiloMeiaNoite.src} alt="Janela do Extra Executa na Ordem com fundo azul-marinho." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Crepúsculo<br /><em>(Twilight)</em></th>
+        <td>O fundo é roxo-escuro, com botões e ícones em tons de violeta.</td>
+        <td><img src={EstiloCrepusculo.src} alt="Janela do Extra Executa na Ordem com fundo roxo e botões violeta." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Floresta<br /><em>(Forest)</em></th>
+        <td>O fundo é verde-escuro e os botões têm um tom de verde mais claro.</td>
+        <td><img src={EstiloFloresta.src} alt="Janela do Extra Executa na Ordem em tons de verde." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Rosa<br /><em>(Rose)</em></th>
+        <td>O fundo é rosa-claro, com letras escuras e detalhes em rosa mais intenso nos ícones.</td>
+        <td><img src={EstiloRosa.src} alt="Janela do Extra Executa na Ordem com fundo rosa-claro e letras escuras." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Geada<br /><em>(Frost)</em></th>
+        <td>O fundo é azul-claro, com letras escuras e uma faixa quase branca atrás dos botões.</td>
+        <td><img src={EstiloGeada.src} alt="Janela do Extra Executa na Ordem em azul-claro e branco." style={{ width: "100%" }} /></td>
+      </tr>
+      <tr>
+        <th scope="row">Carmesim<br /><em>(Crimson)</em></th>
+        <td>O fundo é cor de vinho, com letras claras e botões avermelhados.</td>
+        <td><img src={EstiloCarmesim.src} alt="Janela do Extra Executa na Ordem com fundo cor de vinho e botões avermelhados." style={{ width: "100%" }} /></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
