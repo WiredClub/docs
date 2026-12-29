@@ -41,5 +41,27 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside } from '@astrojs/starlight/components';
+
+O **Controlador de Velocidade de Roller** altera a velocidade dos rollers do quarto. Por padrão, a configuração vem para os rollers funcionarem a cada 0,5 segundo.
 
 <Infobox />
+
+<Aside type="caution" title="Apenas um por quarto">
+O Habbo permite apenas um Controlador de Velocidade de Roller no quarto, pois esse mobi controla todos os rollers.
+</Aside>
+
+## Como usar?
+
+Clique em **Usar** na janela de informações do mobi ou clique duas vezes nele para alterar a velocidade. Também é possível controlar o mobi pela [variável interna `@state`](/referencia/variaveis/internas/mobi/#estado-do-mobi):
+
+| `@state` | Velocidade dos rollers |
+| --- | --- |
+| 0 | 0,5 segundo |
+| 1 | 1 segundo |
+| 2 | 1,5 segundo |
+| 3 | 2 segundos |
+
+## Quando usar?
+
+Use o Controlador de Velocidade de Roller para ajustar o ritmo de deslocamento dos rollers do quarto, por exemplo, para adequá-los à velocidade de um sistema.

@@ -41,5 +41,30 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside } from '@astrojs/starlight/components';
+
+O **Bloqueador de Item de Mão** impede que os usuários soltem ou deem a outra pessoa o item que estão segurando.
+
 
 <Infobox />
+
+<Aside type="note" title="Exceções">
+O [Efeito Wired: Bot dá item de mão](/referencia/efeitos/wf_act_bot_give_handitem/) ainda permite que um bot entregue um item. Além disso, um usuário pode pegar outro item ao interagir com um mobi que o fornece.
+</Aside>
+
+<Aside type="caution" title="Apenas um por quarto">
+O Habbo permite apenas um Bloqueador de Item de Mão no quarto, pois esse mobi controla essa ação para todos os usuários.
+</Aside>
+
+## Como usar?
+
+Clique em **Usar** na janela de informações do mobi ou clique duas vezes nele para bloquear ou liberar a ação de soltar ou dar itens de mão. Também é possível controlar o mobi pela [variável interna `@state`](/referencia/variaveis/internas/mobi/#estado-do-mobi):
+
+| `@state` | Estado |
+| --- | --- |
+| 0 | Desligado: itens de mão podem ser soltos ou dados a outro jogador. |
+| 1 | Ligado: bloqueia essa ação para todos os jogadores. |
+
+## Quando usar?
+
+Use o Bloqueador de Item de Mão quando precisar impedir que jogadores passem ou soltem itens durante uma atividade no quarto.

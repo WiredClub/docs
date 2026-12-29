@@ -16,5 +16,29 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import { Aside } from '@astrojs/starlight/components';
+
+O **Bloqueador de Movimento de Mascotes** impede que os mascotes do quarto se movimentem.
 
 <Infobox />
+
+<Aside type="note" title="Exceção: Efeito Wired">
+Mascotes ainda podem andar quando são controlados pelo [Efeito Wired: Mascote anda até o Mobi](/referencia/efeitos/wf_act_pet_move/).
+</Aside>
+
+<Aside type="caution" title="Apenas um por quarto">
+O Habbo permite apenas um Bloqueador de Movimento de Mascotes no quarto, pois esse mobi controla todos os mascotes.
+</Aside>
+
+## Como usar?
+
+Clique em **Usar** na janela de informações do mobi ou clique duas vezes nele para bloquear ou liberar o movimento dos mascotes. Também é possível controlar o mobi pela [variável interna `@state`](/referencia/variaveis/internas/mobi/#estado-do-mobi):
+
+| `@state` | Estado |
+| --- | --- |
+| 0 | Desligado: mascotes podem andar. |
+| 1 | Ligado: mascotes não podem andar. |
+
+## Quando usar?
+
+Use o Bloqueador de Movimento de Mascotes para impedir que eles circulem pelo quarto enquanto você organiza o espaço ou executa um sistema. Considere que o Efeito Wired: Mascote anda até o Mobi ainda pode fazê-los andar.

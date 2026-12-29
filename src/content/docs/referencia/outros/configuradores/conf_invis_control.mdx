@@ -41,5 +41,29 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside } from '@astrojs/starlight/components';
+
+O **Controlador de Mobi Invisível** altera a visibilidade de todos os mobis do tipo **Invisível** no quarto.
 
 <Infobox />
+
+<Aside type="note" title="Os mobis continuam funcionando">
+Mesmo invisíveis, esses mobis ainda podem ser afetados por Wireds.
+</Aside>
+
+<Aside type="caution" title="Apenas um por quarto">
+O Habbo permite apenas um Controlador de Mobi Invisível no quarto, pois esse mobi controla todos os mobis do tipo Invisível.
+</Aside>
+
+## Como usar?
+
+Clique em **Usar** na janela de informações do mobi ou clique duas vezes nele para alterar a visibilidade. Também é possível controlar o mobi pela [variável interna `@state`](/referencia/variaveis/internas/mobi/#estado-do-mobi):
+
+| `@state` | Estado |
+| --- | --- |
+| 0 | Desligado: mostra todos os mobis Invisíveis. |
+| 1 | Ligado: deixa os mobis Invisíveis para todos os jogadores. |
+
+## Quando usar?
+
+Use o Controlador de Mobi Invisível para mostrar ou ocultar mobis do tipo Invisível no quarto. Como o estado pode ser controlado por Wired, você também pode incluir essa mudança em um sistema automatizado.
