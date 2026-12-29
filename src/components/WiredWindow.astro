@@ -4,9 +4,11 @@ import "@fontsource/ubuntu/latin-500.css";
 import "@fontsource/ubuntu/latin-700.css";
 import "./wired-window/wired-themes.css";
 import "./wired-window/wired-window.css";
+import "./wired-window/hotel-window.css";
 
 import { buildWindow } from "@utils/wiredWindowConfig";
 import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
+import ContractWindow from "./wired-window/ContractWindow.astro";
 import Footer from "./wired-window/Footer.astro";
 import Header from "./wired-window/Header.astro";
 import Section from "./wired-window/Section.astro";
@@ -25,7 +27,7 @@ interface Props {
 
 // Fora de uma página do Starlight, como no llms-full.txt, `starlightRoute` não
 // existe. Nesse caso sai só a descrição, no papel do texto alternativo da imagem.
-type Wired = { classname?: string; name?: string };
+type Wired = { classname?: string; name?: string; product_name?: string };
 let infobox: (Wired & { negative_version?: Wired }) | undefined;
 let insidePage = true;
 try {
@@ -35,9 +37,10 @@ try {
 }
 
 const shown = Astro.props.negative ? infobox?.negative_version : infobox;
-const { classname = shown?.classname ?? "", name = shown?.name ?? "" } = Astro.props;
+// A janela mostra o nome da loja, quando ele é diferente.
+const { classname = shown?.classname ?? "", name = shown?.product_name ?? shown?.name ?? "" } = Astro.props;
 // Algumas fichas trazem o tipo junto do nome, como "WIRED EFEITO: Abrir Interface".
-const shortName = name.replace(/^[^:]+:\s*/, "");
+const shortName = name.replace(/^[^:]+?(:| - )\s*/, "");
 const { label = `Janela interativa do Wired ${shortName}` } = Astro.props;
 const wired = insidePage ? buildWindow(classname) : undefined;
 
@@ -55,10 +58,23 @@ const themeScript = `{
 	<script is:inline set:html={themeScript} />
 )}
 {wired && (
-	<wired-window class="wired-window not-content" role="group" aria-label={label} style={wired.width && `width: ${wired.width}px`} data-pagefind-ignore>
-		<Header kind={wired.kind} name={shortName} hideName={wired.hideName} link={wired.link} targets={wired.targets} />
-		{wired.sections.map((section) => <Section section={section} />)}
-		<Footer />
+	<wired-window
+		class:list={["wired-window not-content", { "wired-window--hotel": wired.hotel }]}
+		role="group"
+		aria-label={label}
+		style={wired.width && !wired.hotel && `width: ${wired.width}px`}
+		data-wired-theme={wired.hotel && "light"}
+		data-pagefind-ignore
+	>
+		{wired.hotel ? (
+			<ContractWindow title={wired.kind} width={wired.width} sections={wired.sections} element={wired.element!} />
+		) : (
+			<>
+				<Header kind={wired.kind} name={shortName} hideName={wired.hideName} link={wired.link} targets={wired.targets} />
+				{wired.sections.map((section) => <Section section={section} />)}
+				<Footer />
+			</>
+		)}
 		{wired.config.variables && <VariablePicker />}
 		<script type="application/json" data-config is:inline set:html={JSON.stringify(wired.config).replaceAll("<", "\\u003c")} />
 	</wired-window>

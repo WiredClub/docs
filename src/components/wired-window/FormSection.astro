@@ -1,0 +1,29 @@
+---
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import SelectField from "./SelectField.astro";
+
+type Props = SectionOf<"form">;
+
+const { title, fields, lists } = Astro.props;
+---
+
+<div class="ww-section ww-section--form" data-section="form">
+	<strong class="ww-label">{t(title)}</strong>
+	<div class="ww-form-fields">
+		{fields.map(({ key, maxLength, error }) => (
+			<label>
+				<span>{t(key)}</span>
+				<input type="text" class="ww-field ww-text" data-text maxlength={maxLength} data-error={error && t(error)} autocomplete="off" spellcheck="false" />
+			</label>
+		))}
+	</div>
+	<div class="ww-form-lists">
+		{lists.map((list) => (
+			<div>
+				<span>{t(list.title)}</span>
+				<SelectField {...list} label={t(list.title)} />
+			</div>
+		))}
+	</div>
+</div>

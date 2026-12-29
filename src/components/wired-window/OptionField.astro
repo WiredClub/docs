@@ -17,7 +17,7 @@ interface Props {
 const { field, label, active } = Astro.props;
 ---
 
-<fieldset class="ww-option-field" data-option-field data-clears={field.kind === "checks" && field.clears ? "" : undefined} disabled={!active}>
+<fieldset class:list={["ww-option-field", { "ww-option-field--stacked": field.kind === "numbers" && field.stacked }]} data-option-field data-clears={field.kind === "checks" && field.clears ? "" : undefined} disabled={!active}>
 	{field.kind === "select" && <SelectField {...field} label={label} />}
 	{field.kind === "text" && (
 		<label class="ww-option-text">
@@ -36,10 +36,23 @@ const { field, label, active } = Astro.props;
 		</label>
 	)}
 	{field.kind === "copy" && <input type="text" class="ww-field ww-text" value={field.text} readonly aria-label={label} />}
-	{field.kind === "numbers" && field.fields.map(({ key, initial }, index) => (
+	{field.kind === "area" && (
+		<textarea
+			class="ww-field ww-text"
+			data-text
+			data-allowed={field.allowed}
+			maxlength={field.maxLength}
+			autocomplete="off"
+			spellcheck="false"
+			placeholder={t(field.placeholder)}
+			aria-label={label}
+			style={`height: ${field.height}px`}
+		></textarea>
+	)}
+	{field.kind === "numbers" && field.fields.map(({ key, initial, width = field.width }, index) => (
 		<>
-			{index > 0 && <span>-</span>}
-			<NumberInput text={key && t(key)} label={key ? undefined : label} initial={initial} width={field.width} />
+			{index > 0 && !field.stacked && <span>-</span>}
+			<NumberInput text={key && t(key)} label={key ? undefined : label} initial={initial} width={width} />
 		</>
 	))}
 	{field.kind === "checks" && field.options.map((option) => <CheckOption option={option} checked={field.checked} />)}

@@ -41,6 +41,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 O **Contrato de Troca** define os itens envolvidos em uma transação de troca. A [Visão Geral dos Contratos](/referencia/contratos/visao-geral/) explica o papel dos contratos e a relação deles com os baús.
 
@@ -50,12 +51,20 @@ O **Contrato de Troca** define os itens envolvidos em uma transação de troca. 
 
 A janela deste contrato aparece com o título **Contrato de Negociação**. Nela, você define os requisitos de pagamento e o que o usuário recebe. Use o contrato com o [Efeito: Iniciar Transação](/referencia/efeitos/wf_act_init_transaction/). Nos [registros de transação do quarto](/referencia/ferramentas-do-criador/baus/#tipos-de-transação), as transações dele aparecem com o tipo `CONTRACT_TRADE`.
 
-![Janela Contrato de Negociação com o quadro Opção de Pagamento 1 em Requisitos de pagamento, o botão Adicionar outra opção de pagamento e o quadro Recompensas em O usuário recebe.](@assets/wf_contract_trade/01-janela-do-wired.png)
+<WiredWindow label="Janela Contrato de Negociação com o quadro Opção de Pagamento 1 em Requisitos de pagamento, o botão Adicionar outra opção de pagamento e o quadro Recompensas em O usuário recebe." />
 
 ### Requisitos de pagamento
 
-O quadro **Opção de Pagamento 1** tem um botão **+**. Abaixo dele fica o botão **Adicionar outra opção de pagamento**.
+O quadro **Opção de Pagamento 1** tem um botão **+**. Abaixo dele fica o botão **Adicionar outra opção de pagamento**. São até três opções, com até cinco elementos em cada uma.
+
+O botão **+** abre a janela **Adicionar elemento ao contrato**:
+
+- **Tipo de elemento:** **Créditos** ou **Mobi**. **Créditos** vem marcado.
+- **Quantidade:** o valor começa em **1**. O limite é de 100000 créditos ou 500 mobis.
+- **Seleção do tipo de item:** com **Créditos**, essa seção fica desativada. Ela tem o campo **Código do mobi**, que não é editável, o campo **Buscar** e uma tabela com as colunas **Nome do mobi**, **Código do mobi** e **Tipo**. Mobis que não podem ser negociados não são aceitos.
+
+No jogo, a tabela lista todos os mobis. Na janela desta página, ela tem só alguns, como exemplo.
 
 ### O usuário recebe
 
-O quadro **Recompensas** tem um botão **+**.
+O quadro **Recompensas** tem um botão **+**, que abre a mesma janela, e aceita até cinco elementos.

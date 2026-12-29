@@ -7,10 +7,12 @@
 // Cada categoria tem o próprio arquivo em wired-windows/.
 
 import { CONDITIONS } from "./wired-windows/conditions";
+import { CONTRACTS } from "./wired-windows/contracts";
 import { EFFECTS } from "./wired-windows/effects";
 import { EXTRAS } from "./wired-windows/extras";
 import { SELECTORS } from "./wired-windows/selectors";
 import { TRIGGERS } from "./wired-windows/triggers";
+import { VARIABLES } from "./wired-windows/variables";
 import type { WiredWindowDefinition } from "./wired-windows/types";
 
 export * from "./wired-windows/types";
@@ -24,4 +26,6 @@ export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
 	...CONDITIONS,
 	...SELECTORS,
 	...EXTRAS,
+	...VARIABLES,
+	...CONTRACTS,
 };

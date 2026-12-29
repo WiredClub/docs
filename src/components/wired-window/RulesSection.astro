@@ -1,0 +1,25 @@
+---
+// Quadros de um contrato, com os elementos de cada um. O script cria os elementos.
+import { t } from "@utils/wiredTexts";
+import { MAX_RULES } from "@utils/wiredContract";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"rules">;
+
+const { id, title, rule, several } = Astro.props;
+const names = Array.from({ length: several ? MAX_RULES : 1 }, (_, index) => t(rule, { i: index + 1 }));
+---
+
+<div class="ww-section" data-section="rules" data-id={id}>
+	<strong class="ww-label">{t(title)}</strong>
+	{names.map((name, index) => (
+		<div class="ww-rule" role="group" aria-label={name} data-rule hidden={index > 0}>
+			<span>{name}</span>
+			{index > 0 && <button type="button" class="ww-remove" data-rule-remove aria-label={`Remover ${name}`}></button>}
+			<div class="ww-elements">
+				<button type="button" class="ww-button ww-element-add" data-element-add aria-label={t("wiredcontracts.add_element.title")}></button>
+			</div>
+		</div>
+	))}
+	{several && <button type="button" class="ww-action ww-action--wide" data-rule-add>{t("wiredcontracts.payment_add_more")}</button>}
+</div>

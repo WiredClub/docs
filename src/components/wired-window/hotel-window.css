@@ -1,0 +1,352 @@
+/* Janelas dos Contratos, com a moldura azul do hotel. Elas não acompanham os temas. */
+.wired-window--hotel {
+	--ww-body: #e9e9e1;
+	--ww-text: #000;
+	--ww-field-ink: #000;
+	--ww-placeholder: #808080;
+	--ww-border: #000;
+	--ww-popup: #fff;
+	--ww-option-active: #dcdcdc;
+	--ww-button: linear-gradient(#f3f3f3, #f3f3f3) 1px 1px / calc(100% - 2px) 10px no-repeat #d9d9d9;
+	--ww-button-border: #000;
+
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px;
+	width: auto;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font-size: 12.3px;
+	line-height: 17px;
+}
+
+.ww-frame {
+	position: relative;
+	max-width: 100%;
+	padding: 0 2px 5px;
+	border: 1px solid #000;
+	border-radius: 7px;
+	background: var(--ww-body);
+	box-shadow: inset 0 0 0 2px #fff;
+}
+
+.ww-frame-bar {
+	position: relative;
+	height: 32px;
+	margin-inline: -2px;
+	padding: 7px 30px;
+	border-bottom: 1px solid #030f18;
+	border-radius: 6px 6px 0 0;
+	background: #367897;
+	box-shadow: inset 2px 0 #408caf, inset -2px 0 #408caf, inset 0 2px #408caf;
+	color: #fff;
+	font-weight: 700;
+	font-size: 12.1px;
+	text-align: center;
+}
+
+.wired-window .ww-frame-close {
+	position: absolute;
+	top: 7px;
+	right: 8px;
+	width: 19px;
+	height: 20px;
+	background: url("../../assets/wired-window/hotel/close.png");
+	image-rendering: pixelated;
+}
+
+.wired-window .ww-frame-close:hover { filter: brightness(1.1); }
+
+/* Seções */
+.wired-window--hotel .ww-section {
+	margin: 0;
+	padding: 7px 5px;
+	border-color: #b5b5b5;
+	box-shadow: none;
+}
+
+.wired-window--hotel .ww-label {
+	margin-bottom: 7px;
+	font-size: inherit;
+	line-height: 17px;
+}
+
+.wired-window--hotel .ww-label::first-line { line-height: 17px; }
+.wired-window--hotel .ww-label:has(+ .ww-fold + [hidden]) { margin-bottom: 0; }
+.wired-window--hotel .ww-field-wrap { margin-top: 0; }
+.wired-window--hotel .ww-fold { top: 11px; right: 5px; }
+
+.wired-window--hotel .ww-side-by-side {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+}
+
+.wired-window--hotel .ww-side-by-side .ww-section + .ww-section { border-inline-start: 1px solid #b5b5b5; }
+
+/* Campos */
+.wired-window--hotel .ww-field {
+	height: 24px;
+	border-radius: 7px;
+	background: #fff;
+	box-shadow: none;
+}
+
+.wired-window--hotel .ww-text,
+.wired-window--hotel .ww-number .ww-field { padding-inline: 7px; }
+.wired-window--hotel .ww-number .ww-field { height: 24px; }
+.wired-window--hotel .ww-number label { padding: 0; }
+.wired-window--hotel textarea.ww-text { padding-block: 3px 0; line-height: 14px; }
+
+.wired-window--hotel .ww-choices { display: grid; gap: 4px; margin: 0; }
+
+.wired-window--hotel .ww-choice {
+	min-height: 17px;
+	padding: 0 0 0 21px;
+	line-height: 17px;
+}
+
+.wired-window--hotel .ww-choice::before {
+	top: 1px;
+	width: 14px;
+	height: 14px;
+	border: 0;
+	border-radius: 0;
+	background: url("../../assets/wired-window/hotel/radio.png");
+	box-shadow: none;
+	image-rendering: pixelated;
+}
+
+.wired-window--hotel .ww-choice[aria-checked="true"]::before { background: url("../../assets/wired-window/hotel/radio-on.png"); }
+
+.wired-window--hotel .ww-check--row { gap: 6px; margin-block: 5px 0; line-height: 17px; }
+.wired-window--hotel .ww-check--row span { padding: 0; }
+
+.wired-window--hotel .ww-check input {
+	width: 15px;
+	height: 15px;
+	margin-top: 1px;
+	border: 2px solid #000;
+	border-radius: 1px;
+	background: linear-gradient(#b5b5b5 1px, #fff 1px);
+}
+
+.wired-window--hotel .ww-check input:checked {
+	border: 0;
+	background: url("../../assets/wired-window/hotel/check.png");
+	image-rendering: pixelated;
+}
+
+.wired-window--hotel .ww-check input:checked::before { content: none; }
+
+.wired-window--hotel .ww-select { border-bottom-width: 2px; }
+.wired-window--hotel .ww-select .ww-field-text { padding-inline-start: 7px; }
+
+.wired-window--hotel .ww-select .ww-icon {
+	width: 12px;
+	height: 20px;
+	margin: 1px 2px 0 0;
+	padding: 0 4px;
+	border-inline-start: 1px solid #000;
+	background: url("../../assets/wired-window/hotel/arrow-down.png") center 6px no-repeat #ccc;
+}
+
+.wired-window--hotel .ww-options { padding: 1px; border-bottom-width: 2px; border-radius: 7px; box-shadow: none; }
+.wired-window--hotel .ww-option { height: 23px; padding-inline: 8px; }
+
+/* Botões */
+.wired-window--hotel .ww-action {
+	width: calc(50% - 6px);
+	height: 24px;
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	box-shadow: none;
+	font-weight: 400;
+	font-size: inherit;
+}
+
+.wired-window--hotel .ww-action--wide { width: 100%; margin-top: 5px; }
+
+.wired-window--hotel .ww-section .ww-action:disabled {
+	border-bottom-width: 1px;
+	background: #9b9b9b;
+}
+
+.wired-window--hotel .ww-footer {
+	margin: 0;
+	padding: 7px 5px 0;
+	border-color: #b5b5b5;
+	box-shadow: none;
+}
+
+/* Quadros de um contrato */
+.ww-rule {
+	position: relative;
+	height: 68px;
+	padding: 2px 5px;
+	border: 1px solid #000;
+	border-radius: 7px;
+	background: #d9d9d9;
+}
+
+.ww-rule + .ww-rule { margin-top: 5px; }
+.ww-rule > span { padding-inline-start: 2px; }
+.ww-elements { display: flex; gap: 6px; margin-top: 1px; }
+
+.wired-window .ww-element-add {
+	width: 22px;
+	height: 22px;
+	margin: 9px 0 0 2px;
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	background:
+		url("../../assets/wired-window/hotel/plus.png") center no-repeat,
+		var(--ww-button);
+	box-shadow: none;
+	image-rendering: pixelated;
+}
+
+.wired-window .ww-element-add:disabled {
+	border-bottom-width: 1px;
+	background: url("../../assets/wired-window/hotel/plus.png") center no-repeat #9b9b9b;
+	opacity: 0.5;
+}
+
+.ww-element { position: relative; }
+
+.wired-window .ww-element > button:first-child {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border: 1px solid #000;
+	border-radius: 7px;
+	background: #eee;
+}
+
+.wired-window .ww-element > button:first-child:hover { background: #fff; }
+
+.ww-element span {
+	position: absolute;
+	right: 2px;
+	bottom: 1px;
+	padding: 0 3px;
+	border: 1px solid #000;
+	border-radius: 4px;
+	background: rgb(204 204 204 / 0.8);
+	color: #222;
+	font-weight: 700;
+	font-size: 10px;
+	line-height: 11px;
+}
+
+.ww-credits {
+	width: 25px;
+	height: 18px;
+	background: url("../../assets/wired-window/hotel/credits.png");
+	image-rendering: pixelated;
+}
+
+.wired-window .ww-remove {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 15px;
+	height: 15px;
+	border: 1px solid #777;
+	border-radius: 4px;
+	background: url("../../assets/wired-window/close.png") center / 7px no-repeat #ddd;
+	image-rendering: pixelated;
+}
+
+.wired-window .ww-rule > .ww-remove { top: 3px; right: 3px; }
+
+/* No jogo, o botão de remover só aparece com o ponteiro em cima. */
+@media (hover: hover) {
+	.ww-element:not(:hover, :focus-within) > .ww-remove,
+	.ww-rule:not(:hover, :focus-within) > .ww-remove { opacity: 0; }
+}
+
+/* Tabela de mobis */
+.ww-furni-icon {
+	position: absolute;
+	top: 7px;
+	right: 5px;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 4px;
+	background: #dadada;
+}
+
+.ww-furni-icon img,
+.ww-element img { max-width: 40px; max-height: 40px; }
+
+.ww-furni-field {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-bottom: 5px;
+	padding-inline-start: 2px;
+}
+
+.wired-window .ww-furni-field input { width: 160px; }
+
+.ww-table {
+	height: 234px;
+	padding: 5px;
+	overflow: hidden;
+	border: 1px solid #5d5d5b;
+	border-radius: 7px;
+	background: #fff;
+}
+
+.wired-window .ww-table-row {
+	display: grid;
+	grid-template-columns: 5fr 3fr 2fr;
+	width: 100%;
+	height: 20px;
+	padding-top: 1px;
+	color: #333;
+	font-size: 12px;
+	text-align: start;
+	white-space: nowrap;
+}
+
+.wired-window .ww-table-row[hidden] { display: none; }
+
+.ww-table-row span {
+	overflow: hidden;
+	padding-inline: 5px;
+	text-overflow: ellipsis;
+}
+
+.wired-window .ww-table-head {
+	height: 24px;
+	padding-top: 2px;
+	border-bottom: 1px solid #b1b1b1;
+	color: #000;
+	font-weight: 700;
+}
+
+.ww-table-rows > :nth-child(odd of :not([hidden])) { background: #eaeaea; }
+.ww-table-rows > :nth-child(even of :not([hidden])) { background: #f9f9f9; }
+.ww-table-rows > .ww-table-row[aria-selected="true"] { background: #b8e2fc; }
+.wired-window .ww-table-row:focus-visible { outline-offset: -2px; }
+
+.ww-table-count { padding: 5px 2px 0; opacity: 0.5; }
+.wired-window--hotel .ww-when:disabled .ww-section .ww-table-count { opacity: 0.25; }
+
+.ww-element-window { max-width: 100%; }
+
+.wired-window .ww-caption {
+	max-width: 420px;
+	margin: 6px 0 0;
+	color: var(--sl-color-gray-2);
+	font-size: 13px;
+	line-height: 18px;
+}

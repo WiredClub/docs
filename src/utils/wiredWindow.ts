@@ -1,8 +1,11 @@
 // Comportamento de <WiredWindow />. O componente entrega o HTML pronto e a
 // configuração em JSON; aqui fica o estado da janela e o que cada clique muda.
 
+import { COLUMN_TYPES, DEPENDENT_COLUMNS, nextColumn } from "../data/wiredColumns";
 import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
+import { WiredContract } from "./wiredContract";
 import { drawFloor, keyOf, tileAt, tilesBetween, type Tile } from "./wiredFloor";
+import { xpForLevel } from "./wiredLevels";
 
 export type Target = "furni" | "user" | "global" | "context";
 
@@ -56,7 +59,7 @@ export interface WindowConfig {
 	amounts: { min: number; max: number; initial: number; step: number }[];
 	numbers: { min: number; max: number; initial: number; decimal?: true }[];
 	references: ReferenceConfig[];
-	/** Quantas linhas de dataframe guardam o valor em uma variável de contexto. */
+	/** Quantos campos escolhem uma variável de contexto por conta própria. */
 	captures: number;
 	/** Entradas de interface que a lista mostra, pelo nome completo. */
 	inputs?: { paths: string[]; placeholder: string; error: string };
@@ -93,7 +96,7 @@ interface State {
 	amounts: number[];
 	numbers: number[];
 	references: Reference[];
-	/** Variável escolhida em cada linha de um dataframe recebido. */
+	/** Variável escolhida em cada campo que só aceita as de contexto. */
 	captures: (string | undefined)[];
 	/** Entrada escolhida em cada linha. A que ainda não tem nenhuma fica vazia. */
 	inputs: string[];
@@ -167,6 +170,8 @@ export class WiredWindow extends HTMLElement {
 	private history: Partial<Record<Target, string[]>> = {};
 	/** Listas que já mostraram o aviso delas. O jogo só mostra na primeira vez. */
 	private noticed = new Set<SelectConfig>();
+	/** Só nas janelas dos Contratos. */
+	private contract?: WiredContract;
 
 	connectedCallback() {
 		if (this.config) return;
@@ -187,6 +192,7 @@ export class WiredWindow extends HTMLElement {
 		document.addEventListener("pointerdown", this.onOutside);
 		document.addEventListener("wired-theme", this.markTheme);
 		this.markTheme();
+		this.contract = this.createContract();
 		this.reset();
 	}
 
@@ -234,6 +240,7 @@ export class WiredWindow extends HTMLElement {
 
 	private reset() {
 		this.closePopups();
+		this.contract?.reset();
 		this.state = this.initialState();
 		for (const picker of this.all("[data-picker]")) picker.dataset.tab = "user_created";
 		for (const select of this.all("[data-select]")) {
@@ -295,6 +302,9 @@ export class WiredWindow extends HTMLElement {
 		});
 		this.all("[data-reference]").forEach((field, index) => this.renderReference(field, index, syncInputs));
 		this.followVariable();
+		this.contract?.render();
+		this.renderLevels();
+		this.renderColumns();
 		this.renderInputs();
 		this.renderFloor();
 		this.renderDelay(syncInputs);
@@ -312,10 +322,17 @@ export class WiredWindow extends HTMLElement {
 		if (!input) return;
 		const { state } = this;
 		const flat = (path = "") => path.replace("@", "").replace("~", "").replaceAll(".", "_");
-		const path = state.variables[state.target];
+		const { follows } = input.dataset;
+		const path = follows ? this.optionIn(follows) : state.variables[state.target];
 		if (path !== state.namedAfter && (!input.value || input.value === flat(state.namedAfter))) input.value = flat(path);
 		state.namedAfter = path;
 		this.renderName(input);
+	}
+
+	/** Texto da opção escolhida em uma lista, pelo `data-id` dela. */
+	private optionIn(id: string) {
+		const index = this.all("[data-select]").indexOf(this.one(`[data-id="${id}"]`));
+		return this.config.selects[index].texts[this.state.selects[index]];
 	}
 
 	/** O jogo troca os espaços por sublinhados e mostra como o nome entra no texto. */
@@ -323,7 +340,27 @@ export class WiredWindow extends HTMLElement {
 		const name = input.value.replace(/[^\w ]/g, "").replaceAll(" ", "_").toLowerCase();
 		if (input.value !== name) input.value = name;
 		const section = input.closest<HTMLElement>("[data-section]")!;
-		this.one("[data-name-preview]", section).textContent = `${section.dataset.mark}(${name})`;
+		if (section.dataset.mark) this.one("[data-name-preview]", section).textContent = `${section.dataset.mark}(${name})`;
+	}
+
+	private suggestLabels() {
+		for (const input of this.all<HTMLInputElement>("[data-suggested]")) input.value = input.defaultValue;
+	}
+
+	private renderLevels() {
+		const section = this.querySelector<HTMLElement>("[data-section='levels']");
+		if (!section) return;
+		const group = this.one(`[data-id="${section.dataset.mode}"]`);
+		const mode = Number(this.chosenIn(section.dataset.mode!));
+		const field = this.all("[data-option-field]", group)[mode];
+		const inputs = this.all("[data-number]");
+		const numbers = this.all("[data-number]", field).map((input) => this.state.numbers[inputs.indexOf(input)]);
+		const text = field.querySelector("textarea")?.value ?? "";
+		for (const xp of this.all("[data-level-xp]", section)) {
+			const value = xpForLevel(Number(xp.dataset.levelXp), { mode, numbers, text });
+			// O jogo não traduz este aviso.
+			xp.textContent = value === null ? "Unreachable level" : String(value);
+		}
 	}
 
 	/** O campo de uma opção vem logo depois dela e só vale com ela marcada. */
@@ -388,6 +425,7 @@ export class WiredWindow extends HTMLElement {
 		}
 		if ("choices" in field.dataset) return String(state.choices[position("[data-choices]")]);
 		if ("check" in field.dataset) return state.checks[position("[data-check]")] ? "on" : "off";
+		if (field.dataset.section === "rules") return this.contract!.hasCredits(field) ? "on" : "off";
 		if (field.dataset.section === "source") return state.sources[position("[data-section='source']")].target ?? state.target;
 		const variable = this.leaves(state.target).find(({ path }) => path === state.variables[state.target]);
 		return !variable ? "" : variable.access.includes("value") ? "value" : "flag";
@@ -418,7 +456,11 @@ export class WiredWindow extends HTMLElement {
 		const select = option.closest<HTMLElement>("[data-select]")!;
 		const index = this.all("[data-select]").indexOf(select);
 		if (this.state.selects[index] !== Number(option.dataset.option)) return;
-		const { levels } = this.config.selects[index];
+		const { levels, placeholder } = this.config.selects[index];
+		if (placeholder) {
+			this.state.selects[index] = -1;
+			return;
+		}
 		const shown = this.all("[data-option]", select)
 			.filter(({ dataset }) => !dataset.shownWhen || this.holds(JSON.parse(dataset.shownWhen)))
 			.map(({ dataset }) => Number(dataset.option));
@@ -523,6 +565,9 @@ export class WiredWindow extends HTMLElement {
 		type.className = `ww-reference-type ww-target--${reference.target}`;
 		type.innerHTML = `<i class="ww-icon ww-icon--type-${reference.target}"></i>`;
 
+		// Sem o quadro das fontes, o campo só aceita um tipo de variável.
+		const source = field.querySelector<HTMLFieldSetElement>("fieldset");
+		if (!source) return;
 		this.markTarget(field, reference.target);
 		this.renderSource(field, config, reference.sources, reference.target);
 
@@ -531,7 +576,7 @@ export class WiredWindow extends HTMLElement {
 			same.checked = reference.sameHolder;
 			same.disabled = !this.sameHolderAllowed(reference);
 		}
-		this.one<HTMLFieldSetElement>("fieldset", field).disabled = this.sameHolderActive(reference);
+		source.disabled = this.sameHolderActive(reference);
 	}
 
 	/** Um campo escondido ou desativado não é conferido. */
@@ -560,6 +605,7 @@ export class WiredWindow extends HTMLElement {
 		}
 
 		const { dataset } = button;
+		if (this.contract?.click(button)) return;
 		if (dataset.open) this.togglePopup(button);
 		else if (dataset.dialog) this.closeDialog(dataset.dialog === "ok");
 		else if (dataset.themeOption) this.chooseTheme(button);
@@ -582,6 +628,7 @@ export class WiredWindow extends HTMLElement {
 		else if (button.matches(".ww-picking")) this.choosePicks(button);
 		else if (button.matches("[data-advanced-toggle]")) this.toggleAdvanced();
 		else if (button.matches("[data-fold-toggle]")) this.toggleFold(button);
+		else if (button.matches("[data-suggest]")) this.suggestLabels();
 		else if (button.matches("[data-save]")) this.save();
 		else if (button.matches("[data-reset]")) this.reset();
 	}
@@ -594,6 +641,10 @@ export class WiredWindow extends HTMLElement {
 		else if (input.matches("[data-amount-text]")) this.typeAmount(input);
 		else if (input.matches("[data-number]")) this.typeNumber(input);
 		else if (input.matches("[data-name]")) this.renderName(input);
+		else if (input.matches("[data-allowed]")) {
+			input.value = input.value.replace(new RegExp(`[^${input.dataset.allowed}]`, "g"), "");
+			this.renderLevels();
+		}
 		else if (input.matches(".ww-reference input")) {
 			const { reference, config } = this.referenceOf(input)!;
 			this.setReferenceText(reference, config, input.value);
@@ -704,6 +755,7 @@ export class WiredWindow extends HTMLElement {
 		const { state } = this;
 		const error = this.saveError();
 		if (error) return this.openDialog(this.config.texts.error, error, false);
+		this.contract?.close();
 
 		for (const input of this.all<HTMLInputElement>("[data-key]")) input.value = this.normalizeKey(input.value);
 		this.remember(state.target, state.variables[state.target]);
@@ -720,6 +772,8 @@ export class WiredWindow extends HTMLElement {
 		const keys: string[] = [];
 		if (inputs && chosen.join("") && (chosen.includes("") || new Set(chosen).size < chosen.length)) return inputs.error;
 		if (rowErrors && this.config.captures) return this.captureError(rowErrors);
+		const missing = this.missingError();
+		if (missing) return missing;
 		for (const field of this.all("[data-reference]")) {
 			const { reference, config } = this.referenceOf(field)!;
 			const error = this.isActive(field) ? this.referenceError(reference, config) : "";
@@ -735,6 +789,16 @@ export class WiredWindow extends HTMLElement {
 			if (rowError) return rowErrors.row.replace("%number%", row.dataset.row!).replace("%error%", rowError);
 			if (keys.includes(key)) return rowErrors.keyRepeated;
 			keys.push(key);
+		}
+		return "";
+	}
+
+	/** Erro do primeiro campo com um texto curto demais ou sem a variável de que precisa. */
+	private missingError() {
+		for (const field of this.all("[data-error]")) {
+			if (field.closest("fieldset:disabled, [data-column][hidden]")) continue;
+			const missing = field instanceof HTMLInputElement ? field.value.length < Number(field.dataset.min ?? 1) : !this.selectedIn(field);
+			if (missing) return field.dataset.error!;
 		}
 		return "";
 	}
@@ -836,6 +900,8 @@ export class WiredWindow extends HTMLElement {
 		if (wasOpen) return;
 
 		const popup = this.one("[data-popup]", button.closest<HTMLElement>("[data-popup-root]")!);
+		// Uma lista sem nenhuma opção não abre.
+		if (popup.dataset.popup === "select" && this.all("[data-option]", popup).every(({ hidden }) => hidden)) return;
 		popup.hidden = false;
 		button.setAttribute("aria-expanded", "true");
 
@@ -864,7 +930,9 @@ export class WiredWindow extends HTMLElement {
 	private chooseOption(button: HTMLElement) {
 		const field = button.closest<HTMLElement>("[data-select]")!;
 		const index = this.all("[data-select]").indexOf(field);
+		const before = this.state.selects[index];
 		this.state.selects[index] = Number(button.dataset.option);
+		if (field.closest("[data-section='columns']")) this.fitColumns(field, before);
 		this.closePopups();
 		this.fitReferences();
 		this.render(true);
@@ -874,6 +942,80 @@ export class WiredWindow extends HTMLElement {
 		if (select.notice?.option !== select.ids[this.state.selects[index]] || this.noticed.has(select)) return;
 		this.noticed.add(select);
 		this.openDialog(select.notice.title, select.notice.body, false, () => this.one("[data-open]", field).focus());
+	}
+
+	// ── Colunas do Placar ──────────────────────────────────────────
+
+	/** As listas de tipo e largura de cada coluna, pela posição delas entre as listas da janela. */
+	private columns() {
+		const lists = this.all("[data-select]");
+		return this.all("[data-column]").map((element) => {
+			const [type, width] = this.all("[data-select]", element).map((list) => lists.indexOf(list));
+			return {
+				element,
+				type,
+				width,
+				name: this.one<HTMLInputElement>("[data-column-name]", element),
+				typeId: () => this.config.selects[type].ids[this.state.selects[type]],
+			};
+		});
+	}
+
+	/** Uma coluna nova começa com um tipo ainda sem uso. O nome e a largura que ninguém mudou acompanham o tipo. */
+	private fitColumns(field: HTMLElement, before: number) {
+		const columns = this.columns();
+		const index = this.all("[data-select]").indexOf(field);
+		const { ids } = this.config.selects[index];
+		const { selects } = this.state;
+
+		if (field.closest("[data-columns-count]")) {
+			const [from, to] = [Number(ids[before]), Number(ids[selects[index]])].sort((a, b) => a - b);
+			for (let position = from; position < to; position++) {
+				const { type, width, name } = columns[position];
+				const next = nextColumn(columns.slice(0, position).map(({ typeId }) => typeId()));
+				selects[type] = this.config.selects[type].ids.indexOf(next);
+				selects[width] = COLUMN_TYPES[next].width;
+				name.value = COLUMN_TYPES[next].name;
+			}
+			return;
+		}
+
+		const column = columns.find(({ type }) => type === index);
+		if (!column) return;
+		const [old, now] = [COLUMN_TYPES[ids[before]], COLUMN_TYPES[column.typeId()]];
+		if (column.name.value === old.name) column.name.value = now.name;
+		if (selects[column.width] === old.width) selects[column.width] = now.width;
+	}
+
+	private renderColumns() {
+		const count = this.querySelector<HTMLElement>("[data-columns-count] [data-select]");
+		if (!count) return;
+		const index = this.all("[data-select]").indexOf(count);
+		const shown = Number(this.config.selects[index].ids[this.state.selects[index]]);
+		const columns = this.columns();
+		columns.forEach(({ element }, position) => (element.hidden = position >= shown));
+		this.one("[data-columns-info]").hidden = !columns.slice(0, shown).some(({ typeId }) => DEPENDENT_COLUMNS.includes(typeId()));
+	}
+
+	// ── Contratos ──────────────────────────────────────────────────
+
+	private createContract() {
+		const element = this.querySelector<HTMLElement>("[data-element-window]");
+		if (!element) return undefined;
+		const type = this.all("[data-choices]").indexOf(this.one("[data-choices]", element));
+		const input = this.one<HTMLInputElement>("[data-number]", element);
+		const amount = this.all("[data-number]").indexOf(input);
+		return new WiredContract(this, element, {
+			read: () => ({ type: this.state.choices[type], amount: this.state.numbers[amount] }),
+			write: (values) => {
+				this.state.choices[type] = values.type;
+				this.state.numbers[amount] = values.amount;
+				this.setInputError(input, "");
+				this.render(true);
+			},
+			render: () => this.render(),
+			alert: (text) => this.openDialog(this.config.texts.error, text, false, () => input.focus()),
+		});
 	}
 
 	private chooseTheme(button: HTMLElement) {
@@ -945,6 +1087,7 @@ export class WiredWindow extends HTMLElement {
 		if (value < min || value > max) return this.setInputError(input, this.betweenText(min, max));
 		this.state.numbers[index] = value;
 		this.setInputError(input, "");
+		this.renderLevels();
 		this.renderFloor();
 	}
 
@@ -1026,7 +1169,8 @@ export class WiredWindow extends HTMLElement {
 
 	/** O que uma variável precisa ter para servir no campo dessa lista. */
 	private requiresIn(picker: HTMLElement) {
-		if (this.captureOf(picker) >= 0) return "write";
+		const capture = this.all("[data-capture]")[this.captureOf(picker)];
+		if (capture) return capture.dataset.capture;
 		const inside = this.referenceOf(picker);
 		if (!inside) return this.config.requires;
 		return this.needsText(inside.config) ? "text" : "value";

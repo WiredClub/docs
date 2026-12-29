@@ -63,17 +63,19 @@ export function buildWindow(classname: string) {
 		throw new Error(`<WiredWindow />: não há janela descrita para "${classname}" em src/data/wired-windows/`);
 	}
 
-	const all = flatten(definition.sections);
+	const all = flatten([...definition.sections, ...(definition.element ?? [])]);
 	const ofKind = <K extends WiredSection["kind"]>(kind: K) =>
 		all.filter((section): section is SectionOf<K> => section.kind === kind);
 
-	const variable = ofKind("variable")[0];
+	// Uma variável com tipo próprio não acompanha os botões da janela.
+	const variable = ofKind("variable").find(({ own }) => !own);
 	const references = ofKind("reference");
 	const sources = ofKind("source");
 	const confirm = ofKind("checks").find((section) => section.confirm)?.confirm;
 	const target: VariableTarget = variable?.initial ?? definition.targets?.initial ?? "user";
 	const inputs = ofKind("inputs")[0]?.inputs;
-	const captures = ofKind("capture").length;
+	const captureRows = ofKind("capture").length;
+	const captures = captureRows + ofKind("variable").filter(({ own }) => own).length;
 
 	const lists = [...sources, ...references].flatMap(keysOf).map((key) => PICK_LISTS[key]);
 	const dualPicks = lists.includes(1) && lists.includes(2);
@@ -93,6 +95,8 @@ export function buildWindow(classname: string) {
 		},
 		selects: all.flatMap((section) => [
 			...(section.kind === "select" ? [selectConfig(section)] : []),
+			...(section.kind === "form" ? section.lists.map(selectConfig) : []),
+			...(section.kind === "columns" ? [section.count, ...section.columns.flatMap(({ type, width }) => [type, width])].map(selectConfig) : []),
 			...(section.kind === "reference" && section.unit ? [selectConfig(section.unit)] : []),
 			...optionFields(section).flatMap((field) => (field.kind === "select" ? [selectConfig(field)] : [])),
 		]),
@@ -125,7 +129,7 @@ export function buildWindow(classname: string) {
 			collapse: t("wiredfurni.params.sources.collapse"),
 			variableOrEmpty: t("wiredfurni.params.variables.reference_value.variable_or_empty"),
 		},
-		rowErrors: ofKind("row").length || captures
+		rowErrors: ofKind("row").length || captureRows
 			? {
 					row: t("wiredfurni.params.link.row_error"),
 					keyLength: t("wiredfurni.error.link.key_length"),
@@ -168,8 +172,18 @@ export function buildWindow(classname: string) {
 		return section;
 	};
 
-	const { kind, hideName, link, targets, width } = definition;
-	return { kind, hideName, link, targets, width, sections: definition.sections.map(view), config };
+	const { kind, hideName, link, targets, width, hotel, element } = definition;
+	return {
+		kind,
+		hideName,
+		link,
+		targets,
+		width,
+		hotel,
+		sections: definition.sections.map(view),
+		element: element?.map(view),
+		config,
+	};
 }
 
 /** O que vem escolhido em cada seção com `id`, no formato das condições. */
@@ -177,11 +191,12 @@ function initialChoices(sections: WiredSection[], target: VariableTarget) {
 	const choices: Record<string, string> = {};
 	for (const section of sections) {
 		if (!section.id) continue;
-		if (section.kind === "select") choices[section.id] = section.options[section.initial ?? 0].id;
+		if (section.kind === "select") choices[section.id] = section.options[section.initial ?? (section.placeholder ? -1 : 0)]?.id ?? "";
 		else if (section.kind === "choice") choices[section.id] = String(section.initial ?? 0);
 		else if (section.kind === "source") choices[section.id] = section.target ?? target;
 		else if (section.kind === "group") choices[section.id] = section.checked ? "on" : "off";
 		else if (section.kind === "checks") choices[section.id] = section.checked?.length ? "on" : "off";
+		else if (section.kind === "rules") choices[section.id] = "off";
 		else choices[section.id] = choices[`${section.id}.created`] = choices[`${section.id}.text`] = "";
 	}
 	return choices;
@@ -204,7 +219,7 @@ function optionFields(section: WiredSection): OptionField[] {
 }
 
 function numberFields(section: WiredSection): NumberField[] {
-	if (section.kind === "numbers" || section.kind === "select") return section.fields ?? [];
+	if (section.kind === "numbers" || section.kind === "select" || section.kind === "place") return section.fields ?? [];
 	// Os campos x e y da grade.
 	if (section.kind === "floor") return [{ min: -64, max: 64, initial: 0 }, { min: -64, max: 64, initial: 0 }];
 	const inOptions = optionFields(section).flatMap((field) => (field.kind === "numbers" ? field.fields : []));
@@ -221,7 +236,7 @@ function selectConfig({
 	initial = placeholder ? -1 : 0,
 	advanced = [],
 	notice,
-}: Pick<SectionOf<"select">, "options" | "placeholder" | "initial" | "advanced" | "notice">) {
+}: Pick<SectionOf<"select">, "options"> & Partial<Pick<SectionOf<"select">, "placeholder" | "initial" | "advanced" | "notice">>) {
 	const all = [...options, ...advanced];
 	return {
 		ids: all.map(({ id }) => id),

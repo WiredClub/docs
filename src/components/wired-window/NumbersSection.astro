@@ -11,6 +11,6 @@ const { title, fields, checks = [] } = Astro.props;
 
 <div class="ww-section ww-section--numbers" data-section="numbers">
 	<strong class="ww-label">{t(title)}</strong>
-	{fields.map(({ key, initial, decimal }) => <NumberInput text={t(key ?? title)} initial={initial} decimal={decimal} />)}
+	{fields.map(({ key, initial, decimal, width }) => <NumberInput text={key && t(key)} label={key ? undefined : t(title)} initial={initial} decimal={decimal} width={width} />)}
 	{checks.map((option) => <CheckOption option={option} inline checked />)}
 </div>

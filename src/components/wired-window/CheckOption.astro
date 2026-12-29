@@ -1,6 +1,7 @@
 ---
 import { t } from "@utils/wiredTexts";
 import type { CheckOption } from "../../data/wiredWindows";
+import CheckBox from "./CheckBox.astro";
 import NumberInput from "./NumberInput.astro";
 import OptionField from "./OptionField.astro";
 
@@ -17,22 +18,19 @@ interface Props {
 
 const { option, id, inline, checked, reveals } = Astro.props;
 const { key, icon, label, number, locked, note, faintNote, field, beside }: Partial<Record<string, any>> = typeof option === "string" ? { key: option } : option;
+const box = { text: key, icon, label, id, inline, checked, disabled: locked, reveals, hasField: !!field };
 ---
 
 {number ? (
 	<div class:list={["ww-check-number", { "ww-check-number--below": number.key }]} data-check-number>
-		<label class="ww-check">
-			<input type="checkbox" data-check data-id={id} checked={checked} />
-			<span>{t(key)}</span>
-		</label>
+		<CheckBox text={key} id={id} checked={checked} />
 		<NumberInput text={number.key && t(number.key)} label={number.key ? undefined : t(key)} initial={number.initial} disabled={!checked} />
 	</div>
-) : (
-	<label class:list={["ww-check", { "ww-check--row": inline, "ww-check--beside": beside }]}>
-		<input type="checkbox" data-check data-id={id} data-reveals={reveals && ""} data-has-field={field && ""} aria-label={label} checked={checked} disabled={locked} />
-		{icon ? <i class={`ww-icon ww-icon--${icon}`}></i> : <span>{t(key)}</span>}
-	</label>
-)}
-{field && beside && <OptionField field={field} label={t(key)} active={!!checked} />}
+) : beside ? (
+	<div class="ww-check-beside">
+		<CheckBox {...box} />
+		<OptionField field={field} label={t(key)} active={!!checked} />
+	</div>
+) : <CheckBox {...box} />}
 {note && <div class:list={["ww-note", { "ww-note--faint": faintNote }]}>{t(note)}</div>}
 {field && !beside && <OptionField field={field} label={t(key)} active={!!checked} />}

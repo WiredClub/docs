@@ -1,0 +1,46 @@
+---
+// Tabela de mobis, com a busca e o ícone do que está escolhido.
+import { getFurniIcon } from "@utils/furniImages";
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"furni">;
+
+const { title, furni } = Astro.props;
+const text = (key: string) => t(`wiredcontracts.element.${key}`);
+const columns = ["furni_name", "furni_code", "furni_type"].map((column) => text(`itemtype.col.${column}`));
+---
+
+<div class="ww-section" data-section="furni">
+	<strong class="ww-label">{t(title)}</strong>
+	<span class="ww-furni-icon" data-furni-icon></span>
+	<label class="ww-furni-field">
+		<span>{text("itemtype.furni_code")}</span>
+		<input type="text" class="ww-field ww-text" readonly placeholder={text("itemtype.furni_code.placeholder")} data-furni-code />
+	</label>
+	<label class="ww-furni-field">
+		<span>{text("itemtype.search")}</span>
+		<input type="text" class="ww-field ww-text" maxlength="220" autocomplete="off" spellcheck="false" data-furni-search />
+	</label>
+	<div class="ww-table">
+		<div class="ww-table-row ww-table-head" aria-hidden="true">{columns.map((column) => <span>{column}</span>)}</div>
+		<div class="ww-table-rows" role="listbox" aria-label={t(title)}>
+			{furni.map(({ name, classname, revision, wall, untradeable }) => (
+				<button
+					type="button"
+					role="option"
+					class="ww-table-row"
+					aria-selected="false"
+					data-furni={classname}
+					data-icon={getFurniIcon(classname, revision)}
+					data-untradeable={untradeable && ""}
+				>
+					<span>{name}</span>
+					<span>{classname}</span>
+					<span>{t(`inventory.filter.placement.${wall ? "wall" : "floor"}`)}</span>
+				</button>
+			))}
+		</div>
+	</div>
+	<div class="ww-table-count" role="status" data-furni-count={text("show_count")}>{t("wiredcontracts.element.show_count", { amount: furni.length })}</div>
+</div>

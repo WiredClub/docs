@@ -39,6 +39,7 @@ infobox:
 
 import { Aside } from '@astrojs/starlight/components';
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import ExemploDeFiltragem from "@assets/wf_xtra_var_leaderboard/10-filtro-exemplo.mp4";
@@ -76,7 +77,9 @@ Ao clicar duas vezes no Wired, duas janelas são abertas: a de **configuração*
 
 Depois de salvar as configurações, a janela do placar aparecerá para todos os usuários no quarto.
 
-![Janela de configuração do Extra Variável Placar ao lado do placar vazio, com as colunas Username e Value.](@assets/wf_xtra_var_leaderboard/01-janelas-do-wired.png)
+<WiredWindow label="Janela de configuração do Extra Variável Placar com o Título e a Descrição vazios, a Ordenação em Maior valor, o Tamanho da página em 10, duas colunas, Nome de usuário e Valor, e as seções Modo de múltiplas variáveis e Filtro recolhidas." />
+
+![Placar vazio, com as colunas Username e Value e a mensagem Nenhum registro.](@assets/wf_xtra_var_leaderboard/13-placar-vazio.png)
 
 ### Geral
 

@@ -1,0 +1,20 @@
+---
+// Prévia da experiência de alguns níveis. Quem faz a conta é o script, com os campos da janela.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import FoldButton from "./FoldButton.astro";
+
+type Props = SectionOf<"levels">;
+
+const { title, mode, levels, folded = false } = Astro.props;
+// O texto oficial traz as cores em marcações que só o jogo lê.
+const [before, between] = t("wiredfurni.params.levelup.preview.entry").split(/%\w+%/);
+---
+
+<div class="ww-section ww-section--levels" data-section="levels" data-mode={mode}>
+	<strong class="ww-label">{t(title)}</strong>
+	<FoldButton label={t(title)} folded={folded} />
+	<div class="ww-levels" data-fold hidden={folded}>
+		{levels.map((level) => <div>{before}<span>{level}</span>{between}<span data-level-xp={level}></span></div>)}
+	</div>
+</div>

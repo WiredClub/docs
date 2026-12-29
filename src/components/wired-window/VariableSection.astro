@@ -6,16 +6,16 @@ import TargetButtons from "./TargetButtons.astro";
 
 type Props = SectionOf<"variable">;
 
-const { id, title, targets, initial, checks = [] } = Astro.props;
+const { id, title, targets, initial, requires, own, error, checks = [] } = Astro.props;
 const placeholder = t("wiredfurni.variable_picker.search");
 ---
 
-<div class="ww-section" data-section="variable" data-id={id}>
+<div class="ww-section" data-section={own ? "own-variable" : "variable"} data-id={id} data-error={error && t(error)}>
 	<div class="ww-row">
 		<strong class="ww-label">{t(title)}</strong>
 		{targets.length > 1 && <TargetButtons targets={targets} initial={initial} label={t("wiredfurni.params.variables.variable_selection.tooltip")} />}
 	</div>
-	<div class="ww-field-wrap" data-popup-root>
+	<div class="ww-field-wrap" data-popup-root data-capture={own && requires}>
 		<button type="button" class="ww-field ww-combo" data-open="picker" aria-haspopup="dialog" aria-expanded="false">
 			<span class="ww-field-text ww-placeholder" data-placeholder={placeholder}>{placeholder}</span>
 			<i class="ww-icon ww-icon--arrow-down"></i>
