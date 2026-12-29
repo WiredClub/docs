@@ -1,6 +1,6 @@
 ---
 title: Visão Geral dos Configuradores
-description: Conheça os configuradores do quarto, incluindo controladores de mobis e recursos como o desativador de chooser.
+description: Entenda como os Configuradores alteram recursos do quarto e conheça os modelos disponíveis em cada categoria.
 sidebar:
   label: Visão Geral
   order: 0
@@ -10,10 +10,55 @@ import WiredGrid from "@components/WiredGrid.astro";
 
 ## O que são Configuradores?
 
-Os Configuradores são mobis voltados a ajustar recursos do quarto. Esta categoria inclui os controladores de velocidade de Roller e de mobi invisível, os bloqueadores de recursos e os habilitadores de Kick Wars e de conquistas.
+Configuradores são mobis Wired que ajustam recursos e regras de funcionamento do quarto. De acordo com o modelo, podem ocultar uma área, controlar mobis de um tipo, alterar a velocidade dos rollers ou desativar uma ferramenta ou ação.
 
-Consulte a disponibilidade na página de cada item. Alguns configuradores são exclusivos da staff.
+O alcance e a forma de uso variam entre os Configuradores. Alguns atuam em todo o quarto; outros afetam uma área ou uma ação específica. Consulte a página de cada mobi para conhecer suas configurações, estados e limitações. Alguns modelos são exclusivos da staff.
+
+## Como funcionam?
+
+Cada Configurador tem seu próprio modo de ativação. Em vários deles, você pode clicar em **Usar** na janela de informações ou clicar duas vezes no mobi. Alguns também podem ser controlados pela [variável interna `@state`](/referencia/variaveis/internas/mobi/#estado-do-mobi), mas o significado dos estados depende do modelo.
+
+Os limites e as exceções também variam. Alguns Configuradores só podem ser colocados uma vez por quarto. Além disso, bloquear uma ação não impede necessariamente toda interação relacionada: por exemplo, mascotes ainda podem se mover com um efeito Wired específico, e usuários ainda podem obter itens de mão ao interagir com mobis que os fornecem. Confira esses detalhes na página de cada Configurador.
 
 ## Lista Completa
 
-<WiredGrid type="Configurador" />
+### Bloqueadores
+
+Impedem ações específicas, como mascotes se moverem ou jogadores soltarem itens de mão.
+
+<WiredGrid classname_list={[
+  "conf_handitem_block",
+  "conf_pet_movement_disable",
+]} />
+
+### Controladores
+
+Alteram propriedades do quarto, como a velocidade dos rollers ou a visibilidade de mobis Invisíveis.
+
+<WiredGrid classname_list={[
+  "conf_invis_control",
+  "conf_queue_speed",
+]} />
+
+### Desativadores
+
+Desabilitam recursos do quarto, como os Wireds, a Habbo Câmera ou o comando `:chooser`.
+
+<WiredGrid classname_list={[
+  "conf_camera_disable",
+  "conf_chooser_disable",
+  "conf_wired_disable",
+]} />
+
+### Habilitadores
+
+<WiredGrid classname_list={[
+  "conf_kickwars_enable",
+  "wf_xtra_achievement_enabler",
+]} />
+
+### Ocultadores
+
+Escondem uma área do quarto sem impedir que os mobis e Wireds nela continuem funcionando.
+
+<WiredGrid classname_list={["conf_area_hide"]} />
