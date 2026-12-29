@@ -17,11 +17,13 @@ const OUTPUT_FILE = join(
 	"wired-texts.json",
 );
 
-const PREFIXES = ["wiredfurni."];
+const PREFIXES = ["wiredfurni.", "wiredcontracts."];
 const HAND_ITEMS = [0, 2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128];
 const EXTRA_KEYS = [
 	"cancel",
 	"generic.ok",
+	"inventory.filter.placement.floor",
+	"inventory.filter.placement.wall",
 	"wired.ui.input.add",
 	"wired.ui.input.invalid_selection",
 	"wired.ui.input.remove",

@@ -1,0 +1,20 @@
+---
+// Moldura azul do hotel, com o título e o botão de fechar.
+import { t } from "@utils/wiredTexts";
+
+interface Props {
+	title: string;
+	/** Largura em px. */
+	width: number;
+}
+
+const { title, width } = Astro.props;
+---
+
+<div class="ww-frame" style={`width: ${width}px`}>
+	<div class="ww-frame-bar">
+		<span data-frame-title>{title}</span>
+		<button type="button" class="ww-frame-close" data-reset aria-label={t("wiredfurni.params.menu.close")}></button>
+	</div>
+	<slot />
+</div>

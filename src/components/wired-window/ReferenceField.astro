@@ -6,9 +6,9 @@ import PickingButton from "./PickingButton.astro";
 import SourceCycle from "./SourceCycle.astro";
 import TargetButtons from "./TargetButtons.astro";
 
-type Props = Pick<ReferenceView, "target" | "current" | "value" | "sameHolder"> & { label: string };
+type Props = Pick<ReferenceView, "target" | "onlyTarget" | "current" | "value" | "sameHolder"> & { label: string };
 
-const { label, target, current, value = 0, sameHolder } = Astro.props;
+const { label, target, onlyTarget, current, value = 0, sameHolder } = Astro.props;
 const openLabel = t("wiredfurni.params.variables.reference_value.popup");
 const sourceTitle = t("wiredfurni.params.sources.merged.title.variables");
 ---
@@ -23,14 +23,16 @@ const sourceTitle = t("wiredfurni.params.sources.merged.title.variables");
 		</button>
 	</div>
 	<div class="ww-popup ww-popup--reference" data-popup="reference" hidden>
-		<fieldset class="ww-reference-source">
-			<div class="ww-row">
-				<strong class="ww-label">{sourceTitle}</strong>
-				<PickingButton />
-				<TargetButtons targets={["furni", "user", "global", "context"]} initial={target} label={sourceTitle} />
-			</div>
-			<SourceCycle current={current} />
-		</fieldset>
+		{!onlyTarget && (
+			<fieldset class="ww-reference-source">
+				<div class="ww-row">
+					<strong class="ww-label">{sourceTitle}</strong>
+					<PickingButton />
+					<TargetButtons targets={["furni", "user", "global", "context"]} initial={target} label={sourceTitle} />
+				</div>
+				<SourceCycle current={current} />
+			</fieldset>
+		)}
 		{sameHolder && (
 			<label class="ww-check">
 				<input type="checkbox" data-same-holder disabled />

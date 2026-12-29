@@ -1,0 +1,32 @@
+---
+// Nome que cada variável da pilha mostra, com o botão que preenche todos de uma vez.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import FoldButton from "./FoldButton.astro";
+
+type Props = SectionOf<"labels">;
+
+const { title, text, action, variables, folded = false } = Astro.props;
+/** "placar_um" vira "Placar Um", como no jogo. */
+const suggest = (name: string) =>
+	name
+		.split(/[_-]+/)
+		.filter(Boolean)
+		.map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
+		.join(" ");
+---
+
+<div class="ww-section ww-section--labels" data-section="labels">
+	<strong class="ww-label">{t(title)}</strong>
+	<FoldButton label={t(title)} folded={folded} />
+	<div data-fold hidden={folded}>
+		<div class="ww-hint">{t(text)}</div>
+		<button type="button" class="ww-action ww-action--wide" data-suggest>{t(action)}</button>
+		{variables.map((name) => (
+			<label>
+				<span>{name} =</span>
+				<input type="text" class="ww-field ww-text" data-text data-suggested value={suggest(name)} maxlength="22" autocomplete="off" spellcheck="false" />
+			</label>
+		))}
+	</div>
+</div>

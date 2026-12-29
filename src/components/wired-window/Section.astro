@@ -9,18 +9,26 @@ import AvatarSection from "./AvatarSection.astro";
 import CaptureSection from "./CaptureSection.astro";
 import ChecksSection from "./ChecksSection.astro";
 import ChoiceSection from "./ChoiceSection.astro";
+import ColumnsSection from "./ColumnsSection.astro";
 import DelaySection from "./DelaySection.astro";
+import DisplaySection from "./DisplaySection.astro";
 import FloorSection from "./FloorSection.astro";
+import FormSection from "./FormSection.astro";
+import FurniSection from "./FurniSection.astro";
 import GroupSection from "./GroupSection.astro";
 import InfoSection from "./InfoSection.astro";
 import InputsSection from "./InputsSection.astro";
 import KeySection from "./KeySection.astro";
+import LabelsSection from "./LabelsSection.astro";
+import LevelsSection from "./LevelsSection.astro";
 import NameSection from "./NameSection.astro";
 import NumbersSection from "./NumbersSection.astro";
 import PaletteSection from "./PaletteSection.astro";
 import PicksSection from "./PicksSection.astro";
+import PlaceSection from "./PlaceSection.astro";
 import ReferenceSection from "./ReferenceSection.astro";
 import RowSection from "./RowSection.astro";
+import RulesSection from "./RulesSection.astro";
 import SelectSection from "./SelectSection.astro";
 import SliderSection from "./SliderSection.astro";
 import SourceSection from "./SourceSection.astro";
@@ -43,6 +51,12 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	info: InfoSection,
 	text: TextSection,
 	name: NameSection,
+	form: FormSection,
+	columns: ColumnsSection,
+	labels: LabelsSection,
+	place: PlaceSection,
+	display: DisplaySection,
+	levels: LevelsSection,
 	key: KeySection,
 	avatar: AvatarSection,
 	reference: ReferenceSection,
@@ -57,6 +71,8 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	inputs: InputsSection,
 	area: AreaSection,
 	floor: FloorSection,
+	rules: RulesSection,
+	furni: FurniSection,
 };
 
 const { section } = Astro.props;

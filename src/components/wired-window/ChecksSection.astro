@@ -2,11 +2,12 @@
 import { t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 import CheckOption from "./CheckOption.astro";
+import CopyButton from "./CopyButton.astro";
 import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"checks">;
 
-const { id, title, options, columns, checked = [], spaced, folded } = Astro.props;
+const { id, title, options, columns, checked = [], hint, action, spaced, folded } = Astro.props;
 const isChecked = (option: (typeof options)[number]) => checked.includes((typeof option === "string" ? option : option.key) ?? "");
 ---
 
@@ -14,6 +15,8 @@ const isChecked = (option: (typeof options)[number]) => checked.includes((typeof
 	{title && <strong class="ww-label">{t(title)}</strong>}
 	{title && folded !== undefined && <FoldButton label={t(title)} folded={folded} />}
 	<div class:list={[columns && `ww-checks--columns-${columns}`]} data-fold hidden={folded}>
+		{hint && <div class="ww-hint ww-hint--plain">{t(hint)}</div>}
 		{options.map((option, index) => <CheckOption id={index ? undefined : id} option={option} checked={isChecked(option)} />)}
+		{action && <CopyButton text={action} />}
 	</div>
 </div>

@@ -7,7 +7,8 @@ export type SourceKey = string;
 
 /**
  * O que está escolhido em outras seções, pelo `id` delas: a posição de uma escolha
- * única, o `id` da opção de uma lista, `on` ou `off` de uma caixa, o tipo de uma fonte
+ * única, o `id` da opção de uma lista, `on` ou `off` de uma caixa, o tipo de uma fonte,
+ * `on` ou `off` de um contrato (se ele tem créditos)
  * ou, para uma variável, `value` (tem valor), `flag` (não tem) ou vazio (nenhuma).
  * Com `.created` depois do `id`, `on` ou `off` diz se ela foi criada pelo usuário e, com
  * `.text`, se o valor dela tem um texto associado.
@@ -67,6 +68,10 @@ export interface ReferenceSection extends SectionBase, Sources {
 	title: string | { text: string; shownWhen: When }[];
 	/** Tipo de variável que vem escolhido no painel. */
 	target: VariableTarget;
+	/** O painel só aceita esse tipo, então não tem os botões de tipo nem as fontes. */
+	onlyTarget?: true;
+	/** O campo fica logo abaixo da caixa que o libera, sem título. */
+	untitled?: true;
 	value?: number;
 	min?: number;
 	max?: number;
@@ -86,6 +91,8 @@ export interface NumberField {
 	key?: string;
 	/** O campo aceita até duas casas decimais. */
 	decimal?: true;
+	/** Largura do campo, em px, quando não é a de sempre. */
+	width?: number;
 }
 
 /** Campo dentro de uma opção. Ele só vale com a opção marcada. */
@@ -95,8 +102,13 @@ export type OptionField =
 	| { kind: "text"; maxLength: number; tooltip?: string; title?: string; width?: number }
 	/** Texto que o jogo só deixa copiar. */
 	| { kind: "copy"; text: string }
-	/** Um número ou os dois lados de um período. `width` é a largura de cada campo, em px. */
-	| { kind: "numbers"; fields: NumberField[]; width?: number }
+	/**
+	 * Um número ou os dois lados de um período. `width` é a largura de cada campo, em px.
+	 * Com `stacked`, são campos separados, um por linha.
+	 */
+	| { kind: "numbers"; fields: NumberField[]; width?: number; stacked?: true }
+	/** Texto com várias linhas. `allowed` são os caracteres que o campo aceita. */
+	| { kind: "area"; placeholder: string; maxLength: number; height: number; allowed: string }
 	/** Outras caixas de marcar. Com `clears`, elas são desmarcadas junto com a opção. */
 	| { kind: "checks"; options: string[]; checked?: true; clears?: true };
 
@@ -143,6 +155,10 @@ export type WiredSection = SectionBase & (
 			initial: VariableTarget;
 			/** O que a variável precisa ter. As que não têm aparecem apagadas. */
 			requires?: VariableAccess;
+			/** O tipo dela não muda com os botões do cabeçalho da janela. */
+			own?: true;
+			/** Erro que o jogo mostra ao salvar sem uma variável escolhida. */
+			error?: string;
 			/** Caixas de marcar logo abaixo do campo, na mesma seção. */
 			checks?: string[];
 	  }
@@ -221,9 +237,27 @@ export type WiredSection = SectionBase & (
 	  }
 	/**
 	 * Nome de um espaço (`$`) ou de uma captura (`#`), com a prévia de como ele entra no
-	 * texto. Em uma janela que escolhe variável, o campo vazio recebe o nome dela.
+	 * texto. Sem `mark`, é o nome de uma variável. Em uma janela que escolhe variável, o
+	 * campo vazio recebe o nome dela. `follows` é a lista que faz esse papel.
 	 */
-	| { kind: "name"; title: string; mark: "$" | "#" }
+	| { kind: "name"; title: string; mark?: "$" | "#"; follows?: string }
+	/** Campos de texto com o nome ao lado e, abaixo deles, listas lado a lado. */
+	| {
+			kind: "form";
+			title: string;
+			fields: { key: string; maxLength: number; error?: string }[];
+			lists: ListField[];
+	  }
+	/** Colunas de uma tabela: quantas são e, em cada uma, o tipo, o nome e a largura. */
+	| { kind: "columns"; title: string; count: ListField; columns: { type: List; name: string; width: List }[] }
+	/** Nome que cada variável da pilha mostra. `variables` são exemplos. */
+	| { kind: "labels"; title: string; text: string; action: string; variables: string[] }
+	/** Posição no quarto, em pares de números. O nome de cada par fica no primeiro campo dele. */
+	| { kind: "place"; title: string; text: string; fields: NumberField[] }
+	/** Texto que o jogo só mostra. */
+	| { kind: "display"; title: string; text: string; params: Record<string, string | number> }
+	/** Prévia da experiência de alguns níveis. `mode` é a escolha com o modo de progressão. */
+	| { kind: "levels"; title: string; mode: string; levels: number[] }
 	/** Chave de API, com os botões que criam, limpam e copiam. */
 	| { kind: "key"; title: string }
 	/** Prévia do visual do avatar, com o botão que copia. */
@@ -236,6 +270,10 @@ export type WiredSection = SectionBase & (
 			columns?: 2 | 3 | 4;
 			/** Caixas que vêm marcadas. */
 			checked?: string[];
+			/** Explicação acima das caixas. */
+			hint?: string;
+			/** Botão abaixo das caixas. No jogo, ele age sobre o quarto. */
+			action?: string;
 			/** O jogo deixa um espaço a mais abaixo da caixa. */
 			spaced?: true;
 			/** Aviso que o jogo mostra ao marcar uma das caixas. */
@@ -250,6 +288,13 @@ export type WiredSection = SectionBase & (
 	| { kind: "area" }
 	/** Grade onde se desenha a vizinhança. */
 	| { kind: "floor" }
+	/**
+	 * O que um contrato pede ou entrega. `rule` é o nome de cada quadro e, com `several`, o
+	 * jogo deixa criar até três.
+	 */
+	| { kind: "rules"; title: string; rule: string; several?: true }
+	/** Tabela de mobis com busca. `furni` são exemplos. */
+	| { kind: "furni"; title: string; furni: ExampleFurni[] }
 	/**
 	 * Fontes e outras seções escondidas atrás de "Mostrar configurações avançadas". Com
 	 * `split`, uma linha separa esse link da seção de cima.
@@ -268,13 +313,31 @@ export type WiredSection = SectionBase & (
 	| SourceSection
 );
 type SelectSection = Extract<WiredSection, { kind: "select" }>;
+/** Lista que faz parte de uma seção com outros campos. */
+type List = Pick<SelectSection, "options" | "initial">;
+export type ListField = List & { title: string };
 
 /** Dados de um tipo de seção, como `SectionOf<"choice">`. */
 export type SectionOf<K extends WiredSection["kind"]> = Extract<WiredSection, { kind: K }>;
 
+/** Mobi de exemplo, com os dados oficiais dele. */
+export interface ExampleFurni {
+	name: string;
+	classname: string;
+	revision: number;
+	/** Mobi de parede. */
+	wall?: true;
+	/** Mobi que não pode ser negociado, então o contrato não aceita. */
+	untradeable?: true;
+}
+
 export interface WiredWindowDefinition {
 	/** Primeira linha do título da janela, como aparece no jogo. */
 	kind: string;
+	/** Moldura azul do hotel, como nos Contratos: `kind` é o título todo e os temas não valem. */
+	hotel?: true;
+	/** Seções da segunda janela, que o botão + de um contrato abre. */
+	element?: WiredSection[];
 	/** O nome oficial não separa o tipo, então o jogo mostra tudo na primeira linha, que é `kind`. */
 	hideName?: true;
 	/** Link que algumas janelas mostram abaixo do nome do Wired. */

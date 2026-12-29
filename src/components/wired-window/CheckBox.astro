@@ -1,0 +1,27 @@
+---
+// A caixa de marcar e o texto ou o desenho dela.
+import { t } from "@utils/wiredTexts";
+
+interface Props {
+	text?: string;
+	icon?: string;
+	/** Descreve o desenho para leitores de tela. */
+	label?: string;
+	id?: string;
+	/** Caixa logo abaixo de outro campo, na mesma seção. */
+	inline?: boolean;
+	checked?: boolean;
+	disabled?: boolean;
+	/** A caixa mostra o campo da seção quando está marcada. */
+	reveals?: boolean;
+	/** A caixa libera o campo que vem depois dela. */
+	hasField?: boolean;
+}
+
+const { text, icon, label, id, inline, checked, disabled, reveals, hasField } = Astro.props;
+---
+
+<label class:list={["ww-check", { "ww-check--row": inline }]}>
+	<input type="checkbox" data-check data-id={id} data-reveals={reveals ? "" : undefined} data-has-field={hasField ? "" : undefined} aria-label={label} checked={checked} disabled={disabled} />
+	{icon ? <i class={`ww-icon ww-icon--${icon}`}></i> : <span>{t(text!)}</span>}
+</label>

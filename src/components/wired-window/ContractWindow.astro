@@ -1,0 +1,45 @@
+---
+// Janela de um contrato e, ao lado dela, a do elemento que o botão + adiciona.
+import { t } from "@utils/wiredTexts";
+import type { SectionView } from "@utils/wiredWindowConfig";
+import Footer from "./Footer.astro";
+import HotelFrame from "./HotelFrame.astro";
+import Section from "./Section.astro";
+
+interface Props {
+	title: string;
+	width?: number;
+	sections: SectionView[];
+	/** Seções da janela do elemento. */
+	element: SectionView[];
+}
+
+const { title, width = 262, sections, element } = Astro.props;
+const add = t("wiredcontracts.add_element.title");
+---
+
+<HotelFrame title={title} width={width}>
+	{sections.map((section) => <Section section={section} />)}
+	<Footer />
+</HotelFrame>
+<div
+	class="ww-element-window"
+	data-element-window
+	data-add={add}
+	data-edit={t("wiredcontracts.edit_element.title")}
+	data-too-many={t("wiredcontracts.element.too_many_items")}
+	data-credits={t("wiredcontracts.element.type.0")}
+	data-not-allowed={t("wiredcontracts.element.item_not_allowed")}
+	role="group"
+	aria-label={add}
+	hidden
+>
+	<HotelFrame title={add} width={420}>
+		<div class="ww-side-by-side">
+			{element.slice(0, 2).map((section) => <Section section={section} />)}
+		</div>
+		{element.slice(2).map((section) => <Section section={section} />)}
+		<Footer />
+	</HotelFrame>
+	<p class="ww-caption">No jogo, a tabela lista todos os mobis. Aqui ela tem só alguns, como exemplo.</p>
+</div>

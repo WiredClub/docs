@@ -41,6 +41,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 
 O **Extra Variável: Utilitários de Tempo** oferece utilitários para calcular e manipular valores de tempo.
 
@@ -52,7 +53,7 @@ Como os outros Extras de Variável, este Extra fica junto da variável que ele m
 
 Na janela, você escolhe o tipo e marca as subvariáveis que serão criadas.
 
-![Janela do Extra Variável Utilitários de Tempo com Escolha o tipo em Data de criação, as dez subvariáveis de Criar subvariáveis desmarcadas e a seção Subvariáveis avançadas recolhida.](@assets/wf_xtra_var_time_util/01-janela-do-wired.png)
+<WiredWindow label="Janela do Extra Variável Utilitários de Tempo com Escolha o tipo em Data de criação, as dez subvariáveis de Criar subvariáveis desmarcadas e a seção Subvariáveis avançadas recolhida." />
 
 ### Escolha o tipo
 
@@ -64,9 +65,9 @@ A opção **Data de criação** vem selecionada.
 
 ### Criar subvariáveis
 
-Cada opção tem uma caixa de marcação, que vem desmarcada, e um campo para o nome da subvariável, com um texto em cinza.
+Cada opção tem uma caixa de marcação, que vem desmarcada, e um campo com o nome da subvariável, que não pode ser alterado.
 
-| Opção | Texto em cinza |
+| Opção | Nome da subvariável |
 | :--- | :--- |
 | Milissegundos | `milliseconds_of_seconds` |
 | Segundo | `seconds_of_minute` |
@@ -79,15 +80,13 @@ Cada opção tem uma caixa de marcação, que vem desmarcada, e um campo para o 
 | Mês do ano | `month_of_year` |
 | Ano | `year` |
 
-Os dois primeiros nomes aparecem cortados na janela.
-
 ### Subvariáveis avançadas
 
 Essa seção começa recolhida. O texto dela informa que essas subvariáveis contam desde 1970 e podem ser usadas para comparar a quantidade de unidades de tempo entre duas marcas de tempo.
 
 ![Janela do Extra Variável Utilitários de Tempo com a seção Subvariáveis avançadas aberta, mostrando o texto de ajuda e as sete subvariáveis desmarcadas.](@assets/wf_xtra_var_time_util/02-subvariaveis-avancadas.png)
 
-| Opção | Texto em cinza |
+| Opção | Nome da subvariável |
 | :--- | :--- |
 | Milissegundos | `millisecond` |
 | Segundo | `second` |

@@ -1,0 +1,43 @@
+---
+// Colunas de uma tabela. O script mostra só as escolhidas e troca o nome e a largura junto com o tipo.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import SelectField from "./SelectField.astro";
+
+type Props = SectionOf<"columns">;
+
+const { title, count, columns } = Astro.props;
+const shown = Number(count.options[count.initial ?? 0].id);
+const nameLabel = t("wiredfurni.params.variable_leaderboard.column_name");
+---
+
+<div class="ww-section ww-section--columns" data-section="columns">
+	<strong class="ww-label">{t(title)}</strong>
+	<div class="ww-row ww-columns-count" data-columns-count>
+		<span>{t(count.title)}</span>
+		<SelectField {...count} label={t(count.title)} />
+	</div>
+	{columns.map(({ type, name, width }, index) => (
+		<fieldset class="ww-row" data-column hidden={index >= shown}>
+			<fieldset disabled={type.options.length < 2}>
+				<SelectField {...type} label={`Tipo da coluna ${index + 1}`} />
+			</fieldset>
+			<input
+				type="text"
+				class="ww-field ww-text"
+				data-text
+				data-column-name
+				data-min="2"
+				data-error={t("wiredfurni.error.variable_leaderboard.column_name_length")}
+				value={name}
+				maxlength="12"
+				placeholder={nameLabel}
+				autocomplete="off"
+				spellcheck="false"
+				aria-label={`${nameLabel} ${index + 1}`}
+			/>
+			<SelectField {...width} label={`Largura da coluna ${index + 1}`} />
+		</fieldset>
+	))}
+	<div class="ww-hint" data-columns-info hidden>{t("wiredfurni.params.variable_leaderboard.column_type_info")}</div>
+</div>

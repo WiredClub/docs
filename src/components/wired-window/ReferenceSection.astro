@@ -6,12 +6,12 @@ import SelectField from "./SelectField.astro";
 
 type Props = ReferenceView;
 
-const { title, unit, ...field } = Astro.props;
+const { title, unit, untitled, ...field } = Astro.props;
 const titles = typeof title === "string" ? [{ text: title, shownWhen: undefined }] : title;
 ---
 
-<div class="ww-section" data-section="reference">
-	{titles.map(({ text, shownWhen }, index) => (
+<div class:list={["ww-section", { "ww-section--untitled": untitled }]} data-section="reference">
+	{!untitled && titles.map(({ text, shownWhen }, index) => (
 		<strong class="ww-label" data-shown-when={JSON.stringify(conditions(shownWhen))} hidden={index > 0}>{t(text)}</strong>
 	))}
 	{unit ? (

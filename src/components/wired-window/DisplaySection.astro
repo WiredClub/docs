@@ -1,0 +1,14 @@
+---
+// Texto que o jogo só mostra, como o valor atual de uma variável.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"display">;
+
+const { title, text, params } = Astro.props;
+---
+
+<div class="ww-section" data-section="display">
+	<strong class="ww-label">{t(title)}</strong>
+	<div class="ww-display">{t(text, params)}</div>
+</div>

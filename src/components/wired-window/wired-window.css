@@ -449,6 +449,7 @@
 }
 
 .ww-section--info .ww-hint { line-height: 12.37px; }
+.ww-hint--plain { padding: 5px 2px 3px; color: inherit; }
 .ww-section--info .ww-hint--warning { color: var(--ww-danger); line-height: 12.3px; }
 
 .ww-info-link {
@@ -566,7 +567,7 @@
 .ww-note--faint,
 .ww-choice[aria-checked="false"] + .ww-note,
 .ww-check:has(input:not(:checked)) + .ww-note,
-.ww-option-field:disabled + .ww-note { opacity: 0.5; }
+.ww-check-beside:has(input:not(:checked)) + .ww-note { opacity: 0.5; }
 .ww-note--faint { color: inherit; }
 
 .wired-window .ww-choice[disabled] { opacity: 0.5; }
@@ -580,8 +581,53 @@
 .ww-option-text > span { padding-inline-start: 2px; white-space: nowrap; }
 
 /* Campo no fim da linha de uma caixa de marcar */
-.ww-check--beside + .ww-option-field { width: 93px; height: 25px; margin: -25px 0 0 auto; padding: 2px 0; }
-.ww-option-field + .ww-note { padding-top: 5px; }
+.ww-check-beside { display: flex; justify-content: space-between; gap: 5px; overflow-x: clip; white-space: nowrap; }
+.ww-check-beside > .ww-option-field { flex: none; width: 93px; height: 25px; padding: 2px 0; }
+.ww-check-beside + .ww-note { padding-top: 5px; }
+
+/* Campos com o nome ao lado */
+.ww-form-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 5px; align-items: center; margin-top: 7px; }
+.ww-form-fields label { display: contents; }
+.ww-form-fields span { padding-inline-start: 2px; }
+.ww-form-lists { display: flex; gap: 5px; margin-top: 8px; }
+.ww-form-lists > div:first-child { flex: 1; }
+.ww-form-lists > div:last-child { width: 107px; }
+.ww-form-lists > div > span { padding-inline-start: 2px; white-space: nowrap; }
+.ww-form-lists .ww-field-wrap { margin-top: 4px; }
+
+/* Colunas de uma tabela */
+.ww-section--columns .ww-row { gap: 5px; margin-top: 6px; }
+.ww-section--columns .ww-columns-count { margin-top: 7px; }
+/* No jogo, um texto comprido passa por baixo da seta. */
+.ww-section--columns .ww-select { overflow: hidden; }
+.ww-section--columns .ww-select .ww-field-text { overflow: visible; }
+.ww-section--columns .ww-field-wrap { margin-top: 0; }
+.ww-section--columns fieldset { min-width: 0; margin-inline: 0; margin-bottom: 0; padding: 0; border: 0; }
+.ww-section--columns fieldset fieldset,
+.ww-section--columns .ww-row > input { width: 105px; }
+.ww-section--columns fieldset fieldset:disabled { opacity: 0.5; }
+.ww-section--columns .ww-row > [data-select] { width: 82px; }
+.ww-columns-count > span { padding-inline-start: 2px; white-space: nowrap; }
+.ww-section--columns .ww-columns-count > [data-select] { flex: 1; }
+
+/* Nome de cada variável da pilha */
+.ww-section--labels label { display: flex; align-items: center; gap: 5px; margin-top: 7px; white-space: nowrap; }
+.ww-section--labels label span { padding-inline-start: 2px; }
+
+.ww-section--untitled { margin-inline-start: 25px; }
+
+/* Posição no quarto */
+.ww-place { display: flex; align-items: center; gap: 5px; margin-top: 7px; overflow-x: clip; }
+.ww-place > span { flex: none; }
+.ww-place > span:first-child { padding-inline-start: 2px; }
+.ww-place > span:nth-of-type(3) { margin-inline-start: 5px; }
+.ww-place .ww-field-wrap { flex: none; margin-top: 0; }
+.ww-place .ww-number label { padding: 0; }
+
+/* Texto que o jogo só mostra */
+.ww-display { padding: 7px 2px 0; }
+.ww-section--levels .ww-levels { padding: 4px 2px 0; line-height: 17px; }
+.ww-levels span { color: var(--ww-highlight); }
 
 /* Nome de um espaço de texto */
 .ww-name-preview { min-height: 38px; padding: 7px 2px 0; line-height: 13px; overflow-wrap: anywhere; }
@@ -626,6 +672,10 @@
 	gap: 5px;
 	padding-inline-start: 2px;
 }
+
+/* Campos de número de uma opção, um por linha */
+.ww-option-field--stacked .ww-field-wrap + .ww-field-wrap { margin-top: 6px; }
+.ww-option-field--stacked .ww-number label:has(:disabled) { opacity: 1; }
 
 /* No jogo, o campo passa da borda e fica cortado quando o nome dele é comprido. */
 .ww-section--numbers .ww-number label { overflow-x: clip; white-space: nowrap; }

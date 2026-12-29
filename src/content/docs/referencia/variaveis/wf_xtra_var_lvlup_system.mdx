@@ -41,6 +41,7 @@ import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import Infobox from "@components/Infobox.astro"
+import WiredWindow from "@components/WiredWindow.astro"
 import { Aside } from '@astrojs/starlight/components';
 import Requisitos from "@assets/wf_xtra_var_lvlup_system/01-requisitos.mp4"
 import RequisitosDescriptionsUrl from "@assets/wf_xtra_var_lvlup_system/01-requisitos-descriptions.vtt?url"
@@ -88,6 +89,8 @@ O vídeo utiliza o botão **Inspect**, que não aparece por padrão em usuários
 ## Como esse Wired funciona?
 
 Ao abrir a janela de configuração do **Extra Variável: Sistema de Aumento de Nível**, serão exibidas algumas opções de configuração.
+
+<WiredWindow label="Janela do Extra Variável Sistema de Aumento de Nível com o modo Linear marcado, o Tamanho da etapa em 100, o Nível máximo em 50, a Visualização de nível/exp recolhida e as oito subvariáveis de Criar subvariáveis desmarcadas." />
 
 ### Modo de progressão
 
@@ -201,7 +204,7 @@ Essa visualização é atualizada automaticamente conforme as configurações s�
 
 Esta seção permite criar automaticamente novas variáveis derivadas do sistema de progressão.
 
-Cada opção possui um checkbox, inicialmente desmarcado, e um campo de texto onde é possível definir o nome da subvariável que será criada.
+Cada opção possui um checkbox, inicialmente desmarcado, e um campo com o nome da subvariável que será criada. Esse nome não pode ser alterado.
 
 Quando um checkbox é marcado, uma nova variável passa a ser criada como subvariável da variável configurada no Wired de Variável utilizado no tópico [Requisitos](#requisitos) e podemos vê-la utilizando o comando `:wired`, como visto no vídeo a seguir:
 
@@ -213,51 +216,49 @@ Quando um checkbox é marcado, uma nova variável passa a ser criada como subvar
   descriptionsContent={CriarSubvariaveisDescriptionsRaw}
 />
 
-Caso o nome não seja alterado, será utilizado o valor padrão indicado pelo próprio Wired.
-
 As opções disponíveis são:
 
 #### Nível atual
 
 Armazena o nível correspondente à quantidade atual de experiência.
 
-Nome padrão da subvariável: `current_level`
+Nome da subvariável: `current_level`
 
 #### XP atual
 
 Armazena a quantidade atual de experiência.
 
-Nome padrão da subvariável: `current_xp`
+Nome da subvariável: `current_xp`
 
 #### Progresso de nível
 
 Armazena o progresso atual dentro do nível.
 
-Nome padrão da subvariável: `progress`
+Nome da subvariável: `progress`
 
 #### Progresso de nível em porcentagem
 
 Armazena o progresso do nível em porcentagem.
 
-Nome padrão da subvariável: `progress_percentage`
+Nome da subvariável: `progress_percentage`
 
 #### Total de XP necessário
 
 Armazena a quantidade total de experiência necessária para alcançar o próximo nível.
 
-Nome padrão da subvariável: `xp_required`
+Nome da subvariável: `xp_required`
 
 #### XP restante
 
 Armazena a quantidade de experiência restante para alcançar o próximo nível.
 
-Nome padrão da subvariável: `xp_remaining`
+Nome da subvariável: `xp_remaining`
 
 #### Está no máximo
 
 Indica se o nível máximo configurado já foi atingido.
 
-Nome padrão da subvariável: `is_maxed`
+Nome da subvariável: `is_maxed`
 
 <Aside type="note" title="Lembre-se">
 Essa subvariável recebe valores verdadeiro ou falso, sendo assim, ela só fica vinculada ao componente específico quando seu valor é verdadeiro. Quando o valor é falso, ela não fica vinculada.
@@ -267,7 +268,7 @@ Essa subvariável recebe valores verdadeiro ou falso, sendo assim, ela só fica 
 
 Armazena o nível máximo configurado para o sistema de progressão.
 
-Nome padrão da subvariável: `max_level`
+Nome da subvariável: `max_level`
 
 ## Exemplo prático
 
