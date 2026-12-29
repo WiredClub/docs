@@ -8,15 +8,17 @@ interface Props {
 	disabled?: boolean;
 	/** Largura em px, quando não é a de sempre. */
 	width?: number;
+	/** O campo aceita casas decimais. */
+	decimal?: boolean;
 }
 
-const { text, label, initial, disabled, width } = Astro.props;
+const { text, label, initial, disabled, width, decimal } = Astro.props;
 ---
 
 <div class="ww-field-wrap ww-number">
 	<label>
 		{text && <span>{text}</span>}
-		<input type="text" inputmode="numeric" class="ww-field" value={initial} autocomplete="off" aria-label={label} disabled={disabled} style={width && `width: ${width}px`} data-number />
+		<input type="text" inputmode={decimal ? "decimal" : "numeric"} class="ww-field" value={initial} autocomplete="off" aria-label={label} disabled={disabled} style={width && `width: ${width}px`} data-number />
 	</label>
 	<div class="ww-bubble" role="alert" hidden></div>
 </div>

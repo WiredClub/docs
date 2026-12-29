@@ -17,7 +17,7 @@ interface Props {
 const { field, label, active } = Astro.props;
 ---
 
-<fieldset class="ww-option-field" data-option-field disabled={!active}>
+<fieldset class="ww-option-field" data-option-field data-clears={field.kind === "checks" && field.clears ? "" : undefined} disabled={!active}>
 	{field.kind === "select" && <SelectField {...field} label={label} />}
 	{field.kind === "text" && (
 		<label class="ww-option-text">

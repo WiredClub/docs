@@ -1,6 +1,6 @@
 ---
 title: "Ativador Wired: Usuário Pula o Controle da Câmera"
-description: "Ficha preliminar do mobi WIRED ATIVADOR: Usuário Pula o Controle da Câmera."
+description: Este ativador aciona quando um usuário usa o botão Pular para retomar o controle da câmera.
 sidebar:
   label: "Usuário Pula o Controle da Câmera"
   badge:
@@ -11,9 +11,24 @@ infobox:
   revision: 76351
   classname: wf_trg_cine_skip_camera
   name: "WIRED ATIVADOR: Usuário Pula o Controle da Câmera"
+  description: Este ativador aciona quando um usuário usa o botão Pular para retomar o controle da câmera.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Ativador
+  price: 5
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+
+O **Ativador: Usuário Pula o Controle da Câmera** aciona uma pilha quando um usuário usa o botão **Pular** para retomar o controle da câmera.
 
 <Infobox />
+
+A câmera é controlada pelo [Efeito: Controlar Câmera do Usuário](/referencia/efeitos/wf_act_cine_control_camera/), que tem a opção **Permitir usar "Pular" para retomar o controle**.
+
+## Configurações
+
+A janela não tem opções, só os botões **Pronto** e **Cancelar**.
+
+<WiredWindow label="Janela do Ativador Usuário Pula o Controle da Câmera sem opções, só com os botões Pronto e Cancelar." />

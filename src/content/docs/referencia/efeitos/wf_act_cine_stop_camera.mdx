@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Encerrar Controle da Câmera"
-description: "Ficha preliminar do mobi WIRED EFEITO: Encerrar Controle da Câmera."
+description: Este efeito devolve o controle da câmera ao usuário.
 sidebar:
   label: "Encerrar Controle da Câmera"
   badge:
@@ -11,9 +11,50 @@ infobox:
   revision: 76351
   classname: wf_act_cine_stop_camera
   name: "WIRED EFEITO: Encerrar Controle da Câmera"
+  description: Este efeito devolve o controle da câmera ao usuário.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 5
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Encerrar Controle da Câmera** devolve o controle da câmera ao usuário.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a duração do retorno do zoom, o atraso e os usuários afetados. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Encerrar Controle da Câmera com a Duração do retorno do zoom em 800, a opção de parar os efeitos de Câmera marcada, o Atraso em 0 e os usuários afetados em Use o usuário acionador." />
+
+Este efeito encerra o controle iniciado pelo [Efeito: Controlar Câmera do Usuário](/referencia/efeitos/wf_act_cine_control_camera/).
+
+### Câmera
+
+- **Duração do retorno do zoom (ms):** aceita valores de **0 a 20000**. O valor começa em **800**.
+- **Parar todos os efeitos de Câmera que não exigem Controle da Câmera** vem marcado.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de encerrar o controle da câmera. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Usuários afetados
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

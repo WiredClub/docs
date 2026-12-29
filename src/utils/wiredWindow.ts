@@ -54,7 +54,7 @@ export interface WindowConfig {
 	variables?: Record<Target, VariableConfig[]>;
 	selects: SelectConfig[];
 	amounts: { min: number; max: number; initial: number; step: number }[];
-	numbers: { min: number; max: number; initial: number }[];
+	numbers: { min: number; max: number; initial: number; decimal?: true }[];
 	references: ReferenceConfig[];
 	/** Quantas linhas de dataframe guardam o valor em uma variável de contexto. */
 	captures: number;
@@ -328,9 +328,15 @@ export class WiredWindow extends HTMLElement {
 
 	/** O campo de uma opção vem logo depois dela e só vale com ela marcada. */
 	private enableField(option: HTMLElement, enabled: boolean) {
+		const field = this.fieldOf(option);
+		if (field) field.disabled = !enabled;
+	}
+
+	/** Campo que só vale com a opção marcada. Entre os dois pode haver a explicação dela. */
+	private fieldOf(option: HTMLElement) {
 		const next = option.nextElementSibling;
 		const field = next?.matches(".ww-note") ? next.nextElementSibling : next;
-		if (field?.matches("[data-option-field]")) (field as HTMLFieldSetElement).disabled = !enabled;
+		return field?.matches("[data-option-field]") ? (field as HTMLFieldSetElement) : undefined;
 	}
 
 	private markTarget(section: HTMLElement, target: Target) {
@@ -611,6 +617,12 @@ export class WiredWindow extends HTMLElement {
 		if (input.matches("[data-check]")) {
 			const index = this.all("[data-check]").indexOf(input);
 			this.state.checks[index] = input.checked;
+			const nested = this.fieldOf(input.closest("label")!);
+			if (!input.checked && nested && "clears" in nested.dataset) {
+				for (const check of this.all("[data-check]", nested)) {
+					this.state.checks[this.all("[data-check]").indexOf(check)] = false;
+				}
+			}
 			this.render();
 			if (input.checked && this.config.confirm) {
 				this.openDialog(this.config.confirm.title, this.config.confirm.body, true, (accepted) => {
@@ -927,9 +939,9 @@ export class WiredWindow extends HTMLElement {
 
 	private typeNumber(input: HTMLInputElement) {
 		const index = this.all("[data-number]").indexOf(input);
-		const { min, max } = this.config.numbers[index];
-		const value = Number(input.value);
-		if (!SIGNED_INTEGER.test(input.value)) return this.setInputError(input, this.config.texts.number);
+		const { min, max, decimal } = this.config.numbers[index];
+		const value = toNumber(input.value);
+		if (!(decimal ? DECIMAL : SIGNED_INTEGER).test(input.value)) return this.setInputError(input, this.config.texts.number);
 		if (value < min || value > max) return this.setInputError(input, this.betweenText(min, max));
 		this.state.numbers[index] = value;
 		this.setInputError(input, "");

@@ -1,6 +1,6 @@
 ---
 title: "Condição Wired: Câmera está sob Controle"
-description: "Ficha preliminar do mobi WIRED CONDIÇÃO: Câmera está sob Controle."
+description: A condição passa se a câmera do usuário estiver sendo controlada por Wired.
 sidebar:
   label: "Câmera está sob Controle"
   badge:
@@ -11,9 +11,54 @@ infobox:
   revision: 76351
   classname: wf_cnd_cine_camera_controlled
   name: "WIRED CONDIÇÃO: Câmera está sob Controle"
+  description: A condição passa se a câmera do usuário estiver sendo controlada por Wired.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Condição
+  price: 5
+  negative_version:
+    name: Câmera NÃO está sob Controle
+    revision: 76351
+    classname: wf_cnd_cine_no_camera_control
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+
+A **Condição: Câmera está sob Controle** passa quando a câmera do usuário está sendo controlada por Wired.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe os usuários verificados e a forma de comparar. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela da Condição Câmera está sob Controle com a condição de correspondência em Todos os usuários coincidem e os usuários fonte em Use o usuário acionador." />
+
+O controle da câmera começa com o [Efeito: Controlar Câmera do Usuário](/referencia/efeitos/wf_act_cine_control_camera/) e termina com o [Efeito: Encerrar Controle da Câmera](/referencia/efeitos/wf_act_cine_stop_camera/).
+
+### Condição de correspondência se
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+A opção **Todos os usuários coincidem** vem marcada.
+
+### Selecionar usuários fonte
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **Câmera NÃO está sob Controle**, inverte a lógica: ela passa quando a câmera do usuário não está sendo controlada por Wired. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não coincide
+- Nenhum dos usuários coincide
+
+A opção **Qualquer um dos usuários não coincide** vem marcada.
+
+<WiredWindow negative label="Janela da Condição Câmera NÃO está sob Controle com a condição de correspondência em Qualquer um dos usuários não coincide e os usuários fonte em Use o usuário acionador." />

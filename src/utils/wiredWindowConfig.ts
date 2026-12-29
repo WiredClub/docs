@@ -101,7 +101,7 @@ export function buildWindow(classname: string) {
 			const { min = 0, max, initial = 0, step = 1 } = section;
 			return [{ min, max, initial, step }];
 		}),
-		numbers: all.flatMap(numberFields).map(({ min, max, initial }) => ({ min, max, initial })),
+		numbers: all.flatMap(numberFields).map(({ min, max, initial, decimal }) => ({ min, max, initial, decimal })),
 		references: references.map((section) => ({
 			...groupsOf(section),
 			target: section.target,
@@ -204,7 +204,7 @@ function optionFields(section: WiredSection): OptionField[] {
 }
 
 function numberFields(section: WiredSection): NumberField[] {
-	if (section.kind === "numbers") return section.fields;
+	if (section.kind === "numbers" || section.kind === "select") return section.fields ?? [];
 	// Os campos x e y da grade.
 	if (section.kind === "floor") return [{ min: -64, max: 64, initial: 0 }, { min: -64, max: 64, initial: 0 }];
 	const inOptions = optionFields(section).flatMap((field) => (field.kind === "numbers" ? field.fields : []));

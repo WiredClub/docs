@@ -84,6 +84,8 @@ export interface NumberField {
 	initial: number;
 	/** Texto antes do campo. */
 	key?: string;
+	/** O campo aceita até duas casas decimais. */
+	decimal?: true;
 }
 
 /** Campo dentro de uma opção. Ele só vale com a opção marcada. */
@@ -95,8 +97,8 @@ export type OptionField =
 	| { kind: "copy"; text: string }
 	/** Um número ou os dois lados de um período. `width` é a largura de cada campo, em px. */
 	| { kind: "numbers"; fields: NumberField[]; width?: number }
-	/** Outras caixas de marcar. */
-	| { kind: "checks"; options: string[]; checked?: true };
+	/** Outras caixas de marcar. Com `clears`, elas são desmarcadas junto com a opção. */
+	| { kind: "checks"; options: string[]; checked?: true; clears?: true };
 
 interface OptionExtras {
 	field?: OptionField;
@@ -160,6 +162,8 @@ export type WiredSection = SectionBase & (
 			notice?: { option: string; title: string; body: string };
 			/** Caixas de marcar logo abaixo da lista, na mesma seção. */
 			checks?: string[];
+			/** Campos de número logo abaixo da lista, na mesma seção. */
+			fields?: NumberField[];
 			/** Botão que copia algo do avatar. */
 			copy?: string;
 			/** O título fica ao lado da lista, e não acima dela. */
@@ -186,8 +190,8 @@ export type WiredSection = SectionBase & (
 			initial?: number;
 			step?: number;
 	  }
-	/** Campos de número, um por linha. */
-	| { kind: "numbers"; title: string; fields: NumberField[] }
+	/** Campos de número, um por linha. As caixas logo abaixo deles vêm marcadas. */
+	| { kind: "numbers"; title: string; fields: NumberField[]; checks?: string[] }
 	/** Cores para escolher, na ordem do jogo. */
 	| { kind: "palette"; title: string; colors: { name: string; hex: string; shownWhen?: When }[] }
 	/**

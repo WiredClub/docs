@@ -17,7 +17,7 @@ import {
 	USERS,
 	VARIABLE_SOURCES,
 } from "./parts";
-import type { ChoiceGroup, WiredOption, WiredSection, WiredWindowDefinition } from "./types";
+import type { ChoiceGroup, NumberField, WiredOption, WiredSection, WiredWindowDefinition } from "./types";
 
 const SCORE: WiredSection[] = [
 	{ kind: "amount", title: "wiredfurni.params.setpoints2", min: 1, max: 1000, initial: 5 },
@@ -214,6 +214,19 @@ const BIT_OPERATIONS = [
 	"Previous Low Bit (Exclusive)",
 	"Previous High Bit (Exclusive)",
 ].map((text): WiredOption => ({ id: text, text }));
+
+const cinematic = (key: string) => `wiredfurni.params.cinematic.${key}`;
+const VIEWERS: WiredSection = { ...USERS, title: cinematic("viewers") };
+/** Mobi ou usuário que a câmera mostra. */
+const CAMERA_SUBJECT: WiredSection = {
+	kind: "source",
+	title: cinematic("subject"),
+	sources: { furni: SINGLE_PICK_SOURCES, user: USER_SOURCES },
+	initial: { furni: "furni.100" },
+	target: "furni",
+};
+const cameraZoom = (key: string): NumberField => ({ key: cinematic(key), min: 0.5, max: 16, initial: 2, decimal: true });
+const cameraTime = (key: string, min = 0): NumberField => ({ key: cinematic(key), min, max: 20000, initial: 800 });
 
 export const EFFECTS: Record<string, WiredWindowDefinition> = {
 	wf_act_change_var_val: {
@@ -1117,6 +1130,79 @@ export const EFFECTS: Record<string, WiredWindowDefinition> = {
 				initial: 4,
 			},
 			...AUDIENCE_SOURCES,
+		],
+	},
+
+	wf_act_cine_control_camera: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				kind: "checks",
+				title: cinematic("permissions"),
+				options: [
+					{ key: cinematic("allow_skip"), note: cinematic("allow_skip.info") },
+					cinematic("allow_walking"),
+					{
+						key: cinematic("keep_room_speech_visible"),
+						field: { kind: "checks", options: [cinematic("allow_chat")], clears: true },
+					},
+					cinematic("allow_zoom"),
+					cinematic("allow_clicking_users"),
+					cinematic("allow_clicking_furni"),
+					cinematic("allow_furniture_interaction"),
+				],
+				checked: [cinematic("allow_skip")],
+			},
+			{
+				kind: "numbers",
+				title: cinematic("camera"),
+				fields: [cameraZoom("initial_zoom"), cameraTime("zoom_duration")],
+			},
+			{ kind: "delay" },
+			VIEWERS,
+		],
+	},
+
+	wf_act_cine_stop_camera: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				kind: "numbers",
+				title: cinematic("camera"),
+				fields: [cameraTime("zoom_back_duration")],
+				checks: [cinematic("stop_effects")],
+			},
+			{ kind: "delay" },
+			VIEWERS,
+		],
+	},
+
+	wf_act_cine_move_camera: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				kind: "select",
+				title: cinematic("movement"),
+				options: numbered("cinematic.easing", [1, 2, 3, 4]),
+				fields: [cameraTime("duration", 100)],
+			},
+			{ kind: "delay" },
+			CAMERA_SUBJECT,
+			VIEWERS,
+		],
+	},
+
+	wf_act_cine_follow_object: {
+		kind: "WIRED EFEITO",
+		sections: [{ kind: "delay" }, CAMERA_SUBJECT, VIEWERS],
+	},
+
+	wf_act_cine_zoom_camera: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ kind: "numbers", title: cinematic("camera"), fields: [cameraTime("duration"), cameraZoom("zoom")] },
+			{ kind: "delay" },
+			VIEWERS,
 		],
 	},
 };
