@@ -23,6 +23,7 @@ import LabelsSection from "./LabelsSection.astro";
 import LevelsSection from "./LevelsSection.astro";
 import NameSection from "./NameSection.astro";
 import NumbersSection from "./NumbersSection.astro";
+import OperationSection from "./OperationSection.astro";
 import PaletteSection from "./PaletteSection.astro";
 import PicksSection from "./PicksSection.astro";
 import PlaceSection from "./PlaceSection.astro";
@@ -33,6 +34,7 @@ import SelectSection from "./SelectSection.astro";
 import SliderSection from "./SliderSection.astro";
 import SourceSection from "./SourceSection.astro";
 import TextSection from "./TextSection.astro";
+import TraxSection from "./TraxSection.astro";
 import VariableSection from "./VariableSection.astro";
 
 interface Props {
@@ -68,6 +70,8 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	group: GroupSection,
 	row: RowSection,
 	capture: CaptureSection,
+	operation: OperationSection,
+	trax: TraxSection,
 	inputs: InputsSection,
 	area: AreaSection,
 	floor: FloorSection,
@@ -77,12 +81,12 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 
 const { section } = Astro.props;
 const Component = SECTIONS[section.kind];
-const { shownWhen, disabledWhen, starts } = section;
+const { shownWhen, disabledWhen, starts, joined } = section;
 ---
 
 {(shownWhen || disabledWhen) ? (
 	<fieldset
-		class="ww-when"
+		class:list={["ww-when", { "ww-joined": joined }]}
 		data-shown-when={JSON.stringify(conditions(shownWhen))}
 		data-disabled-when={JSON.stringify(conditions(disabledWhen))}
 		hidden={starts?.hidden}
@@ -90,4 +94,4 @@ const { shownWhen, disabledWhen, starts } = section;
 	>
 		<Component {...section} />
 	</fieldset>
-) : <Component {...section} />}
+) : joined ? <div class="ww-joined"><Component {...section} /></div> : <Component {...section} />}

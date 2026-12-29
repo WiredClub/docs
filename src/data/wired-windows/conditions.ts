@@ -14,6 +14,8 @@ import {
 	teamsAnd,
 	TIME_ZONE,
 	USER_ACTION,
+	USER_EFFECT_FURNI,
+	USER_EFFECT_LIST,
 	USER_SOURCES,
 	USER_TYPE,
 	USERS,
@@ -411,6 +413,16 @@ export const CONDITIONS: Record<string, WiredWindowDefinition> = {
 		"wf_cnd_cine_camera_controlled",
 		"wf_cnd_cine_no_camera_control",
 		(negative) => [quantifier("users", negative), USERS],
+		{ kind: "WIRED CONDIÇÃO" },
+	),
+
+	...withNegative(
+		"wf_cnd_user_has_effect",
+		"wf_cnd_not_user_has_effect",
+		(negative) => [
+			USER_EFFECT_LIST,
+			{ kind: "advanced", sections: [quantifier("users", negative), USER_EFFECT_FURNI, USERS] },
+		],
 		{ kind: "WIRED CONDIÇÃO" },
 	),
 };

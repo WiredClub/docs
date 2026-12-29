@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Tremor da Câmera"
-description: "Ficha preliminar do mobi WIRED EFEITO: Tremor da Câmera."
+description: Este efeito faz a câmera dos usuários tremer.
 sidebar:
   label: "Tremor da Câmera"
   badge:
@@ -11,9 +11,48 @@ infobox:
   revision: 76351
   classname: wf_act_cine_camera_shake
   name: "WIRED EFEITO: Tremor da Câmera"
+  description: Este efeito faz a câmera dos usuários tremer.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 7
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Tremor da Câmera** faz a câmera dos usuários tremer.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a duração e a intensidade do tremor, o atraso e os usuários afetados. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Tremor da Câmera com a Duração em 1000, a Intensidade do tremor em 8, o Atraso em 0 e os usuários afetados em Use o usuário acionador." />
+
+### Tremor da câmera
+
+- **Duração (ms):** aceita valores de **0 a 60000**. O valor começa em **1000**.
+- **Intensidade do tremor (pixels):** aceita valores de **1 a 20**. O valor começa em **8**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de fazer a câmera tremer. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Usuários afetados
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

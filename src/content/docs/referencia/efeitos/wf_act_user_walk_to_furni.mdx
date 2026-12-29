@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Usuário anda até o Mobi"
-description: "Ficha preliminar do mobi WIRED EFEITO: Usuário anda até o Mobi."
+description: Este efeito faz o usuário andar até o mobi enquanto a câmera dele é controlada por Wired.
 sidebar:
   label: "Usuário anda até o Mobi"
   badge:
@@ -11,9 +11,54 @@ infobox:
   revision: 76351
   classname: wf_act_user_walk_to_furni
   name: "WIRED EFEITO: Usuário anda até o Mobi"
+  description: Este efeito faz o usuário andar até o mobi enquanto a câmera dele é controlada por Wired.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 8
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Usuário anda até o Mobi** faz o usuário andar até o mobi.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o atraso, os mobis alvo e o usuário em movimento. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Usuário anda até o Mobi com o Atraso em 0, os mobis alvo em Use mobis escolhidos [0/20] e o usuário em movimento em Use o usuário acionador." />
+
+Este efeito só funciona enquanto a câmera do usuário é controlada por Wired. Use antes o [Efeito: Controlar Câmera do Usuário](/referencia/efeitos/wf_act_cine_control_camera/).
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de fazer o usuário andar. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Os mobis alvo
+
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+A fonte começa em **Use mobis escolhidos [0/20]**.
+
+### O usuário em movimento
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

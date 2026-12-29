@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Definir Visibilidade da Fala"
-description: "Ficha preliminar do mobi WIRED EFEITO: Definir Visibilidade da Fala."
+description: Este efeito define quem pode ver a fala que ativou a pilha.
 sidebar:
   label: "Definir Visibilidade da Fala"
   badge:
@@ -11,10 +11,44 @@ infobox:
   revision: 76351
   classname: wf_act_set_speech_visibility
   name: "WIRED EFEITO: Definir Visibilidade da Fala"
+  description: Este efeito define quem pode ver a fala que ativou a pilha.
   image_direction: 2
+  release_date: 2026-12-23
+  availability: No catálogo e CA
+  price: 6
   type: Efeito
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+
+O **Efeito: Definir Visibilidade da Fala** define quem pode ver a fala que ativou a pilha. Empilhe-o com o [Ativador: Habbo diz algo](/referencia/ativadores/wf_trg_says_something/).
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a cor do indicador e quem pode ver a mensagem. As fontes aparecem direto na janela. Este efeito não tem o campo **Atraso (segundos)**.
+
+<WiredWindow label="Janela do Efeito Definir Visibilidade da Fala com o Alerta de uso, as Informações de uso, a primeira das nove cores do indicador escolhida e a fonte Quem pode ver a mensagem em Use o usuário acionador." />
+
+### Alerta de uso
+
+Este aviso aparece quando a pilha não tem o [Ativador: Habbo diz algo](/referencia/ativadores/wf_trg_says_something/). Sem esse ativador, o efeito não funciona.
+
+### Informações de uso
+
+- O efeito não funciona com sussurros.
+- Se **Ocultar mensagem** estiver marcada no ativador, a fala mantém a aparência de sussurro.
+
+### Cor do indicador
+
+Escolha uma das nove cores para o indicador da fala. A primeira vem selecionada.
+
+### Quem pode ver a mensagem
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

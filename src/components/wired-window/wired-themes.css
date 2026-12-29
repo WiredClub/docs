@@ -24,6 +24,7 @@
 	--ww-etch: #f6f6f6;
 
 	--ww-button: linear-gradient(#fff 0 4px, #e6e6e6 4px 9px, #d9d9d9 9px);
+	--ww-button-tall: linear-gradient(#fff 0 4px, #e6e6e6 4px 50%, #d9d9d9 50%);
 	--ww-button-hover: #fff;
 	--ww-button-off: #e0e0e0;
 	--ww-button-border: #919191;
@@ -90,6 +91,7 @@
 	--ww-etch: #505050;
 
 	--ww-button: linear-gradient(#505050 0 3px, #333 3px 10px, #252525 10px);
+	--ww-button-tall: linear-gradient(#505050 0 3px, #333 3px 50%, #252525 50%);
 	--ww-button-hover: #333;
 	--ww-button-off: #252525;
 	--ww-button-border: #050505;
@@ -157,6 +159,7 @@
 	--ww-etch: #485565;
 
 	--ww-button: linear-gradient(#54697e 0 3px, #304860 3px 10px, #213346 10px);
+	--ww-button-tall: linear-gradient(#54697e 0 3px, #304860 3px 50%, #213346 50%);
 	--ww-button-hover: #304860;
 	--ww-button-off: #213346;
 	--ww-button-border: #060d17;
@@ -223,6 +226,7 @@
 	--ww-etch: #60546d;
 
 	--ww-button: linear-gradient(#7e6b94 0 3px, #604b7b 3px 10px, #45355b 10px);
+	--ww-button-tall: linear-gradient(#7e6b94 0 3px, #604b7b 3px 50%, #45355b 50%);
 	--ww-button-hover: #604b7b;
 	--ww-button-off: #45355b;
 	--ww-button-border: #160f23;
@@ -289,6 +293,7 @@
 	--ww-etch: #465e56;
 
 	--ww-button: linear-gradient(#577a69 0 3px, #335b49 3px 10px, #234334 10px);
+	--ww-button-tall: linear-gradient(#577a69 0 3px, #335b49 3px 50%, #234334 50%);
 	--ww-button-hover: #335b49;
 	--ww-button-off: #234334;
 	--ww-button-border: #061710;
@@ -355,6 +360,7 @@
 	--ww-etch: #feeaf2;
 
 	--ww-button: linear-gradient(#fffdfe 0 3px, #ffd9e7 3px 10px, #edc5d4 10px);
+	--ww-button-tall: linear-gradient(#fffdfe 0 3px, #ffd9e7 3px 50%, #edc5d4 50%);
 	--ww-button-hover: #ffd9e7;
 	--ww-button-off: #edc5d4;
 	--ww-button-border: #ad7e91;
@@ -421,6 +427,7 @@
 	--ww-etch: #ecf7fd;
 
 	--ww-button: linear-gradient(#fff 0 3px, #d8ecf7 3px 10px, #c4d9e6 10px);
+	--ww-button-tall: linear-gradient(#fff 0 3px, #d8ecf7 3px 50%, #c4d9e6 50%);
 	--ww-button-hover: #d8ecf7;
 	--ww-button-off: #c4d9e6;
 	--ww-button-border: #7d98aa;
@@ -487,6 +494,7 @@
 	--ww-etch: #67474b;
 
 	--ww-button: linear-gradient(#ac5961 0 3px, #983541 3px 10px, #6c242e 10px);
+	--ww-button-tall: linear-gradient(#ac5961 0 3px, #983541 3px 50%, #6c242e 50%);
 	--ww-button-hover: #983541;
 	--ww-button-off: #6c242e;
 	--ww-button-border: #1f070b;

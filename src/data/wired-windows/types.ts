@@ -25,6 +25,8 @@ interface SectionBase {
 	disabledWhen?: When;
 	/** A seção tem a seta que abre e recolhe. Com `true`, ela vem recolhida. */
 	folded?: boolean;
+	/** A seção continua a de cima, sem a linha que separa as duas. */
+	joined?: true;
 }
 
 /** Opção com texto oficial (`key`) ou com um texto que o jogo não traduz (`text`). */
@@ -59,6 +61,8 @@ export interface SourceSection extends SectionBase, Sources {
 	title: string;
 	/** Tipo que vem escolhido, nas seções com os próprios botões de mobi e usuário. */
 	target?: VariableTarget;
+	/** O jogo deixa o lugar dos botões de tipo mesmo sem mostrar nenhum. */
+	tall?: true;
 }
 
 /** Número que também pode vir de uma variável, escolhida no painel ao lado do campo. */
@@ -150,7 +154,8 @@ export interface ChoiceGroup {
 export type WiredSection = SectionBase & (
 	| {
 			kind: "variable";
-			title: string;
+			/** Dentro de outra seção, o campo pode não ter título. */
+			title?: string;
 			targets: VariableTarget[];
 			initial: VariableTarget;
 			/** O que a variável precisa ter. As que não têm aparecem apagadas. */
@@ -184,6 +189,8 @@ export type WiredSection = SectionBase & (
 			copy?: string;
 			/** O título fica ao lado da lista, e não acima dela. */
 			beside?: true;
+			/** O título não fica em negrito. */
+			plain?: true;
 	  }
 	/** Escolha única. */
 	| ({
@@ -207,7 +214,7 @@ export type WiredSection = SectionBase & (
 			step?: number;
 	  }
 	/** Campos de número, um por linha. As caixas logo abaixo deles vêm marcadas. */
-	| { kind: "numbers"; title: string; fields: NumberField[]; checks?: string[] }
+	| { kind: "numbers"; title?: string; fields: NumberField[]; checks?: string[] }
 	/** Cores para escolher, na ordem do jogo. */
 	| { kind: "palette"; title: string; colors: { name: string; hex: string; shownWhen?: When }[] }
 	/**
@@ -274,7 +281,7 @@ export type WiredSection = SectionBase & (
 			hint?: string;
 			/** Botão abaixo das caixas. No jogo, ele age sobre o quarto. */
 			action?: string;
-			/** O jogo deixa um espaço a mais abaixo da caixa. */
+			/** O jogo deixa um espaço a mais abaixo das caixas e entre as que têm um campo. */
 			spaced?: true;
 			/** Aviso que o jogo mostra ao marcar uma das caixas. */
 			confirm?: { title: string; body: string };
@@ -302,9 +309,17 @@ export type WiredSection = SectionBase & (
 	| { kind: "advanced"; split?: true; sections: WiredSection[] }
 	/**
 	 * Outras seções dentro de uma que abre e recolhe. `check` é a caixa que libera todas elas,
-	 * e `checked` diz que ela vem marcada. Com `plain`, elas não têm a linha que as separa.
+	 * e `checked` diz que ela vem marcada. Com `plain`, elas não têm a linha que as separa. Com
+	 * `fixed`, a seção não tem a seta que abre e recolhe. `hint` é a explicação acima delas.
 	 */
-	| { kind: "group"; title: string; check?: string; checked?: true; plain?: true; sections: WiredSection[] }
+	| { kind: "group"; title: string; hint?: string; check?: string; checked?: true; plain?: true; fixed?: true; sections: WiredSection[] }
+	/** Operação e, ao lado dela, o número ou a variável que ela usa. */
+	| { kind: "operation"; sections: [SelectSection, ReferenceSection] }
+	/**
+	 * Cartucho Trax e a amostra dele. `source` é a escolha que volta para a primeira opção,
+	 * "O cartucho Trax configurado", ao usar uma das amostras.
+	 */
+	| { kind: "trax"; source: string; sections: [ReferenceSection] }
 	/** Linha de um dataframe: a chave, o tipo do valor e o valor. */
 	| { kind: "row"; number: number; sections: [SelectSection, ReferenceSection] }
 	/** Linha de um dataframe recebido: a chave e o destino do valor. */

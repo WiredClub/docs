@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Mover Mobi em Direção a um Alvo"
-description: "Ficha preliminar do mobi WIRED EFEITO: Mover Mobi em Direção a um Alvo."
+description: Este efeito move os mobis em direção a um mobi ou usuário, usando o cálculo de rotas do Habbo.
 sidebar:
   label: "Mover Mobi em Direção a um Alvo"
   badge:
@@ -11,9 +11,71 @@ infobox:
   revision: 76351
   classname: wf_act_move_furni_towards
   name: "WIRED EFEITO: Mover Mobi em Direção a um Alvo"
+  description: Este efeito move os mobis em direção a um mobi ou usuário, usando o cálculo de rotas do Habbo.
+  release_date: 2026-12-23
+  availability: No catálogo e CA
+  price: 8
   type: Efeito
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Mover Mobi em Direção a um Alvo** move os mobis em direção a um mobi ou usuário. O caminho segue o algoritmo padrão de rotas do Habbo, o mesmo que os usuários usam ao andar.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe a distância do movimento, o atraso, os mobis que se movem e o local de destino. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Mover Mobi em Direção a um Alvo com a seção Substituir a distância do movimento recolhida, o Atraso em 0, os móveis em movimento em Use mobis escolhidos [0/20] e o local de destino em Use o usuário acionador." />
+
+### Substituir a distância do movimento
+
+Esta seção vem recolhida. O campo **Quadrados a percorrer** aceita valores de **1 a 100**. O valor começa em **1**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover os mobis. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Os móveis em movimento
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+A fonte começa em **Use mobis escolhidos [0/20]**.
+
+### Local de destino
+
+Escolha o ícone de **mobi** ou **usuário** para indicar o tipo de destino. O tipo **usuário** vem selecionado. Depois, use as setas para escolher a fonte.
+
+**Mobi:**
+
+- Use o item de ativação
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+
+A fonte começa em **Use o item de ativação**.
+
+**Usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

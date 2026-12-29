@@ -1,6 +1,6 @@
 ---
 title: "Condição Wired: Usuário tem o efeito"
-description: "Ficha preliminar do mobi WIRED CONDIÇÃO: Usuário tem o efeito."
+description: A condição passa se o usuário estiver com o efeito escolhido.
 sidebar:
   label: "Usuário tem o efeito"
   badge:
@@ -11,10 +11,97 @@ infobox:
   revision: 76351
   classname: wf_cnd_user_has_effect
   name: "WIRED CONDIÇÃO: Usuário tem o efeito"
+  description: A condição passa se o usuário estiver com o efeito escolhido.
   image_direction: 2
+  release_date: 2026-12-23
+  availability: No catálogo e CA
+  price: 5
   type: Condição
+  negative_version:
+    name: Usuário NÃO tem o efeito
+    revision: 76351
+    classname: wf_cnd_not_user_has_effect
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+
+A **Condição: Usuário tem o efeito** passa quando o usuário está com o efeito escolhido.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o efeito. Os usuários verificados e a forma de comparar ficam nas configurações avançadas.
+
+<WiredWindow label="Janela da Condição Usuário tem o efeito com o efeito Nenhum, a condição de correspondência em Todos os usuários coincidem, a fonte Mobis de efeito desativada e os usuários fonte em Use o usuário acionador." />
+
+### Selecione um efeito
+
+- **Nenhum**
+- **Usar os mobis de efeito selecionados:** compara com o efeito de um mobi que dá efeito aos usuários. Escolha os mobis em **Mobis de efeito**, nas configurações avançadas.
+
+A opção **Nenhum** vem selecionada. A lista também traz estes efeitos. Quatro deles aparecem sem nome no jogo:
+
+- Holofote
+- Prancha anti-gravidade
+- Brilhante
+- Tocha
+- Mochila-Foguete
+- Borboletas
+- Foguinhos
+- Apaixonado
+- Moscas
+- Raio-X
+- Congelado
+- Fantasma
+- Prancha Anti-Gravidade Rosa
+- Prancha Anti-Gravidade Amarela
+- Microfone
+- Passarinhos
+- `candle_name`
+- Celular
+- `backknifeask_name`
+- Efeito Fantasma
+- Efeito Espada Pirata
+- Efeito Varinha Mágica
+- `WhyIsThisHere_name`
+- `fx_235`
+- OVNI
+- OVNI Rosa
+- OVNI Amarelo
+
+## Configurações avançadas
+
+**Condição de correspondência se:**
+
+- Todos os usuários coincidem
+- Qualquer um dos usuários coincide
+
+A opção **Todos os usuários coincidem** vem marcada.
+
+**Mobis de efeito:**
+
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+Esta fonte só pode ser usada com a opção **Usar os mobis de efeito selecionados**. Ela começa em **Use mobis escolhidos [0/20]**.
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+## Versão negativa
+
+A versão negativa desta condição, chamada **Usuário NÃO tem o efeito**, inverte a lógica: ela passa quando o usuário não está com o efeito escolhido. A janela é a mesma, mas a **Condição de correspondência se** tem outras opções:
+
+- Qualquer um dos usuários não coincide
+- Nenhum dos usuários coincide
+
+A opção **Qualquer um dos usuários não coincide** vem marcada.
+
+<WiredWindow negative label="Janela da Condição Usuário NÃO tem o efeito com o efeito Nenhum, a condição de correspondência em Qualquer um dos usuários não coincide, a fonte Mobis de efeito desativada e os usuários fonte em Use o usuário acionador." />

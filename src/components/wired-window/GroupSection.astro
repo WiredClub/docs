@@ -8,15 +8,16 @@ import Section from "./Section.astro";
 
 type Props = ContainerOf<"group">;
 
-const { id, title, check, checked, plain, sections, folded } = Astro.props;
+const { id, title, hint, check, checked, plain, fixed, sections, folded } = Astro.props;
 ---
 
 <div class="ww-section ww-section--checks" data-section="group">
 	<strong class="ww-label">{t(title)}</strong>
-	<FoldButton label={t(title)} folded={folded} />
+	{!fixed && <FoldButton label={t(title)} folded={folded} />}
 	<div data-fold hidden={folded}>
+		{hint && <div class="ww-hint">{t(hint)}</div>}
 		{check && <CheckOption id={id} option={check} checked={checked} />}
-		<div class:list={["ww-nested", { "ww-nested--check": check, "ww-nested--plain": plain }]}>
+		<div class:list={["ww-nested", { "ww-nested--check": check, "ww-nested--plain": plain, "ww-nested--fixed": fixed }]}>
 			{sections.map((section) => <Section section={section} />)}
 		</div>
 	</div>

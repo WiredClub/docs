@@ -41,6 +41,8 @@ export type SectionView = (
 	| ContainerOf<"group">
 	| ContainerOf<"row">
 	| ContainerOf<"capture">
+	| ContainerOf<"operation">
+	| ContainerOf<"trax">
 ) & {
 	/** Como a seção começa, pelas condições dela. */
 	starts?: { hidden: boolean; disabled: boolean };

@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Dar Efeito ao Usuário"
-description: "Ficha preliminar do mobi WIRED EFEITO: Dar Efeito ao Usuário."
+description: Este efeito dá um efeito visual ao usuário ou remove o efeito ativo.
 sidebar:
   label: "Dar Efeito ao Usuário"
   badge:
@@ -11,9 +11,89 @@ infobox:
   revision: 76351
   classname: wf_act_give_user_effect
   name: "WIRED EFEITO: Dar Efeito ao Usuário"
+  description: Este efeito dá um efeito visual ao usuário ou remove o efeito ativo.
+  release_date: 2026-12-23
+  availability: No catálogo e CA
+  price: 8
   type: Efeito
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Dar Efeito ao Usuário** dá um efeito visual ao usuário, como **Holofote** ou **Borboletas**, ou remove o efeito ativo.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o efeito e o atraso. As fontes ficam nas configurações avançadas.
+
+<WiredWindow label="Janela do Efeito Dar Efeito ao Usuário com o efeito Nenhum, o Atraso em 0, a fonte Mobis de efeito desativada e os usuários fonte em Use o usuário acionador." />
+
+Alguns efeitos, como nadar, têm prioridade sobre o efeito do Wired enquanto estão ativos.
+
+### Selecione um efeito
+
+- **Nenhum:** remove o efeito ativo.
+- **Usar os mobis de efeito selecionados:** usa o efeito de um mobi que dá efeito aos usuários. Escolha os mobis em **Mobis de efeito**, nas configurações avançadas.
+
+A opção **Nenhum** vem selecionada. A lista também traz estes efeitos. Quatro deles aparecem sem nome no jogo:
+
+- Holofote
+- Prancha anti-gravidade
+- Brilhante
+- Tocha
+- Mochila-Foguete
+- Borboletas
+- Foguinhos
+- Apaixonado
+- Moscas
+- Raio-X
+- Congelado
+- Fantasma
+- Prancha Anti-Gravidade Rosa
+- Prancha Anti-Gravidade Amarela
+- Microfone
+- Passarinhos
+- `candle_name`
+- Celular
+- `backknifeask_name`
+- Efeito Fantasma
+- Efeito Espada Pirata
+- Efeito Varinha Mágica
+- `WhyIsThisHere_name`
+- `fx_235`
+- OVNI
+- OVNI Rosa
+- OVNI Amarelo
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de dar o efeito ao usuário. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Mobis de efeito:**
+
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+Esta fonte só pode ser usada com a opção **Usar os mobis de efeito selecionados**. Ela começa em **Use mobis escolhidos [0/20]**.
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

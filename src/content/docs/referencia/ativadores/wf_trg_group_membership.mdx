@@ -1,6 +1,6 @@
 ---
 title: "Ativador Wired: Participação no Grupo Alterada"
-description: "Ficha preliminar do mobi WIRED ATIVADOR: Participação no Grupo Alterada."
+description: Aciona a pilha quando um usuário entra em um grupo ou sai dele.
 sidebar:
   label: "Participação no Grupo Alterada"
   badge:
@@ -11,9 +11,36 @@ infobox:
   revision: 76351
   classname: wf_trg_group_membership
   name: "WIRED ATIVADOR: Participação no Grupo Alterada"
+  description: Aciona a pilha quando um usuário entra em um grupo ou sai dele.
+  release_date: 2026-12-22
+  availability: No catálogo e CA
   type: Ativador
+  price: 5
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+
+O **Ativador: Participação no Grupo Alterada** aciona uma pilha quando um usuário entra em um grupo ou sai dele.
 
 <Infobox />
+
+## Configurações
+
+Na janela, você escolhe o grupo e a mudança que aciona a pilha.
+
+<WiredWindow label="Janela do Ativador Participação no Grupo Alterada com Grupo atual selecionado, a lista de grupos desativada e a opção Entra no grupo marcada." />
+
+### Escolha o grupo
+
+- **Grupo atual:** o grupo do quarto onde o ativador está.
+- **Selecionar da lista:** ativa a lista **Selecione o grupo**.
+
+A opção **Grupo atual** vem marcada.
+
+### Ativar quando um usuário
+
+- **Entra no grupo**
+- **Sai do grupo**
+
+A opção **Entra no grupo** vem marcada.

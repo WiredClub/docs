@@ -1,5 +1,6 @@
 ---
 // "Informações de uso": a explicação que o jogo mostra na própria janela.
+// O jogo não quebra a linha depois de um hífen, então cada um leva um caractere que a segura.
 import { t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 import FoldButton from "./FoldButton.astro";
@@ -13,7 +14,7 @@ const title = t(warning ? "wiredfurni.params.general_box_warning" : "wiredfurni.
 <div class="ww-section ww-section--info" data-section="info">
 	<strong class="ww-label">{title}</strong>
 	{!fixed && <FoldButton label={title} folded={folded} />}
-	<div class:list={["ww-hint", { "ww-hint--warning": warning }]} data-fold hidden={folded}>{t(text)}</div>
+	<div class:list={["ww-hint", { "ww-hint--warning": warning }]} data-fold hidden={folded}>{t(text).replaceAll(/-(?=\S)/g, "-\u2060")}</div>
 	{/* No jogo, abre o menu Wired. Aqui ele é só parte do desenho. */}
 	{link && <span class="ww-info-link">{t(link)}</span>}
 </div>

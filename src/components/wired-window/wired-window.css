@@ -231,6 +231,9 @@
 .ww-field-text.ww-placeholder { color: var(--ww-muted); }
 .ww-combo .ww-icon { margin-inline-end: 7px; }
 
+/* No jogo, um texto comprido passa por baixo da seta. */
+.ww-select { overflow: hidden; }
+.ww-select .ww-field-text { min-width: 0; overflow: visible; }
 .ww-select .ww-icon {
 	box-sizing: content-box;
 	padding: 4px 8px 4px 5px;
@@ -466,6 +469,8 @@
 }
 
 .ww-section--spaced { padding-bottom: 10px; }
+.ww-section--spaced .ww-check-number { gap: 3px; }
+.ww-section--spaced .ww-check-number + .ww-check-number { margin-top: 5px; }
 
 .ww-section--checks .ww-check span { padding-top: 3px; }
 
@@ -598,9 +603,6 @@
 /* Colunas de uma tabela */
 .ww-section--columns .ww-row { gap: 5px; margin-top: 6px; }
 .ww-section--columns .ww-columns-count { margin-top: 7px; }
-/* No jogo, um texto comprido passa por baixo da seta. */
-.ww-section--columns .ww-select { overflow: hidden; }
-.ww-section--columns .ww-select .ww-field-text { overflow: visible; }
 .ww-section--columns .ww-field-wrap { margin-top: 0; }
 .ww-section--columns fieldset { min-width: 0; margin-inline: 0; margin-bottom: 0; padding: 0; border: 0; }
 .ww-section--columns fieldset fieldset,
@@ -715,6 +717,81 @@
 .wired-window .ww-when:disabled .ww-check { color: inherit; }
 .ww-when:disabled .ww-number label { opacity: 1; }
 .wired-window .ww-when:disabled .ww-check input { opacity: 1; }
+
+/* Operação e o valor que ela usa, lado a lado */
+.ww-operation { gap: 5px; margin-block: 6px 7px; }
+.ww-operation > [data-select] { flex: none; width: 100px; }
+.wired-window .ww-operation > fieldset { flex: 1; }
+.ww-operation > fieldset:disabled { opacity: 0.5; }
+.ww-operation .ww-field-wrap { margin-top: 0; }
+
+/* Cartucho Trax e as amostras dele. A lista de cartuchos fica ao lado da janela inteira. */
+.wired-window .ww-section--trax { position: static; padding-block: 10px; }
+.ww-trax-pack { display: flex; align-items: center; gap: 5px; height: 40px; margin-bottom: 7px; }
+.ww-trax-pack > img { width: 40px; height: 40px; object-fit: none; image-rendering: pixelated; }
+.wired-window .ww-trax-pack > .ww-action { flex: 1; }
+.ww-trax-samples { margin-top: 6px; }
+.ww-trax-samples > div { display: grid; grid-template-columns: repeat(3, 21px); gap: 3px; }
+.wired-window .ww-trax-samples > .ww-action { width: 107px; padding-inline-start: 10px; white-space: nowrap; }
+.wired-window .ww-trax-samples > .ww-action:disabled { color: var(--ww-faint); filter: none; }
+.ww-section--trax ~ .ww-section .ww-note { padding-inline-end: 15px; }
+
+/* A cor é a do cartucho. O desenho por cima dela é o mesmo em todos. */
+.wired-window .ww-sample {
+	--ww-trax: var(--ww-pack);
+	width: 21px;
+	height: 21px;
+	background:
+		url("../../assets/wired-window/trax-samples.png") var(--ww-sample),
+		linear-gradient(var(--ww-trax) 0 0) 4px 0 / 13px 21px no-repeat,
+		linear-gradient(var(--ww-trax) 0 0) 0 4px / 21px 13px no-repeat,
+		linear-gradient(var(--ww-trax) 0 0) 2px 2px / 17px 17px no-repeat;
+	image-rendering: pixelated;
+}
+.wired-window .ww-sample[aria-pressed="true"] { --ww-trax: hsl(from var(--ww-pack) h s calc(l * 1.4)); }
+
+.wired-window .ww-trax-picker {
+	inset: 60px auto auto 0;
+	width: 360px;
+	max-width: calc(100vw - 20px);
+	padding: 30px 14px 11px 11px;
+	background: linear-gradient(var(--ww-split-light), var(--ww-split-light)) top / 100% 3px no-repeat var(--ww-body);
+}
+.ww-trax-title { position: absolute; inset: 11px 0 auto; color: var(--ww-ink); font-size: 11px; text-align: center; }
+.wired-window .ww-trax-title .ww-header-close { top: -3px; right: 7px; }
+.ww-trax-packs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 6px;
+	max-height: 367px;
+	overflow-y: auto;
+}
+.wired-window .ww-trax-tile {
+	display: flex;
+	flex: 1 0 30%;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	min-height: 87px;
+	padding: 6px 7px;
+	border: 1px solid var(--ww-button-border);
+	border-radius: 5px;
+	background: var(--ww-button-tall);
+	box-shadow: 0 1px var(--ww-button-etch);
+	color: var(--ww-soft);
+	font-weight: 700;
+	font-size: 11px;
+	line-height: 13px;
+}
+.wired-window .ww-trax-tile:hover { background: linear-gradient(rgb(255 255 255 / 0.1) 0 0), var(--ww-button-tall); color: var(--ww-ink); }
+.ww-trax-tile img { width: 40px; height: 40px; object-fit: none; image-rendering: pixelated; }
+
+/* Seção que continua a de cima */
+.ww-joined > .ww-section { padding-top: 0; border-top: 0; box-shadow: none; }
+.ww-joined .ww-label--plain { margin-top: 5px; }
+.ww-joined > .ww-section--numbers .ww-field-wrap:first-child { margin-top: 0; }
 
 /* Balão com o erro do campo */
 .ww-bubble {
@@ -908,6 +985,10 @@
 .ww-nested--plain { margin-bottom: -1px; }
 .ww-nested--plain .ww-section { padding: 0; border-top: 0; box-shadow: none; }
 .ww-nested--plain .ww-option-field { padding-block: 0; }
+.ww-section--checks [data-fold]:has(> .ww-hint + .ww-nested),
+.ww-hint + .ww-nested { padding-top: 0; }
+.ww-nested--fixed { margin: 0 5px -4px; }
+.ww-nested--fixed .ww-section { padding-bottom: 7px; }
 
 .ww-check-number { display: flex; gap: 5px; }
 .ww-check-number .ww-number { margin-top: 2px; }
@@ -1149,11 +1230,15 @@
 
 .ww-variable.ww-blocked::before { opacity: 0.55; }
 
-.ww-variables::-webkit-scrollbar { width: 11px; }
-.ww-variables::-webkit-scrollbar-button { display: none; }
-.ww-variables::-webkit-scrollbar-track { background: var(--ww-popup); }
+.ww-variables::-webkit-scrollbar,
+.ww-trax-packs::-webkit-scrollbar { width: 11px; }
+.ww-variables::-webkit-scrollbar-button,
+.ww-trax-packs::-webkit-scrollbar-button { display: none; }
+.ww-variables::-webkit-scrollbar-track,
+.ww-trax-packs::-webkit-scrollbar-track { background: var(--ww-popup); }
 
-.ww-variables::-webkit-scrollbar-thumb {
+.ww-variables::-webkit-scrollbar-thumb,
+.ww-trax-packs::-webkit-scrollbar-thumb {
 	border: 3px solid var(--ww-popup);
 	border-radius: 6px;
 	background: var(--ww-scroll);

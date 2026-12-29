@@ -6,6 +6,7 @@ import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
 import { WiredContract } from "./wiredContract";
 import { drawFloor, keyOf, tileAt, tilesBetween, type Tile } from "./wiredFloor";
 import { xpForLevel } from "./wiredLevels";
+import { WiredTrax } from "./wiredTrax";
 
 export type Target = "furni" | "user" | "global" | "context";
 
@@ -172,6 +173,8 @@ export class WiredWindow extends HTMLElement {
 	private noticed = new Set<SelectConfig>();
 	/** Só nas janelas dos Contratos. */
 	private contract?: WiredContract;
+	/** Só na janela do Reproduzir Som Trax. */
+	private trax?: WiredTrax;
 
 	connectedCallback() {
 		if (this.config) return;
@@ -193,6 +196,7 @@ export class WiredWindow extends HTMLElement {
 		document.addEventListener("wired-theme", this.markTheme);
 		this.markTheme();
 		this.contract = this.createContract();
+		this.trax = this.createTrax();
 		this.reset();
 	}
 
@@ -241,6 +245,7 @@ export class WiredWindow extends HTMLElement {
 	private reset() {
 		this.closePopups();
 		this.contract?.reset();
+		this.trax?.reset();
 		this.state = this.initialState();
 		for (const picker of this.all("[data-picker]")) picker.dataset.tab = "user_created";
 		for (const select of this.all("[data-select]")) {
@@ -605,7 +610,7 @@ export class WiredWindow extends HTMLElement {
 		}
 
 		const { dataset } = button;
-		if (this.contract?.click(button)) return;
+		if (this.contract?.click(button) || this.trax?.click(button)) return;
 		if (dataset.open) this.togglePopup(button);
 		else if (dataset.dialog) this.closeDialog(dataset.dialog === "ok");
 		else if (dataset.themeOption) this.chooseTheme(button);
@@ -910,6 +915,7 @@ export class WiredWindow extends HTMLElement {
 			this.one<HTMLInputElement>(".ww-search", picker).value = this.selectedIn(picker) ?? "";
 			this.renderVariables(picker);
 		}
+		if (popup.dataset.popup === "trax") this.trax!.place(popup);
 		const tree = popup.querySelector<HTMLElement>("[data-tree] > .ww-variables");
 		if (tree) {
 			this.closeSubmenus(tree);
@@ -1015,6 +1021,25 @@ export class WiredWindow extends HTMLElement {
 			},
 			render: () => this.render(),
 			alert: (text) => this.openDialog(this.config.texts.error, text, false, () => input.focus()),
+		});
+	}
+
+	// ── Cartuchos Trax ─────────────────────────────────────────────
+
+	private createTrax() {
+		const section = this.querySelector<HTMLElement>("[data-section='trax']");
+		if (!section) return undefined;
+		return new WiredTrax(section, {
+			use: (sample) => {
+				const { reference, config } = this.referenceOf(this.one("[data-reference]", section))!;
+				const source = this.one(`[data-id="${section.dataset.source}"]`);
+				this.state.choices[this.all("[data-choices]").indexOf(source)] = 0;
+				this.setReferenceText(reference, config, sample);
+			},
+			close: () => {
+				this.closePopups();
+				this.one("[data-open='trax']").focus();
+			},
 		});
 	}
 

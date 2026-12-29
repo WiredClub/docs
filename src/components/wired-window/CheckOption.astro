@@ -24,7 +24,7 @@ const box = { text: key, icon, label, id, inline, checked, disabled: locked, rev
 {number ? (
 	<div class:list={["ww-check-number", { "ww-check-number--below": number.key }]} data-check-number>
 		<CheckBox text={key} id={id} checked={checked} />
-		<NumberInput text={number.key && t(number.key)} label={number.key ? undefined : t(key)} initial={number.initial} disabled={!checked} />
+		<NumberInput text={number.key && t(number.key)} label={number.key ? undefined : t(key)} initial={number.initial} width={number.width} disabled={!checked} />
 	</div>
 ) : beside ? (
 	<div class="ww-check-beside">

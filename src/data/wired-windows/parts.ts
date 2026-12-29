@@ -213,3 +213,23 @@ export const USER_ACTION: WiredSection[] = [
 		],
 	},
 ];
+
+/** Efeitos de usuário, na ordem do jogo. O que não tem nome aparece pelo código dele. */
+const USER_EFFECTS = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 53, 64, 65, 89, 92, 162, 186, 196, 235, 3, 17, 18];
+const EFFECT_FURNI = "furni";
+/** Lista de efeitos e a fonte de mobis que só vale com "Usar os mobis de efeito selecionados". */
+export const USER_EFFECT_LIST: WiredSection = {
+	id: "effect",
+	kind: "select",
+	title: "wiredfurni.params.user_effect.selection",
+	options: [
+		{ id: "0", key: "wiredfurni.params.user_effect.none" },
+		{ id: EFFECT_FURNI, key: "wiredfurni.params.user_effect.from_fx_furniture" },
+		...USER_EFFECTS.map((id) => (id === 235 ? { id: String(id), text: `fx_${id}` } : { id: String(id), key: `fx_${id}` })),
+	],
+};
+export const USER_EFFECT_FURNI: WiredSection = {
+	...PICKED_FURNI,
+	title: "wiredfurni.params.user_effect.fx_furniture",
+	disabledWhen: { effect: [0, ...USER_EFFECTS] },
+};

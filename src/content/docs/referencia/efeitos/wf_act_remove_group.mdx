@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Remover do Grupo"
-description: "Ficha preliminar do mobi WIRED EFEITO: Remover do Grupo."
+description: Este efeito remove o usuário de um grupo do qual você é dono.
 sidebar:
   label: "Remover do Grupo"
   badge:
@@ -11,9 +11,54 @@ infobox:
   revision: 76351
   classname: wf_act_remove_group
   name: "WIRED EFEITO: Remover do Grupo"
+  description: Este efeito remove o usuário de um grupo do qual você é dono.
+  release_date: 2026-12-22
+  availability: No catálogo e CA
   type: Efeito
+  price: 7
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import { Aside } from "@astrojs/starlight/components";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Remover do Grupo** remove o usuário de um grupo do qual você é dono.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o grupo e o atraso. Os usuários removidos ficam nas configurações avançadas.
+
+<WiredWindow label="Janela do Efeito Remover do Grupo com a lista Grupos que você possui em Selecione um grupo, a caixa Cancelar o convite para o grupo desmarcada, o Atraso em 0 e os usuários fonte em Use o usuário acionador." />
+
+### Grupos que você possui
+
+A lista mostra os grupos dos quais você é dono. Se você não tiver nenhum, aparece **Você não é dono de nenhum grupo**.
+
+**Cancelar o convite para o grupo, se houver** vem desmarcada.
+
+<Aside type="tip" title="No quarto de outra pessoa">
+Só o dono da caixa pode abrir a janela dela, e a lista mostra os grupos dele. Para remover usuários de um grupo seu em um quarto de outra pessoa, coloque nele uma caixa sua, comprada na loja.
+</Aside>
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de remover o usuário do grupo. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Selecionar usuários fonte:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
