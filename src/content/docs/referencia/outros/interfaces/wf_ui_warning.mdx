@@ -21,6 +21,7 @@ infobox:
 
 import Infobox from "@components/Infobox.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
 import ExemploSemGrupoDeJanelas from "@assets/wf_ui_warning/04-exemplo-sem-grupo-de-janelas.mp4";
@@ -40,7 +41,7 @@ Em quartos que contêm esta interface, pode aparecer o aviso **Segurança do qua
 
 Clique duas vezes na **Interface Wired: Aviso** para abrir sua janela de configuração. No **Editor de Janelas**, você altera os textos diretamente na prévia chamada **Janela criada por jogadores**. Abaixo dela, o campo **Grupo de Janelas** permite relacionar este aviso a outras interfaces.
 
-![Janela de configuração da Interface Wired: Aviso, com a prévia do aviso, o botão Continuar e o campo Grupo de Janelas.](@assets/wf_ui_warning/01-janela-do-wired.png)
+<WiredWindow label="Janela de configuração da Interface Wired: Aviso, com a prévia do aviso, o botão Continuar e o campo Grupo de Janelas." />
 
 ### Janela criada por jogadores
 

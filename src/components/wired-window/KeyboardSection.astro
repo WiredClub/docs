@@ -1,0 +1,35 @@
+---
+// "Editor de Janelas" do teclado: o título, as teclas e as duas opções delas.
+import { t } from "@utils/wiredTexts";
+import { CHAT_KEY, KEYBOARD } from "../../data/wiredKeyboard";
+import CheckOption from "./CheckOption.astro";
+
+const title = t("wired.ui.title");
+const option = (name: string) => ({ key: `wired.ui.keyboard.${name}`, note: `wired.ui.keyboard.${name}.note` });
+---
+
+<div class="ww-section ww-section--checks ww-section--keyboard" data-section="keyboard" data-none={t("wired.ui.error.19")}>
+	<strong class="ww-label">{t("wired.ui.editor.title")}</strong>
+	<div class="ww-hint">{t("wired.ui.keyboard.editor.description")}</div>
+	<label class="ww-named">
+		<span>{title}</span>
+		<input type="text" class="ww-field ww-text" data-text maxlength="80" autocomplete="off" spellcheck="false" />
+	</label>
+	<div class="ww-keyboard">
+		<div role="group" aria-label="Teclas">
+			{KEYBOARD.map(({ name, label, x, row, width, arrow, selected }) => (
+				<button
+					type="button"
+					class="ww-keycap"
+					style={`--x: ${x}; --row: ${row}; --keys: ${width}`}
+					data-keyboard-key={name}
+					data-selected={selected ? "" : undefined}
+					title={name === CHAT_KEY ? t("wired.ui.keyboard.chat_shortcut") : undefined}
+					aria-label={arrow ? label : undefined}
+				>{arrow ? <i class={`ww-keycap-arrow ww-keycap-arrow--${name}`}></i> : label}</button>
+			))}
+		</div>
+	</div>
+	<CheckOption option={option("bind_wasd")} id="bind_wasd" checked />
+	<CheckOption option={option("repeat_trigger")} checked />
+</div>

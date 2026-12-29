@@ -1,0 +1,30 @@
+---
+// Identificador, título e opções da Interface Wired: Opções de Cena. O script cria as outras linhas a partir da primeira.
+import { t } from "@utils/wiredTexts";
+
+const text = (key: string) => t(`wired.ui.${key}`);
+const field = { type: "text", class: "ww-field ww-text", autocomplete: "off", spellcheck: "false" } as const;
+const remove = text("cutscene.remove_option");
+---
+
+<div class="ww-section ww-section--scene" data-section="scene" data-repeated={text("error.27")}>
+	<label>
+		<strong class="ww-label">{text("cutscene.identifier")}</strong>
+		<input {...field} data-text data-name data-error={text("error.23")} maxlength="40" placeholder="question1" />
+	</label>
+	<div class="ww-hint">{text("cutscene.identifier.description")}</div>
+	<label>
+		<strong class="ww-label">{text("title")}</strong>
+		<input {...field} data-text maxlength="80" placeholder={text("cutscene.default_title")} />
+	</label>
+	<strong class="ww-label">{text("cutscene.options")}</strong>
+	<div data-scene-options>
+		<div class="ww-scene-option">
+			<strong data-scene-number>1</strong>
+			<input {...field} data-text data-error={text("error.28")} maxlength="120" placeholder={text("cutscene.option_text")} aria-label={text("cutscene.option_text")} />
+			<label><span>{text("cutscene.option_id")}</span><input {...field} data-text data-name data-scene-id maxlength="40" placeholder="1" /></label>
+			<button type="button" data-scene-remove aria-label={remove} title={remove} disabled></button>
+		</div>
+	</div>
+	<button type="button" class="ww-action ww-action--wide" data-scene-add>{text("cutscene.add_option")}</button>
+</div>

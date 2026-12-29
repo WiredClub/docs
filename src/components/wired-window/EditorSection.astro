@@ -1,0 +1,38 @@
+---
+// "Editor de Janelas": a prévia da janela que os jogadores veem, com os textos editáveis.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+import EditableText from "./EditableText.astro";
+
+type Props = SectionOf<"editor">;
+
+const { look, second } = Astro.props;
+/** Número que o jogo dá a cada tipo de janela nos textos dela. */
+const type = { notification: 0, warning: 1, confirmation: 2 }[look];
+const initial = (part: string) => t(`wired.ui.default.${part}.${type}`);
+const edit = t("wired.ui.editor.edit");
+const remove = t("wired.ui.editor.remove_button");
+const add = t("wired.ui.editor.add_button");
+---
+
+<div class="ww-section" data-section="editor">
+	<strong class="ww-label">{t("wired.ui.editor.title")}</strong>
+	<div class="ww-hint">{t("wired.ui.editor.description")}</div>
+	<div class={`ww-preview ww-preview--${look}`} data-second={second}>
+		<div class="ww-preview-bar">
+			{t("wired.ui.room_source")}
+			<i class="ww-frame-close"></i>
+		</div>
+		<EditableText part="title" label="Título" initial={initial("title")} tooltip={edit} maxLength={80} />
+		<EditableText part="body" label="Mensagem" initial={t("wired.ui.editor.empty_body")} tooltip={edit} maxLength={2000} />
+		<div class="ww-preview-buttons">
+			{second && (
+				<EditableText part="secondary" label="Botão à esquerda" initial={initial("secondary")} tooltip={`${look}.secondary`} maxLength={40}>
+					{second === "optional" && <button type="button" class="ww-remove" data-second-remove aria-label={remove} title={remove}></button>}
+				</EditableText>
+			)}
+			{second === "optional" && <button type="button" class="ww-preview-add" data-second-add aria-label={add} title={add}>+</button>}
+			<EditableText part="primary" label={second ? "Botão à direita" : "Botão"} initial={initial("primary")} tooltip={`${look}.primary`} maxLength={40} />
+		</div>
+	</div>
+</div>

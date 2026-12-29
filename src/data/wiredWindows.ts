@@ -10,6 +10,7 @@ import { CONDITIONS } from "./wired-windows/conditions";
 import { CONTRACTS } from "./wired-windows/contracts";
 import { EFFECTS } from "./wired-windows/effects";
 import { EXTRAS } from "./wired-windows/extras";
+import { INTERFACES } from "./wired-windows/interfaces";
 import { SELECTORS } from "./wired-windows/selectors";
 import { TRIGGERS } from "./wired-windows/triggers";
 import { VARIABLES } from "./wired-windows/variables";
@@ -28,4 +29,5 @@ export const WIRED_WINDOWS: Record<string, WiredWindowDefinition> = {
 	...EXTRAS,
 	...VARIABLES,
 	...CONTRACTS,
+	...INTERFACES,
 };

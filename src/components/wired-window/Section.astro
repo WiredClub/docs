@@ -12,6 +12,7 @@ import ChoiceSection from "./ChoiceSection.astro";
 import ColumnsSection from "./ColumnsSection.astro";
 import DelaySection from "./DelaySection.astro";
 import DisplaySection from "./DisplaySection.astro";
+import EditorSection from "./EditorSection.astro";
 import FloorSection from "./FloorSection.astro";
 import FormSection from "./FormSection.astro";
 import FurniSection from "./FurniSection.astro";
@@ -19,6 +20,7 @@ import GroupSection from "./GroupSection.astro";
 import InfoSection from "./InfoSection.astro";
 import InputsSection from "./InputsSection.astro";
 import KeySection from "./KeySection.astro";
+import KeyboardSection from "./KeyboardSection.astro";
 import LabelsSection from "./LabelsSection.astro";
 import LevelsSection from "./LevelsSection.astro";
 import NameSection from "./NameSection.astro";
@@ -30,6 +32,7 @@ import PlaceSection from "./PlaceSection.astro";
 import ReferenceSection from "./ReferenceSection.astro";
 import RowSection from "./RowSection.astro";
 import RulesSection from "./RulesSection.astro";
+import SceneSection from "./SceneSection.astro";
 import SelectSection from "./SelectSection.astro";
 import SliderSection from "./SliderSection.astro";
 import SourceSection from "./SourceSection.astro";
@@ -77,6 +80,9 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	floor: FloorSection,
 	rules: RulesSection,
 	furni: FurniSection,
+	editor: EditorSection,
+	keyboard: KeyboardSection,
+	scene: SceneSection,
 };
 
 const { section } = Astro.props;

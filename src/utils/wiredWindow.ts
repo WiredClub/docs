@@ -4,6 +4,7 @@
 import { COLUMN_TYPES, DEPENDENT_COLUMNS, nextColumn } from "../data/wiredColumns";
 import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
 import { WiredContract } from "./wiredContract";
+import { createEditor, type WiredEditor } from "./wiredEditors";
 import { drawFloor, keyOf, tileAt, tilesBetween, type Tile } from "./wiredFloor";
 import { xpForLevel } from "./wiredLevels";
 import { WiredTrax } from "./wiredTrax";
@@ -175,6 +176,8 @@ export class WiredWindow extends HTMLElement {
 	private contract?: WiredContract;
 	/** Só na janela do Reproduzir Som Trax. */
 	private trax?: WiredTrax;
+	/** Só nas janelas das Interfaces. */
+	private editor?: WiredEditor;
 
 	connectedCallback() {
 		if (this.config) return;
@@ -197,6 +200,7 @@ export class WiredWindow extends HTMLElement {
 		this.markTheme();
 		this.contract = this.createContract();
 		this.trax = this.createTrax();
+		this.editor = createEditor(this);
 		this.reset();
 	}
 
@@ -246,6 +250,7 @@ export class WiredWindow extends HTMLElement {
 		this.closePopups();
 		this.contract?.reset();
 		this.trax?.reset();
+		this.editor?.reset();
 		this.state = this.initialState();
 		for (const picker of this.all("[data-picker]")) picker.dataset.tab = "user_created";
 		for (const select of this.all("[data-select]")) {
@@ -308,6 +313,7 @@ export class WiredWindow extends HTMLElement {
 		this.all("[data-reference]").forEach((field, index) => this.renderReference(field, index, syncInputs));
 		this.followVariable();
 		this.contract?.render();
+		this.editor?.render();
 		this.renderLevels();
 		this.renderColumns();
 		this.renderInputs();
@@ -601,7 +607,7 @@ export class WiredWindow extends HTMLElement {
 		if (!this.contains(event.target as Node)) this.closePopups();
 	};
 
-	private onClick(event: Event) {
+	private onClick(event: MouseEvent) {
 		const target = event.target as HTMLElement;
 		const button = target.closest<HTMLElement>("button");
 		if (!button) {
@@ -610,7 +616,7 @@ export class WiredWindow extends HTMLElement {
 		}
 
 		const { dataset } = button;
-		if (this.contract?.click(button) || this.trax?.click(button)) return;
+		if (this.contract?.click(button) || this.trax?.click(button) || this.editor?.click(button, event)) return;
 		if (dataset.open) this.togglePopup(button);
 		else if (dataset.dialog) this.closeDialog(dataset.dialog === "ok");
 		else if (dataset.themeOption) this.chooseTheme(button);
@@ -795,7 +801,7 @@ export class WiredWindow extends HTMLElement {
 			if (keys.includes(key)) return rowErrors.keyRepeated;
 			keys.push(key);
 		}
-		return "";
+		return this.editor?.error() ?? "";
 	}
 
 	/** Erro do primeiro campo com um texto curto demais ou sem a variável de que precisa. */
