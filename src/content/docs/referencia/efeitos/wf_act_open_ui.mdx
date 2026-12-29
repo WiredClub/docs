@@ -19,9 +19,16 @@ infobox:
   requires_furni: true
 ---
 
+import AccessibleVideo from "@components/AccessibleVideo.astro";
 import Infobox from "@components/Infobox.astro";
 import WiredWindow from "@components/WiredWindow.astro";
 import Atraso from "@assets/wf_act/02-atraso.gif";
+import JanelaDesmarcada from "@assets/wf_act_open_ui/02-exemplo-fechar-a-janela-existente-desmarcado.mp4";
+import JanelaDesmarcadaDescriptionsUrl from "@assets/wf_act_open_ui/02-exemplo-fechar-a-janela-existente-desmarcado-descriptions.vtt?url";
+import JanelaDesmarcadaDescriptionsRaw from "@assets/wf_act_open_ui/02-exemplo-fechar-a-janela-existente-desmarcado-descriptions.vtt?raw";
+import JanelaMarcada from "@assets/wf_act_open_ui/02-exemplo-fechar-a-janela-existente-marcado.mp4";
+import JanelaMarcadaDescriptionsUrl from "@assets/wf_act_open_ui/02-exemplo-fechar-a-janela-existente-marcado-descriptions.vtt?url";
+import JanelaMarcadaDescriptionsRaw from "@assets/wf_act_open_ui/02-exemplo-fechar-a-janela-existente-marcado-descriptions.vtt?raw";
 
 O **Efeito: Abrir Interface** abre uma [Interface Wired](/referencia/outros/interfaces/visao-geral/) para os usuários escolhidos. Você pode usá-lo, por exemplo, para mostrar as regras de um jogo a quem clicar em uma placa no quarto.
 
@@ -29,11 +36,7 @@ O **Efeito: Abrir Interface** abre uma [Interface Wired](/referencia/outros/inte
 
 ## Como esse Wired funciona?
 
-Primeiro, configure a janela no próprio mobi de interface. No exemplo das regras, escreva o texto em uma [Interface Wired: Notificação](/referencia/outros/interfaces/wf_ui_notification/).
-
-Depois, coloque o efeito na mesma pilha que algum ativador que executará o efeito, por exemplo, com o o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) selecione a placa no ativador e salve a configuração.
-
-Clique duas vezes no efeito. Em **Selecione uma interface Wired**, escolha **Use mobis escolhidos** e clique no mobi de notificação. Em **Selecionar usuários fonte**, mantenha **Use o usuário acionador** e clique em **Pronto**. Assim, só quem clicar na placa verá as regras.
+Em **Selecione uma interface Wired**, escolha **Use mobis escolhidos** e clique no mobi de notificação. Em **Selecionar usuários fonte**, mantenha **Use o usuário acionador** e clique em **Pronto**. Assim, só quem clicar na placa verá as regras.
 
 <WiredWindow label="Janela do Efeito Abrir Interface com a opção Fechar a janela existente desmarcada, o Atraso em 0, a interface em Use mobis escolhidos [0/20] e os usuários fonte em Use o usuário acionador." />
 
@@ -41,9 +44,25 @@ Clique duas vezes no efeito. Em **Selecione uma interface Wired**, escolha **Use
 
 Por padrão, a opção **Fechar a janela existente** vem desmarcada. Se o jogador já estiver com uma janela do mesmo [Grupo de Janelas](/referencia/outros/interfaces/visao-geral/#grupo-de-janelas) aberta, ela continuará na tela e a nova não abrirá.
 
-Ao marcar essa opção, o efeito fecha a janela que o jogador está vendo e abre no lugar dela a interface escolhida em **Selecione uma interface Wired**.
+Imagine que você queira mostrar duas notificações a quem está na fila de um jogo. Escreva `fila` no campo **Grupo de Janelas** das duas e use uma pilha para abrir cada uma. No primeiro vídeo, a mensagem **“Você é o próximo da fila”** continua na tela mesmo depois que o jogador aciona a segunda pilha.
 
-Imagine que um jogador esteja com a notificação **“Você é o próximo da fila”** aberta. Quando chegar a vez dele, você quer substituir essa mensagem por **“É a sua vez!”**. Para isso, escreva `fila` no campo **Grupo de Janelas** das duas notificações e marque **Fechar a janela existente** no efeito que abre a segunda.
+<AccessibleVideo
+  id="abrir-interface-fechar-janela-desmarcada"
+  src={JanelaDesmarcada}
+  title="Com a opção desmarcada, a primeira notificação continua aberta"
+  descriptionsSrc={JanelaDesmarcadaDescriptionsUrl}
+  descriptionsContent={JanelaDesmarcadaDescriptionsRaw}
+/>
+
+Agora, marque **Fechar a janela existente** no efeito da segunda pilha. Quando o jogador aciona essa pilha, o efeito fecha a primeira notificação e abre a interface escolhida em **Selecione uma interface Wired**. Assim, o jogador vê **“É a sua vez!”** sem precisar fechar a janela anterior.
+
+<AccessibleVideo
+  id="abrir-interface-fechar-janela-marcada"
+  src={JanelaMarcada}
+  title="Com a opção marcada, “É a sua vez!” substitui a primeira notificação"
+  descriptionsSrc={JanelaMarcadaDescriptionsUrl}
+  descriptionsContent={JanelaMarcadaDescriptionsRaw}
+/>
 
 ### Atraso (segundos)
 
