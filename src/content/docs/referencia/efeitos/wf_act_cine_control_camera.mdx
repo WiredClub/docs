@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Controlar Câmera do Usuário"
-description: "Ficha preliminar do mobi WIRED EFEITO: Controlar Câmera do Usuário."
+description: Este efeito assume o controle da câmera do usuário e define o que ele pode fazer enquanto isso.
 sidebar:
   label: "Controlar Câmera do Usuário"
   badge:
@@ -11,9 +11,65 @@ infobox:
   revision: 76351
   classname: wf_act_cine_control_camera
   name: "WIRED EFEITO: Controlar Câmera do Usuário"
+  description: Este efeito assume o controle da câmera do usuário e define o que ele pode fazer enquanto isso.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 8
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Controlar Câmera do Usuário** assume o controle da câmera do usuário e define o que ele pode fazer enquanto isso.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe os controles que o usuário mantém, o zoom inicial, o atraso e os usuários afetados. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Controlar Câmera do Usuário com Permitir usar Pular para retomar o controle marcado, as outras opções desmarcadas, o Nível de zoom inicial em 2, a Duração do zoom em 800, o Atraso em 0 e os usuários afetados em Use o usuário acionador." />
+
+Para devolver a câmera ao usuário, use o [Efeito: Encerrar Controle da Câmera](/referencia/efeitos/wf_act_cine_stop_camera/).
+
+### Controles do usuário
+
+- **Permitir usar "Pular" para retomar o controle:** o usuário pode usar o botão **Pular** para retomar o controle da câmera. Quem tem permissão de escrita nos Wireds sempre pode pular, exceto no modo de teste de jogo. Para reagir quando alguém pula, use o [Ativador: Usuário Pula o Controle da Câmera](/referencia/ativadores/wf_trg_cine_skip_camera/).
+- **Permitir andar**
+- **Manter as falas do quarto visíveis**
+- **A barra de chat continua ativa:** aparece desativada. Para liberar essa caixa, marque **Manter as falas do quarto visíveis**.
+- **O usuário pode usar o zoom**
+- **Permitir clicar em usuários**
+- **Permitir clicar em mobis**
+- **Permitir interação com os mobis**
+
+**Permitir usar "Pular" para retomar o controle** vem marcado. As outras opções vêm desmarcadas.
+
+Enquanto a câmera está sob controle, a tela do usuário ganha faixas pretas em cima e embaixo, a indicação **CÂMERA WIRED** e o botão **Pular**. Com as opções iniciais, a barra de chat some.
+
+### Câmera
+
+- **Nível de zoom inicial:** aceita valores de **0.5 a 16**. O valor começa em **2**.
+- **Duração do zoom (ms):** aceita valores de **0 a 20000**. O valor começa em **800**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de assumir o controle da câmera. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Usuários afetados
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

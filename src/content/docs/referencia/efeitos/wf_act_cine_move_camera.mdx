@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Mover Câmera para um Local"
-description: "Ficha preliminar do mobi WIRED EFEITO: Mover Câmera para um Local."
+description: Este efeito move a câmera do usuário até um mobi ou um usuário.
 sidebar:
   label: "Mover Câmera para um Local"
   badge:
@@ -11,9 +11,79 @@ infobox:
   revision: 76351
   classname: wf_act_cine_move_camera
   name: "WIRED EFEITO: Mover Câmera para um Local"
+  description: Este efeito move a câmera do usuário até um mobi ou um usuário.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 7
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Mover Câmera para um Local** move a câmera do usuário até um mobi ou um usuário.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o movimento da câmera, o atraso, o alvo da câmera e os usuários afetados. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Mover Câmera para um Local com o movimento em Linear, a Duração em 800, o Atraso em 0, o alvo da câmera em Use mobis escolhidos [0/20] e os usuários afetados em Use o usuário acionador." />
+
+Este efeito só funciona enquanto a câmera do usuário está sob controle, então use antes o [Efeito: Controlar Câmera do Usuário](/referencia/efeitos/wf_act_cine_control_camera/). Sem isso, a câmera não muda, e o [Monitoramento](/referencia/ferramentas-do-criador/monitoramento/) registra o aviso `CAMERA_NOT_CONTROLLED`.
+
+### Movimento da câmera
+
+A lista define o ritmo do movimento:
+
+- Linear
+- Início suave
+- Fim suave
+- Início e fim suaves
+
+A opção **Linear** vem selecionada.
+
+O campo **Duração (ms)** aceita valores de **100 a 20000**. O valor começa em **800**.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de mover a câmera. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Alvo da câmera
+
+Escolha o ícone de **mobi** ou **usuário** para indicar o tipo de alvo. O tipo **mobi** vem selecionado. Depois, use as setas para escolher a fonte.
+
+**Mobi:**
+
+- Use mobis escolhidos [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+A fonte começa em **Use mobis escolhidos [0/20]**.
+
+**Usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.
+
+### Usuários afetados
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

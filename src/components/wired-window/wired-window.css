@@ -471,11 +471,11 @@
 .ww-section--checks [data-fold] { margin-bottom: -2px; padding-top: 3px; }
 
 .wired-window .ww-check--row {
-	align-items: center;
 	margin-block: 6px 1px;
 	padding: 0;
 	border: 0;
 }
+.ww-check--row span { padding-top: 3px; }
 
 .ww-section[data-section="variable"] .ww-check--row { margin-bottom: 5px; }
 
@@ -538,6 +538,7 @@
 .wired-window .ww-option-field:disabled { opacity: 0.5; }
 .ww-choices > .ww-option-field,
 .ww-section--checks .ww-option-field { padding: 2px 0 2px 25px; }
+.ww-section--checks .ww-option-field:has(> .ww-check) { padding-block: 0; }
 .ww-option-field > .ww-field-wrap { margin-top: 0; }
 .ww-option-row {
 	display: flex;
@@ -626,7 +627,11 @@
 	padding-inline-start: 2px;
 }
 
+/* No jogo, o campo passa da borda e fica cortado quando o nome dele é comprido. */
+.ww-section--numbers .ww-number label { overflow-x: clip; white-space: nowrap; }
+
 .wired-window .ww-number .ww-field {
+	flex: none;
 	width: 53px;
 	height: 20px;
 	padding-inline: 6px;

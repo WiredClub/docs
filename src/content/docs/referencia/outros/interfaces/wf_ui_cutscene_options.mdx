@@ -1,6 +1,6 @@
 ---
 title: "Interface Wired: Opções de Cena"
-description: "Ficha preliminar do mobi WIRED INTERFACE: Opções de Cena."
+description: Permite configurar uma janela com um título e uma lista de opções para o usuário escolher.
 sidebar:
   label: "Opções de Cena"
   badge:
@@ -11,10 +11,57 @@ infobox:
   revision: 76351
   classname: wf_ui_cutscene_options
   name: "WIRED INTERFACE: Opções de Cena"
+  description: Permite configurar uma janela com um título e uma lista de opções para o usuário escolher.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Interface
+  price: 6
   image_not_animated: true
 ---
 
 import Infobox from "@components/Infobox.astro";
 
+A **Interface Wired: Opções de Cena** mostra uma janela com um título e uma lista de opções. Ao clicar em uma delas, o usuário pode acionar o [Ativador: Entrada de Interface Recebida](/referencia/ativadores/wf_trg_ui_input/) e executar uma pilha Wired.
+
 <Infobox />
+
+## Como esse mobi funciona?
+
+Clique duas vezes na **Interface Wired: Opções de Cena** para abrir sua janela de configuração. Nela, você escreve o identificador da janela, o título e as opções. Depois, use o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/) para mostrar as opções ao usuário.
+
+![Janela de configuração da Interface Wired: Opções de Cena com o Identificador da janela e o Título vazios e uma opção criada, com os campos Texto da opção e ID.](@assets/wf_ui_cutscene_options/01-janela-do-wired.png)
+
+### Identificador da janela
+
+Escreva um identificador único entre as janelas de cena do quarto. Ele é obrigatório e pode ter de **1 a 40 caracteres**, com letras minúsculas, números e sublinhados. Enquanto você digita, os espaços viram sublinhados e as letras maiúsculas viram minúsculas.
+
+### Título
+
+Escreva o texto que aparece acima das opções. O limite é de **80 caracteres**. Se você deixar o campo vazio, a janela mostrará **Escolha uma opção:**.
+
+### Opções
+
+A janela vem com uma opção e pode ter até **20**. Clique em **Adicionar opção** para criar outra e no botão **X** ao lado da opção para removê-la. Com uma opção só, o **X** fica desativado. Cada opção tem dois campos:
+
+- **Texto da opção:** o que o usuário lê. Ele é obrigatório e pode ter até **120 caracteres**, em uma só linha.
+- **ID:** o nome da opção na entrada do Wired. Ele pode ter até **40 caracteres**, com letras minúsculas, números e sublinhados. Se você deixar o campo vazio, o ID será a posição da opção: `1`, `2`, `3` e assim por diante.
+
+Cada opção deve ter um ID único, incluindo os números atribuídos automaticamente.
+
+### Janela criada por jogadores
+
+A janela aparece na parte de baixo da tela do usuário e não tem botão de fechar. Ela fecha quando o usuário clica em uma das opções.
+
+![Janela da Interface Wired: Opções de Cena na tela do usuário, com o título Para onde vamos? e as opções Explorar a floresta, Voltar para a vila e Ficar aqui.](@assets/wf_ui_cutscene_options/02-janela-do-usuario.png)
+
+Até 5 opções aparecem juntas. Com 6 ou mais, elas são divididas em páginas de 4, e o usuário troca de página com os botões **‹ Anterior** e **Próximo ›**.
+
+![Janela da Interface Wired: Opções de Cena com quatro opções, os botões Anterior e Próximo e a indicação de página 1 de 2.](@assets/wf_ui_cutscene_options/03-janela-com-paginas.png)
+
+### Entrada de cada opção
+
+Para reagir à escolha em uma pilha, abra o **Ativador: Entrada de Interface Recebida**. Na lista **Selecione uma entrada**, escolha `cutscene`, depois o identificador da janela e, por fim, o ID da opção.
+
+No exemplo abaixo, a janela tem o identificador `pergunta_1`. A primeira opção tem o ID `floresta`; as outras duas ficaram sem ID e aparecem como `2` e `3`.
+
+![Lista Selecione uma entrada do Ativador Entrada de Interface Recebida aberta em cutscene, pergunta_1 e nas entradas 2, 3 e floresta.](@assets/wf_ui_cutscene_options/04-entradas-no-ativador.png)

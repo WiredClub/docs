@@ -308,4 +308,6 @@ export const TRIGGERS: Record<string, WiredWindowDefinition> = {
 			...TRIGGER_PICKS,
 		],
 	},
+
+	wf_trg_cine_skip_camera: { kind: "WIRED ATIVADOR", sections: [] },
 };

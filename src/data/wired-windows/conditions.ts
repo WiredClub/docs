@@ -406,4 +406,11 @@ export const CONDITIONS: Record<string, WiredWindowDefinition> = {
 			VARIABLE_SOURCE,
 		],
 	},
+
+	...withNegative(
+		"wf_cnd_cine_camera_controlled",
+		"wf_cnd_cine_no_camera_control",
+		(negative) => [quantifier("users", negative), USERS],
+		{ kind: "WIRED CONDIÇÃO" },
+	),
 };

@@ -5,11 +5,12 @@ import type { SectionOf } from "../../data/wiredWindows";
 import CheckOption from "./CheckOption.astro";
 import CopyButton from "./CopyButton.astro";
 import FoldButton from "./FoldButton.astro";
+import NumberInput from "./NumberInput.astro";
 import SelectField from "./SelectField.astro";
 
 type Props = SectionOf<"select">;
 
-const { title, checks = [], copy, warning, folded, beside, ...field } = Astro.props;
+const { title, checks = [], fields = [], copy, warning, folded, beside, ...field } = Astro.props;
 ---
 
 <div class:list={["ww-section", { "ww-section--beside": beside }]} data-section="select">
@@ -25,6 +26,7 @@ const { title, checks = [], copy, warning, folded, beside, ...field } = Astro.pr
 			></i>
 		))}
 		{warning && <div class="ww-warning" data-shown-when={JSON.stringify(conditions(warning.shownWhen))} hidden>{t(warning.text)}</div>}
+		{fields.map(({ key, initial, decimal }) => <NumberInput text={t(key ?? title)} initial={initial} decimal={decimal} />)}
 		{checks.map((option) => <CheckOption option={option} inline />)}
 		{copy && <CopyButton text={copy} />}
 	</div>

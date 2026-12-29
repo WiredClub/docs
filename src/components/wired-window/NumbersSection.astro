@@ -1,14 +1,16 @@
 ---
 import { t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
+import CheckOption from "./CheckOption.astro";
 import NumberInput from "./NumberInput.astro";
 
 type Props = SectionOf<"numbers">;
 
-const { title, fields } = Astro.props;
+const { title, fields, checks = [] } = Astro.props;
 ---
 
 <div class="ww-section ww-section--numbers" data-section="numbers">
 	<strong class="ww-label">{t(title)}</strong>
-	{fields.map(({ key, initial }) => <NumberInput text={t(key ?? title)} initial={initial} />)}
+	{fields.map(({ key, initial, decimal }) => <NumberInput text={t(key ?? title)} initial={initial} decimal={decimal} />)}
+	{checks.map((option) => <CheckOption option={option} inline checked />)}
 </div>
