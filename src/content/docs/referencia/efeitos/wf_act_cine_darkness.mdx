@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Escuridão e Holofote"
-description: "Ficha preliminar do mobi WIRED EFEITO: Escuridão e Holofote."
+description: Este efeito liga ou desliga a escuridão para os usuários, com um holofote sobre um mobi ou usuário.
 sidebar:
   label: "Escuridão e Holofote"
   badge:
@@ -11,9 +11,103 @@ infobox:
   revision: 76351
   classname: wf_act_cine_darkness
   name: "WIRED EFEITO: Escuridão e Holofote"
+  description: Este efeito liga ou desliga a escuridão para os usuários, com um holofote sobre um mobi ou usuário.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 7
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Escuridão e Holofote** liga ou desliga a escuridão para os usuários afetados, com um holofote sobre um mobi ou usuário.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe se a escuridão será ligada ou desligada, como será a luz, o atraso, os usuários afetados e o alvo do holofote. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Escuridão e Holofote com a ação Ligar, a Escuridão em 90, o Raio do holofote em 6, a forma Isométrica e todos os objetos da área, a borda Muito suave, a transição Rápida, o Atraso em 0 e as fontes em Use o usuário acionador." />
+
+### Ação
+
+- Ligar
+- Desligar
+
+A opção **Ligar** vem selecionada. Com **Desligar**, as seções **Luz**, **Forma da luz**, **Borda da luz** e **Alvo do holofote (máx. 1)** ficam desativadas.
+
+### Luz
+
+- **Escuridão (%):** aceita valores de **0 a 100**. O valor começa em **90**.
+- **Raio do holofote (quadrados):** aceita valores de **1 a 25**. O valor começa em **6**.
+
+Nos dois campos, você pode digitar um número ou clicar no ícone **Escolha uma variável** para usar o valor de uma variável.
+
+### Forma da luz
+
+- Círculo
+- Isométrica
+- Isométrica e o objeto selecionado
+- Isométrica e todos os objetos da área
+
+A opção **Isométrica e todos os objetos da área** vem selecionada.
+
+### Borda da luz
+
+- Dura
+- Suave
+- Muito suave
+
+A opção **Muito suave** vem selecionada.
+
+### Transição
+
+- Rápida
+- Lenta
+
+A opção **Rápida** vem selecionada.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de ligar ou desligar a escuridão. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Usuários afetados
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.
+
+### Alvo do holofote (máx. 1)
+
+Escolha o ícone de **mobi** ou **usuário** para indicar o tipo de alvo. O tipo **usuário** vem selecionado. Depois, use as setas para escolher a fonte.
+
+**Mobi:**
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+A fonte começa em **Use mobis escolhidos [0/20]**.
+
+**Usuário:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.

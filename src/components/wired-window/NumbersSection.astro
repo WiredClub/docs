@@ -2,15 +2,21 @@
 import { t } from "@utils/wiredTexts";
 import type { SectionOf } from "../../data/wiredWindows";
 import CheckOption from "./CheckOption.astro";
+import FoldButton from "./FoldButton.astro";
 import NumberInput from "./NumberInput.astro";
 
 type Props = SectionOf<"numbers">;
 
-const { title, fields, checks = [] } = Astro.props;
+const { title, fields, checks = [], folded } = Astro.props;
 ---
 
 <div class="ww-section ww-section--numbers" data-section="numbers">
-	<strong class="ww-label">{t(title)}</strong>
-	{fields.map(({ key, initial, decimal, width }) => <NumberInput text={key && t(key)} label={key ? undefined : t(title)} initial={initial} decimal={decimal} width={width} />)}
-	{checks.map((option) => <CheckOption option={option} inline checked />)}
+	{title && <strong class="ww-label">{t(title)}</strong>}
+	{title && folded !== undefined && <FoldButton label={t(title)} folded={folded} />}
+	<div data-fold hidden={folded}>
+		{fields.map(({ key, initial, decimal, width }) => (
+			<NumberInput text={key && t(key)} label={key ? undefined : t(title!)} initial={initial} decimal={decimal} width={width} />
+		))}
+		{checks.map((option) => <CheckOption option={option} inline checked />)}
+	</div>
 </div>

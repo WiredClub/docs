@@ -13,6 +13,8 @@ import {
 	REFERENCE_SOURCES,
 	SINGLE_PICK_SOURCES,
 	TEAMS,
+	USER_EFFECT_FURNI,
+	USER_EFFECT_LIST,
 	USER_SOURCES,
 	USERS,
 	VARIABLE_SOURCES,
@@ -214,6 +216,13 @@ const BIT_OPERATIONS = [
 	"Previous Low Bit (Exclusive)",
 	"Previous High Bit (Exclusive)",
 ].map((text): WiredOption => ({ id: text, text }));
+/** Operações de uma variável, com as que só aparecem depois de "... mostrar avançado". */
+const OPERATIONS = {
+	options: [0, 1, 2, 3, 4, 5, 6].map(operation),
+	advanced: [...[40, 41, 50, 60, 100, 101, 102, 103, 104, 105, 110].map(operation), ...BIT_OPERATIONS],
+};
+/** Valor absoluto, Bitwise NOT e Bit count, que não usam outro valor. */
+const NO_REFERENCE = { operation: ["60", "103", "110"] };
 
 const cinematic = (key: string) => `wiredfurni.params.cinematic.${key}`;
 const VIEWERS: WiredSection = { ...USERS, title: cinematic("viewers") };
@@ -225,6 +234,55 @@ const CAMERA_SUBJECT: WiredSection = {
 	initial: { furni: "furni.100" },
 	target: "furni",
 };
+/** Efeitos de Câmera que podem ficar ativos, que só funcionam sob controle e que têm opções próprias. */
+const FX_KEEPS_ACTIVE = [1, 2, 6, 9];
+const FX_NEEDS_CONTROL = [2, 3, 9];
+const FX = [0, 1, 2, 3, 4, 5, 6, 8, 9];
+const FX_SHOCK = 5;
+const FX_CLEAR = 8;
+/** Mobi ou usuário que fala na cena. */
+const SPEAKER: WiredSection = {
+	kind: "source",
+	title: cinematic("speech.speakers"),
+	sources: { furni: SINGLE_PICK_SOURCES, user: USER_SOURCES },
+	initial: { furni: "furni.100" },
+	target: "user",
+};
+const trax = (key: string) => `wiredfurni.params.trax_sound.${key}`;
+const darkness = (key: string) => `wiredfurni.params.darkness.${key}`;
+const darknessValue = (key: string, value: number, min: number, max: number): WiredSection => ({
+	kind: "reference",
+	title: darkness(key),
+	sources: VARIABLE_SOURCES,
+	target: "context",
+	value,
+	min,
+	max,
+	disabledWhen: { action: [1] },
+});
+/** "Wired Club" é um exemplo de grupo do dono do Wired. */
+const ownedGroups = (checks?: string[]): WiredSection => ({
+	kind: "select",
+	title: "wiredfurni.params.group.owned",
+	options: [
+		{ id: "0", key: "wiredfurni.params.group.select" },
+		{ id: "example", text: "Wired Club" },
+	],
+	checks,
+});
+/** Cores do indicador da fala, na ordem do jogo. */
+const SPEECH_COLORS = [
+	["Azul", "#64B5F6"],
+	["Verde", "#66CDAA"],
+	["Amarelo", "#F3C447"],
+	["Roxo", "#B39DDB"],
+	["Vermelho", "#EF8F8F"],
+	["Laranja", "#F3A261"],
+	["Rosa", "#DD88BC"],
+	["Ciano", "#4FCBD3"],
+	["Branco", "#E5E9EF"],
+];
+
 const cameraZoom = (key: string): NumberField => ({ key: cinematic(key), min: 0.5, max: 16, initial: 2, decimal: true });
 const cameraTime = (key: string, min = 0): NumberField => ({ key: cinematic(key), min, max: 20000, initial: 800 });
 
@@ -243,11 +301,7 @@ export const EFFECTS: Record<string, WiredWindowDefinition> = {
 				id: "operation",
 				kind: "select",
 				title: "wiredfurni.params.variables.operation",
-				options: [0, 1, 2, 3, 4, 5, 6].map(operation),
-				advanced: [
-					...[40, 41, 50, 60, 100, 101, 102, 103, 104, 105, 110].map(operation),
-					...BIT_OPERATIONS,
-				],
+				...OPERATIONS,
 			},
 			{
 				kind: "reference",
@@ -255,8 +309,7 @@ export const EFFECTS: Record<string, WiredWindowDefinition> = {
 				...REFERENCE_SOURCES,
 				target: "global",
 				sameHolder: true,
-				// Valor absoluto, Bitwise NOT e Bit count.
-				disabledWhen: { operation: ["60", "103", "110"] },
+				disabledWhen: NO_REFERENCE,
 			},
 			{ kind: "delay" },
 			{
@@ -1203,6 +1256,261 @@ export const EFFECTS: Record<string, WiredWindowDefinition> = {
 			{ kind: "numbers", title: cinematic("camera"), fields: [cameraTime("duration"), cameraZoom("zoom")] },
 			{ kind: "delay" },
 			VIEWERS,
+		],
+	},
+
+	wf_act_cine_camera_fx: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				id: "effect",
+				kind: "select",
+				title: cinematic("fx.type"),
+				options: numbered("cinematic.fx", FX),
+				warning: { text: cinematic("fx.camera_control_warning"), shownWhen: { effect: FX_NEEDS_CONTROL } },
+			},
+			{
+				kind: "choice",
+				title: cinematic("fx.settings"),
+				options: [
+					{
+						key: cinematic("duration"),
+						field: { kind: "numbers", fields: [{ min: 1000, max: 60000, initial: 1000 }] },
+						beside: true,
+					},
+					{
+						key: cinematic("fx.duration.stay_active"),
+						disabledWhen: { effect: FX.filter((id) => !FX_KEEPS_ACTIVE.includes(id)) },
+					},
+				],
+			},
+			{
+				kind: "numbers",
+				fields: [{ key: cinematic("fx.strength"), min: 0, max: 100, initial: 50 }],
+				joined: true,
+				shownWhen: { effect: FX.filter((id) => id !== FX_CLEAR) },
+			},
+			{ kind: "checks", options: [cinematic("fx.shake")], joined: true, shownWhen: { effect: [FX_SHOCK] } },
+			{ kind: "delay" },
+			VIEWERS,
+		],
+	},
+
+	wf_act_cine_camera_shake: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				kind: "numbers",
+				title: cinematic("shake"),
+				fields: [
+					{ key: cinematic("duration"), min: 0, max: 60000, initial: 1000 },
+					{ key: cinematic("shake_strength"), min: 1, max: 20, initial: 8 },
+				],
+			},
+			{ kind: "delay" },
+			VIEWERS,
+		],
+	},
+
+	wf_act_cine_darkness: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ id: "action", kind: "select", title: darkness("action"), options: numbered("darkness.action", [0, 1]) },
+			{
+				kind: "group",
+				title: darkness("light"),
+				plain: true,
+				fixed: true,
+				sections: [darknessValue("amount", 90, 0, 100), darknessValue("radius", 6, 1, 25)],
+			},
+			{
+				kind: "select",
+				title: darkness("shape"),
+				options: numbered("darkness.shape", [0, 1, 2, 3]),
+				initial: 3,
+				disabledWhen: { action: [1] },
+			},
+			{
+				kind: "select",
+				title: darkness("edge"),
+				options: numbered("darkness.edge", [0, 1, 2]),
+				initial: 2,
+				disabledWhen: { action: [1] },
+			},
+			{ kind: "select", title: darkness("transition"), options: numbered("darkness.transition", [0, 1]) },
+			{ kind: "delay" },
+			VIEWERS,
+			{
+				kind: "source",
+				title: darkness("target"),
+				sources: { furni: FURNI_SOURCES, user: USER_SOURCES },
+				initial: { furni: "furni.100" },
+				target: "user",
+				disabledWhen: { action: [1] },
+			},
+		],
+	},
+
+	wf_act_cine_speech: {
+		kind: "WIRED EFEITO",
+		width: 358,
+		sections: [
+			{ kind: "info", text: cinematic("speech.usage"), folded: true },
+			{ kind: "text", title: "wiredfurni.params.message", maxLength: 400, multiline: { height: 57, editor: true } },
+			{
+				kind: "checks",
+				title: cinematic("speech.lifetime"),
+				options: [
+					{ key: cinematic("speech.show_next"), number: { min: 0, max: 60000, initial: 1000, width: 73 } },
+					{ key: cinematic("speech.timeout"), number: { min: 1000, max: 60000, initial: 3000, width: 73 } },
+				],
+				checked: [cinematic("speech.show_next")],
+				spaced: true,
+			},
+			{
+				kind: "checks",
+				title: cinematic("speech.visual_settings"),
+				options: [cinematic("speech.reveal")],
+				checked: [cinematic("speech.reveal")],
+			},
+			{
+				kind: "select",
+				title: cinematic("speech.speaker_side"),
+				options: numbered("cinematic.speech.speaker_side", [0, 1]),
+				plain: true,
+				joined: true,
+			},
+			{
+				kind: "group",
+				title: cinematic("speech.completion"),
+				hint: cinematic("speech.completion.info"),
+				plain: true,
+				folded: true,
+				sections: [
+					{ kind: "variable", targets: ["user"], initial: "user", requires: "write" },
+					{
+						kind: "operation",
+						sections: [
+							{ id: "operation", kind: "select", title: "wiredfurni.params.variables.operation", ...OPERATIONS, initial: 1 },
+							{
+								kind: "reference",
+								title: "wiredfurni.params.variables.reference_value",
+								sources: VARIABLE_SOURCES,
+								target: "user",
+								value: 1,
+								disabledWhen: NO_REFERENCE,
+							},
+						],
+					},
+					{
+						kind: "checks",
+						title: cinematic("speech.completion.when"),
+						options: ["next", "timeout", "replaced", "wired", "speaker_left"].map((end) => cinematic(`speech.completion.${end}`)),
+						checked: ["next", "timeout"].map((end) => cinematic(`speech.completion.${end}`)),
+					},
+				],
+			},
+			{ kind: "delay" },
+			// Aqui, ao contrário do Fechar Fala Cinematográfica, vale também a segunda lista de mobis.
+			{ ...SPEAKER, sources: { furni: FURNI_SOURCES, user: USER_SOURCES } },
+			{ ...USERS, title: cinematic("viewers"), tall: true },
+		],
+	},
+
+	wf_act_cine_close_speech: { kind: "WIRED EFEITO", sections: [{ kind: "delay" }, SPEAKER, VIEWERS] },
+
+	wf_act_give_user_effect: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.user_effect.usage_info" },
+			USER_EFFECT_LIST,
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [USER_EFFECT_FURNI, USERS] },
+		],
+	},
+
+	wf_act_invite_group: {
+		kind: "WIRED EFEITO",
+		sections: [ownedGroups(), { kind: "delay" }, { kind: "advanced", sections: [USERS] }],
+	},
+	wf_act_remove_group: {
+		kind: "WIRED EFEITO",
+		sections: [
+			ownedGroups(["wiredfurni.params.group.cancel_invitation"]),
+			{ kind: "delay" },
+			{ kind: "advanced", sections: [USERS] },
+		],
+	},
+
+	wf_act_move_furni_towards: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.move_towards.usage_info" },
+			{
+				kind: "numbers",
+				title: "wiredfurni.params.move_towards.distance",
+				fields: [{ key: "wiredfurni.params.move_towards.tiles", min: 1, max: 100, initial: 1 }],
+				folded: true,
+			},
+			{ kind: "delay" },
+			{ ...CHESTS, title: "wiredfurni.params.sources.furni.title.mv.0" },
+			{
+				kind: "source",
+				title: "wiredfurni.params.sources.merged.title.target_location",
+				sources: { furni: FURNI_SOURCES, user: USER_SOURCES },
+				target: "user",
+			},
+		],
+	},
+
+	wf_act_set_speech_visibility: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.speech_visibility.warning", warning: true },
+			{ kind: "info", text: "wiredfurni.params.speech_visibility.usage_info" },
+			{
+				kind: "palette",
+				title: "wiredfurni.params.speech_visibility.indicator_color",
+				colors: SPEECH_COLORS.map(([name, hex]) => ({ name, hex })),
+			},
+			{ ...USERS, title: "wiredfurni.params.speech_visibility.audience" },
+		],
+	},
+
+	wf_act_play_trax_sound: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{
+				kind: "trax",
+				source: "pack",
+				sections: [
+					{ kind: "reference", title: trax("sample"), sources: VARIABLE_SOURCES, target: "context", value: 1, min: 1, max: 9 },
+				],
+			},
+			{
+				id: "pack",
+				kind: "choice",
+				title: trax("pack_source"),
+				options: [{ key: trax("configured"), note: trax("pack_required") }, trax("custom_pack")],
+			},
+			{ id: "audience", kind: "choice", title: trax("audience"), options: [trax("everyone"), trax("custom_audience")] },
+			{ kind: "delay" },
+			{
+				kind: "advanced",
+				sections: [
+					{ ...CHESTS, title: trax("custom_pack"), disabledWhen: { pack: [0] } },
+					{ ...USERS, title: trax("audience"), disabledWhen: { audience: [0] } },
+				],
+			},
+		],
+	},
+	wf_act_user_walk_to_furni: {
+		kind: "WIRED EFEITO",
+		sections: [
+			{ kind: "info", text: "wiredfurni.params.user_walk_to_furni.usage_info" },
+			{ kind: "delay" },
+			{ ...PICKED_FURNI, title: "wiredfurni.params.sources.furni.title.mv.1" },
+			{ ...USERS, title: "wiredfurni.params.sources.furni.title.mv_user2" },
 		],
 	},
 };

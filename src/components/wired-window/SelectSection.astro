@@ -10,11 +10,11 @@ import SelectField from "./SelectField.astro";
 
 type Props = SectionOf<"select">;
 
-const { title, checks = [], fields = [], copy, warning, folded, beside, ...field } = Astro.props;
+const { title, checks = [], fields = [], copy, warning, folded, beside, plain, ...field } = Astro.props;
 ---
 
 <div class:list={["ww-section", { "ww-section--beside": beside }]} data-section="select">
-	<strong class="ww-label">{t(title)}</strong>
+	<strong class:list={["ww-label", { "ww-label--plain": plain }]}>{t(title)}</strong>
 	{folded !== undefined && <FoldButton label={t(title)} folded={folded} />}
 	<div data-fold hidden={folded}>
 		<SelectField {...field} label={t(title)} />

@@ -1,0 +1,48 @@
+---
+// Cartucho Trax, com a janela que troca ele, e a amostra que o Wired toca.
+// No jogo, os botões tocam cada amostra. Aqui eles não têm som.
+import { t } from "@utils/wiredTexts";
+import type { ContainerOf, ReferenceView } from "@utils/wiredWindowConfig";
+import { TRAX_PACKS } from "../../data/wiredTrax";
+import ReferenceField from "./ReferenceField.astro";
+
+type Props = ContainerOf<"trax">;
+
+const { source, sections } = Astro.props;
+const [sample] = sections as [ReferenceView];
+const text = (key: string) => t(`wiredfurni.params.trax_sound.${key}`);
+const picker = text("picker_title");
+const [first] = TRAX_PACKS;
+---
+
+<div class="ww-section ww-section--trax" data-section="trax" data-source={source} style={`--ww-pack: ${first.color}`}>
+	<div class="ww-trax-pack" data-popup-root>
+		<img src={first.icon} alt={first.name} data-trax-icon />
+		<button type="button" class="ww-action" data-open="trax" aria-haspopup="dialog" aria-expanded="false">{text("pick_pack")}</button>
+		<div class="ww-popup ww-trax-picker" data-popup="trax" role="dialog" aria-label={picker} hidden>
+			<div class="ww-trax-title">
+				<strong>{picker}</strong>
+				<button type="button" class="ww-button ww-header-close" data-trax-close aria-label={t("wiredfurni.params.menu.close")}><i class="ww-icon ww-icon--close"></i></button>
+			</div>
+			<div class="ww-trax-packs" role="listbox" aria-label={picker}>
+				{TRAX_PACKS.map(({ name, icon, color }, index) => (
+					<button type="button" role="option" class="ww-trax-tile" aria-selected={String(index === 0)} data-trax={color}>
+						<img src={icon} alt="" loading="lazy" />
+						<span>{name}</span>
+					</button>
+				))}
+			</div>
+		</div>
+	</div>
+	<strong class="ww-label">{t(sample.title as string)}</strong>
+	<ReferenceField {...sample} label={t(sample.title as string)} />
+	<div class="ww-row ww-trax-samples">
+		<div role="group" aria-label={t(sample.title as string)}>
+			{Array.from({ length: sample.max! }, (_, index) => {
+				const label = t("wiredfurni.params.trax_sound.preview", { index: index + 1 });
+				return <button type="button" class="ww-sample" data-sample={index + 1} style={`--ww-sample: ${-21 * (index % 3)}px ${-21 * Math.floor(index / 3)}px`} aria-pressed="false" aria-label={label} title={label}></button>;
+			})}
+		</div>
+		<button type="button" class="ww-action" data-sample-use disabled>{text("use_sample")}</button>
+	</div>
+</div>

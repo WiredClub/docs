@@ -1,0 +1,19 @@
+---
+// Operação e, ao lado dela, o número ou a variável que ela usa.
+import { t } from "@utils/wiredTexts";
+import { conditions, type ContainerOf, type ReferenceView } from "@utils/wiredWindowConfig";
+import type { SectionOf } from "../../data/wiredWindows";
+import ReferenceField from "./ReferenceField.astro";
+import SelectField from "./SelectField.astro";
+
+type Props = ContainerOf<"operation">;
+
+const [operation, value] = Astro.props.sections as [SectionOf<"select">, ReferenceView];
+---
+
+<div class="ww-row ww-operation" data-section="operation">
+	<SelectField {...operation} label={t(operation.title)} />
+	<fieldset class="ww-when" data-disabled-when={JSON.stringify(conditions(value.disabledWhen))}>
+		<ReferenceField {...value} label={t(value.title as string)} />
+	</fieldset>
+</div>

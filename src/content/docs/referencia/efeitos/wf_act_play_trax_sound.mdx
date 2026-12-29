@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Reproduzir Som Trax"
-description: "Ficha preliminar do mobi WIRED EFEITO: Reproduzir Som Trax."
+description: Este efeito toca uma amostra de um cartucho Trax para os usuários do quarto.
 sidebar:
   label: "Reproduzir Som Trax"
   badge:
@@ -11,9 +11,75 @@ infobox:
   revision: 76351
   classname: wf_act_play_trax_sound
   name: "WIRED EFEITO: Reproduzir Som Trax"
+  description: Este efeito toca uma amostra de um cartucho Trax para os usuários do quarto.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 7
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Reproduzir Som Trax** toca uma amostra de um cartucho Trax.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o cartucho, a amostra, quem pode ouvir o som e o atraso. As fontes ficam nas configurações avançadas.
+
+<WiredWindow label="Janela do Efeito Reproduzir Som Trax com o botão Escolher um cartucho Trax, a Amostra em 1, os botões das nove amostras, o cartucho Trax configurado, Todos os usuários do quarto e o Atraso em 0." />
+
+### Cartucho e amostra
+
+Clique em **Escolher um cartucho Trax** para abrir a lista com os **74 cartuchos**. Ao escolher um deles, a lista fecha e os botões de amostra ganham a cor do cartucho. O Wired começa com **Sons de Videogame, Vol. 1**.
+
+O campo **Amostra** define qual som do cartucho será tocado. Ele aceita valores de **1 a 9** e começa em **1**. Você pode digitar um número ou clicar no ícone **Escolha uma variável** para usar o valor de uma variável.
+
+No jogo, os botões abaixo do campo tocam cada amostra, para você ouvir antes de escolher. Na janela acima, eles não têm som. Depois de ouvir uma delas, clique em **Usar esta amostra** para colocá-la no campo. Isso também marca a opção **O cartucho Trax configurado**.
+
+### Qual cartucho Trax tocar
+
+- **O cartucho Trax configurado:** usa o cartucho escolhido na janela, que deve estar no quarto.
+- **Seleção personalizada de mobis Trax:** usa os cartuchos da fonte de mesmo nome, nas configurações avançadas.
+
+A opção **O cartucho Trax configurado** vem marcada.
+
+### Quem pode ouvir o som
+
+- **Todos os usuários do quarto**
+- **Seleção personalizada:** usa os usuários da fonte **Quem pode ouvir o som**, nas configurações avançadas.
+
+A opção **Todos os usuários do quarto** vem marcada.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de tocar o som. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+## Configurações avançadas
+
+**Seleção personalizada de mobis Trax:**
+
+- Use mobis escolhidos [0/20]
+- Escolha de mobis secundários [0/20]
+- Usar mobis do seletor
+- Usar mobis do sinal
+- Use o item de ativação
+
+A fonte começa em **Use mobis escolhidos [0/20]**.
+
+**Quem pode ouvir o som:**
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal

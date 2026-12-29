@@ -1,6 +1,6 @@
 // Janelas dos Ativadores.
 
-import { ANY_TEAM, BOT_NAME, BOTS, LINK_TOWER, PICKED_FURNI, USER_ACTION } from "./parts";
+import { ANY_TEAM, BOT_NAME, BOTS, GROUP, LINK_TOWER, PICKED_FURNI, USER_ACTION } from "./parts";
 import type { SourceSection, WiredSection, WiredWindowDefinition } from "./types";
 
 /** Mobis que acionam um Ativador: os escolhidos ou os do seletor. */
@@ -310,4 +310,16 @@ export const TRIGGERS: Record<string, WiredWindowDefinition> = {
 	},
 
 	wf_trg_cine_skip_camera: { kind: "WIRED ATIVADOR", sections: [] },
+
+	wf_trg_group_membership: {
+		kind: "WIRED ATIVADOR",
+		sections: [
+			GROUP,
+			{
+				kind: "choice",
+				title: "wiredfurni.params.group_membership_change",
+				options: ["wiredfurni.params.group_membership_change.join", "wiredfurni.params.group_membership_change.leave"],
+			},
+		],
+	},
 };

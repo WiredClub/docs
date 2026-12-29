@@ -1,6 +1,6 @@
 ---
 title: "Efeito Wired: Efeitos de Câmera"
-description: "Ficha preliminar do mobi WIRED EFEITO: Efeitos de Câmera."
+description: Este efeito aplica um efeito de câmera aos usuários, como Dano, Veneno ou Desfoque.
 sidebar:
   label: "Efeitos de Câmera"
   badge:
@@ -11,9 +11,68 @@ infobox:
   revision: 76351
   classname: wf_act_cine_camera_fx
   name: "WIRED EFEITO: Efeitos de Câmera"
+  description: Este efeito aplica um efeito de câmera aos usuários, como Dano, Veneno ou Desfoque.
+  release_date: 2026-12-21
+  availability: No catálogo e CA
   type: Efeito
+  price: 8
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
+import Atraso from "@assets/wf_act/02-atraso.gif";
+
+O **Efeito: Efeitos de Câmera** aplica um efeito de câmera aos usuários, como **Dano**, **Veneno** ou **Desfoque**.
 
 <Infobox />
+
+## Como esse Wired funciona?
+
+Na janela, você escolhe o efeito, a duração, a intensidade, o atraso e os usuários afetados. As opções mudam conforme o efeito escolhido. As fontes aparecem direto na janela.
+
+<WiredWindow label="Janela do Efeito Efeitos de Câmera com o efeito Dano, a Duração em 1000, a Intensidade em 50, o Atraso em 0 e os usuários afetados em Use o usuário acionador." />
+
+### Efeito
+
+- Dano
+- Veneno
+- Tontura
+- Cegueira / Clarão
+- Cura
+- Choque
+- Vida baixa
+- Limpar efeitos
+- Desfoque
+
+A opção **Dano** vem selecionada.
+
+**Tontura**, **Cegueira / Clarão** e **Desfoque** só funcionam enquanto a câmera do usuário é controlada por Wired. Ao escolher um deles, a janela mostra um aviso. Use antes o [Efeito: Controlar Câmera do Usuário](/referencia/efeitos/wf_act_cine_control_camera/).
+
+### Configurações do efeito
+
+- **Duração (ms):** aceita valores de **1000 a 60000**. O valor começa em **1000**.
+- **Manter ativo:** só pode ser escolhido com **Veneno**, **Tontura**, **Vida baixa** ou **Desfoque**.
+- **Intensidade (%):** aceita valores de **0 a 100**. O valor começa em **50**. Com **Limpar efeitos**, este campo não aparece.
+- **Adicionar tremor da câmera:** só aparece com **Choque**. Vem desmarcada.
+
+A opção **Duração (ms)** vem marcada.
+
+### Atraso (segundos)
+
+Este campo define quanto tempo o efeito espera após a execução da pilha antes de aplicar o efeito de câmera. Ele aceita valores de **0 a 60 segundos**; mantenha **0** para executar sem espera.
+
+Você pode digitar o valor ou usar as setas. O ícone de temporização alterna o intervalo de cada clique entre **Padrão (a cada 0.5s)** e **Preciso (a cada 0.05s)**. No modo preciso, é possível ajustar atrasos menores pelas setas.
+
+<img
+  src={Atraso.src}
+  alt="Animação do campo Atraso (segundos): o valor é ajustado com as setas e o ícone de temporização muda o intervalo de cada clique."
+  style={{ width: "400px", maxWidth: "100%" }}
+/>
+
+### Usuários afetados
+
+- Use o usuário acionador
+- Usar usuários do seletor
+- Usar usuários do Sinal
+
+A fonte começa em **Use o usuário acionador**.
