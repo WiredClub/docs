@@ -1,39 +1,49 @@
 ---
 title: "Efeito Wired: Abrir Interface"
-description: "Ficha preliminar do mobi WIRED EFEITO: Abrir Interface."
+description: Aprenda a abrir uma interface Wired para os jogadores escolhidos e a substituir uma janela que já está aberta.
 sidebar:
   label: "Abrir Interface"
   badge:
-    text: RASCUNHO
+    text: NOVO
     variant: note
 infobox:
   title: "Abrir Interface"
   revision: 76351
   classname: wf_act_open_ui
   name: "WIRED EFEITO: Abrir Interface"
+  description: Abre uma interface Wired para os usuários selecionados.
   release_date: 2026-12-17
   availability: No catálogo e CA
   type: Efeito
   price: 6
+  requires_furni: true
 ---
 
 import Infobox from "@components/Infobox.astro";
 import WiredWindow from "@components/WiredWindow.astro";
 import Atraso from "@assets/wf_act/02-atraso.gif";
 
-O **Efeito: Abrir Interface** abre uma [Interface Wired](/referencia/outros/interfaces/visao-geral/) para os usuários escolhidos.
+O **Efeito: Abrir Interface** abre uma [Interface Wired](/referencia/outros/interfaces/visao-geral/) para os usuários escolhidos. Você pode usá-lo, por exemplo, para mostrar as regras de um jogo a quem clicar em uma placa no quarto.
 
 <Infobox />
 
 ## Como esse Wired funciona?
 
-Na janela, você escolhe a interface que será aberta e os usuários que vão recebê-la. As duas fontes aparecem direto na janela.
+Primeiro, configure a janela no próprio mobi de interface. No exemplo das regras, escreva o texto em uma [Interface Wired: Notificação](/referencia/outros/interfaces/wf_ui_notification/).
+
+Depois, coloque o efeito na mesma pilha que o [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/). Selecione a placa no ativador e salve a configuração.
+
+Clique duas vezes no efeito. Em **Selecione uma interface Wired**, escolha **Use mobis escolhidos** e clique no mobi de notificação. Em **Selecionar usuários fonte**, mantenha **Use o usuário acionador** e clique em **Pronto**. Assim, só quem clicar na placa verá as regras.
 
 <WiredWindow label="Janela do Efeito Abrir Interface com a opção Fechar a janela existente desmarcada, o Atraso em 0, a interface em Use mobis escolhidos [0/20] e os usuários fonte em Use o usuário acionador." />
 
 ### Janela existente
 
-Por padrão, a opção **Fechar a janela existente** vem desmarcada.
+Por padrão, a opção **Fechar a janela existente** vem desmarcada. Se o jogador já estiver com uma janela do mesmo [Grupo de Janelas](/referencia/outros/interfaces/visao-geral/#grupo-de-janelas) aberta, ela continuará na tela e a nova não abrirá.
+
+Ao marcar essa opção, o efeito fecha a janela que o jogador está vendo e abre no lugar dela a interface escolhida em **Selecione uma interface Wired**.
+
+Imagine que um jogador esteja com a notificação **“Você é o próximo da fila”** aberta. Quando chegar a vez dele, você quer substituir essa mensagem por **“É a sua vez!”**. Para isso, escreva `fila` no campo **Grupo de Janelas** das duas notificações e marque **Fechar a janela existente** no efeito que abre a segunda.
 
 ### Atraso (segundos)
 
@@ -49,13 +59,25 @@ Você pode digitar o valor ou usar as setas. O ícone de temporização alterna 
 
 ### Selecione uma interface Wired
 
-- Use mobis escolhidos [0/20]
-- Usar mobis do seletor
-- Usar mobis do sinal
-- Use o item de ativação
+Use as setas para escolher a [fonte dos mobis](/referencia/configurando-wireds/#fontes-de-mobis). Ela indica de onde vêm as interfaces que o efeito vai abrir.
+
+| Opção | Quais interfaces o efeito abre |
+| --- | --- |
+| **Use mobis escolhidos** | As interfaces que você seleciona ao clicar nos mobis enquanto a janela de configuração está aberta. Você pode selecionar até **20**. |
+| **Usar mobis do seletor** | As interfaces encontradas por um [Seletor de mobis](/referencia/seletores/visao-geral/) da pilha. |
+| **Usar mobis do sinal** | As interfaces incluídas em um sinal enviado por [Mandar Sinal](/referencia/efeitos/wf_act_send_signal/) e recebido por [Recebe Sinal](/referencia/ativadores/wf_trg_recv_signal/). |
+| **Use o item de ativação** | A interface do mobi que ativou a pilha. Com **Habbo Clica no Mobi**, o jogador pode clicar no próprio mobi de interface para abrir a janela. |
+
+Se você selecionar um mobi que não seja uma Interface Wired e clicar em **Pronto**, aparecerá o aviso **“Selecione os mobis de interface”**. Para salvar a configuração, retire esse mobi da seleção. No exemplo das regras, a placa deve ser selecionada apenas no ativador.
+
+![Janela Falha ao atualizar com o aviso “Selecione os mobis de interface” e o botão Ok.](@assets/wf_ui/02-janela-selecione-mobis-de-interface.png)
 
 ### Selecionar usuários fonte
 
-- Use o usuário acionador
-- Usar usuários do seletor
-- Usar usuários do Sinal
+Use as setas para escolher a [fonte dos usuários](/referencia/configurando-wireds/#fontes-de-usuários). Essa escolha define para quem a janela vai abrir.
+
+| Opção | Quem verá a janela |
+| --- | --- |
+| **Use o usuário acionador** | O usuário que ativou a pilha. Com o ativador [Mobi é usado](/referencia/ativadores/wf_trg_state_changed/), por exemplo, será quem utilizou o mobi. |
+| **Usar usuários do seletor** | Os usuários encontrados por um [Seletor de usuários](/referencia/seletores/visao-geral/) da pilha. |
+| **Usar usuários do sinal** | Os usuários incluídos em um sinal enviado por **Mandar Sinal** e recebido por **Recebe Sinal**. |
