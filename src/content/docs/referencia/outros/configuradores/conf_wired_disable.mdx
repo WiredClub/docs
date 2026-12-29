@@ -41,5 +41,29 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro"
+import { Aside } from '@astrojs/starlight/components';
+
+O **Desativador Wired** interrompe o funcionamento de todos os mobis Wired do quarto.
 
 <Infobox />
+
+<Aside type="caution" title="Apenas um por quarto">
+O Habbo permite apenas um Desativador Wired no quarto, pois esse mobi controla todos os Wireds.
+</Aside>
+
+## Como usar?
+
+Clique em **Usar** na infobox do mobi ou clique duas vezes nele para desativar os Wireds do quarto. O Desativador Wired também pode ser controlado pela [variável interna `@state`](/referencia/variaveis/internas/mobi/#estado-do-mobi).
+
+| `@state` | Estado |
+| --- | --- |
+| 0 | Desligado: os Wireds do quarto funcionam. |
+| 1 | Ligado: os Wireds do quarto param de funcionar. |
+
+<Aside type="caution" title="Não é possível reativar por Wired">
+Com os Wireds desativados, um comando Wired não consegue ativá-los novamente. Para religá-los, use o próprio mobi.
+</Aside>
+
+## Quando usar?
+
+Use o Desativador Wired para pausar sistemas enquanto move pilhas no quarto ou para interromper rapidamente um sistema com problema.

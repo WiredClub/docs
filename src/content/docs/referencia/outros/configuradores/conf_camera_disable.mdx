@@ -16,5 +16,27 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import { Aside } from '@astrojs/starlight/components';
+
+O **Desativador de Câmera** bloqueia o uso da Habbo Câmera no quarto.
 
 <Infobox />
+
+<Aside type="caution" title="Apenas um por quarto">
+O Habbo permite apenas um Desativador de Câmera no quarto, pois esse mobi controla o uso da câmera para todo o quarto.
+</Aside>
+
+## Como usar?
+
+Clique em **Usar** na infobox do mobi ou clique duas vezes nele para bloquear a Habbo Câmera. Quem tentar usar a câmera enquanto o configurador estiver ligado verá uma mensagem informando que a ferramenta está desabilitada no quarto.
+
+O mobi pode ser controlado pela [variável interna `@state`](/referencia/variaveis/internas/mobi/#estado-do-mobi):
+
+| `@state` | Estado |
+| --- | --- |
+| 0 | Desligado: a Habbo Câmera pode ser usada no quarto. |
+| 1 | Ligado: a Habbo Câmera não pode ser usada no quarto. |
+
+## Quando usar?
+
+Use o Desativador de Câmera quando quiser impedir que os usuários registrem imagens do quarto durante uma atividade ou enquanto ele estiver sendo preparado.
