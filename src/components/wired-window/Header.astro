@@ -8,21 +8,23 @@ interface Props {
 	/** Primeira linha do título, como "EFEITO WIRED". */
 	kind: string;
 	name: string;
+	/** O nome já está em `kind`. */
+	hideName?: boolean;
 	/** Texto oficial do link que algumas janelas mostram abaixo do nome. */
 	link?: string;
 	/** Botões de tipo ao lado do nome. */
 	targets?: WiredWindowDefinition["targets"];
 }
 
-const { kind, name, link, targets } = Astro.props;
+const { kind, name, hideName, link, targets } = Astro.props;
 ---
 
-<div class:list={["ww-header", { "ww-header--targets": targets }]} data-section="header">
+<div class:list={["ww-header", { "ww-header--targets": targets, "ww-header--single": hideName }]} data-section="header">
 	<ThemeMenu />
 	<span class="ww-header-title">{t("wiredfurni.title")}</span>
 	<button type="button" class="ww-button ww-header-close" data-reset aria-label={t("wiredfurni.params.menu.close")}><i class="ww-icon ww-icon--close"></i></button>
 	<strong class="ww-kind">{kind}</strong>
-	<span class="ww-name">{name}</span>
+	{!hideName && <span class="ww-name">{name}</span>}
 	{/* No jogo, o link age sobre o quarto. Aqui ele é só parte do desenho. */}
 	{link && <span class="ww-header-link">{t(link)}</span>}
 	{targets && <TargetButtons targets={targets.options} initial={targets.initial} label={name} />}

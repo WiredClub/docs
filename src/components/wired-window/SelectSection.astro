@@ -9,14 +9,21 @@ import SelectField from "./SelectField.astro";
 
 type Props = SectionOf<"select">;
 
-const { title, checks = [], copy, warning, folded, ...field } = Astro.props;
+const { title, checks = [], copy, warning, folded, beside, ...field } = Astro.props;
 ---
 
-<div class="ww-section" data-section="select">
+<div class:list={["ww-section", { "ww-section--beside": beside }]} data-section="select">
 	<strong class="ww-label">{t(title)}</strong>
 	{folded !== undefined && <FoldButton label={t(title)} folded={folded} />}
 	<div data-fold hidden={folded}>
 		<SelectField {...field} label={t(title)} />
+		{field.options.map(({ id, image }, index) => image && (
+			<i
+				class={`ww-icon ww-icon--${image}`}
+				data-shown-when={JSON.stringify([{ [field.id!]: [id] }])}
+				hidden={index !== (field.initial ?? 0)}
+			></i>
+		))}
 		{warning && <div class="ww-warning" data-shown-when={JSON.stringify(conditions(warning.shownWhen))} hidden>{t(warning.text)}</div>}
 		{checks.map((option) => <CheckOption option={option} inline />)}
 		{copy && <CopyButton text={copy} />}

@@ -38,6 +38,7 @@ infobox:
 ---
 
 import Infobox from "@components/Infobox.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
@@ -65,7 +66,7 @@ O **Extra: Movimento Curva** modifica o caminho percorrido durante um movimento 
 
 Coloque o Extra na mesma pilha do efeito que movimenta o mobi. O Extra não inicia um movimento por conta própria: o efeito continua definindo **o que se move e para onde**, enquanto **Movimento Curva** muda o trajeto percorrido. O espaço disponível para a curva também depende da distância do movimento. Nos exemplos abaixo, isso acontece tanto com uma esfera que se desloca sozinha quanto com um piso que leva um usuário.
 
-![Janela do Extra Movimento Curva com o campo Movimento curvado preenchido com 160.](@assets/wf_xtra_mov_curve/01-janela-do-wired.png)
+<WiredWindow label="Janela do Extra Movimento Curva com o campo Movimento curvado preenchido com 160." />
 
 ### Movimento curvado
 

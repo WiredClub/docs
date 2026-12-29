@@ -59,6 +59,8 @@
 	--ww-scroll: #443b3c;
 
 	--ww-warning: #b45f06;
+	--ww-danger: #f53235;
+	--ww-highlight: #84872a;
 	--ww-invalid: #ffc4c4;
 	--ww-icons: none;
 	--ww-icons-active: brightness(0.55);
@@ -123,6 +125,8 @@
 	--ww-scroll: #bebebe;
 
 	--ww-warning: #ffbd70;
+	--ww-danger: #ff888b;
+	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) brightness(1.5);
 	--ww-icons-active: invert(1) brightness(1.5) brightness(1.25);
@@ -188,6 +192,8 @@
 	--ww-scroll: #bac2cd;
 
 	--ww-warning: #ffbd70;
+	--ww-danger: #ff888b;
+	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52);
 	--ww-icons-active: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52) brightness(1.25);
@@ -252,6 +258,8 @@
 	--ww-scroll: #cbc1d0;
 
 	--ww-warning: #ffbd70;
+	--ww-danger: #ff888b;
+	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56);
 	--ww-icons-active: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56) brightness(1.25);
@@ -316,6 +324,8 @@
 	--ww-scroll: #b9cbbf;
 
 	--ww-warning: #ffbd70;
+	--ww-danger: #ff888b;
+	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52);
 	--ww-icons-active: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52) brightness(1.25);
@@ -380,6 +390,8 @@
 	--ww-scroll: #594c52;
 
 	--ww-warning: #b45f06;
+	--ww-danger: #ed3033;
+	--ww-highlight: #727514;
 	--ww-invalid: #ffc6c9;
 	--ww-icons: sepia(0.3) hue-rotate(300deg) saturate(2.7) brightness(1.06);
 	--ww-icons-active: sepia(0.3) hue-rotate(300deg) saturate(2.7) brightness(1.06) brightness(0.7);
@@ -444,6 +456,8 @@
 	--ww-scroll: #45525c;
 
 	--ww-warning: #b45f06;
+	--ww-danger: #ed3033;
+	--ww-highlight: #727514;
 	--ww-invalid: #ffc6c9;
 	--ww-icons: sepia(0.5) hue-rotate(170deg) saturate(1.8);
 	--ww-icons-active: sepia(0.5) hue-rotate(170deg) saturate(1.8) brightness(0.7);
@@ -508,6 +522,8 @@
 	--ww-scroll: #cebab8;
 
 	--ww-warning: #ffbd70;
+	--ww-danger: #ff888b;
+	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42);
 	--ww-icons-active: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42) brightness(1.25);

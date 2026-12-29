@@ -9,7 +9,8 @@ export type SourceKey = string;
  * O que está escolhido em outras seções, pelo `id` delas: a posição de uma escolha
  * única, o `id` da opção de uma lista, `on` ou `off` de uma caixa, o tipo de uma fonte
  * ou, para uma variável, `value` (tem valor), `flag` (não tem) ou vazio (nenhuma).
- * Com `.created` depois do `id`, `on` ou `off` diz se ela foi criada pelo usuário.
+ * Com `.created` depois do `id`, `on` ou `off` diz se ela foi criada pelo usuário e, com
+ * `.text`, se o valor dela tem um texto associado.
  * Todas as seções citadas precisam valer. Em uma lista de condições, basta uma.
  */
 export type Condition = Record<string, (string | number)[]>;
@@ -29,6 +30,8 @@ interface SectionBase {
 export type WiredOption = {
 	id: string;
 	shownWhen?: When;
+	/** Desenho que o jogo mostra abaixo da lista com esta opção escolhida. */
+	image?: string;
 	/**
 	 * Quanto a opção vale e a partir de quanto ela é escolhida. O jogo usa isso quando
 	 * a opção marcada deixa de existir na lista. Sem ele, vale a primeira que aparece.
@@ -86,7 +89,10 @@ export interface NumberField {
 /** Campo dentro de uma opção. Ele só vale com a opção marcada. */
 export type OptionField =
 	| ({ kind: "select" } & Pick<SelectSection, "options" | "initial" | "placeholder">)
-	| { kind: "text"; maxLength: number; tooltip?: string }
+	/** `width` é a largura do campo, em px, quando ele não ocupa a linha toda. */
+	| { kind: "text"; maxLength: number; tooltip?: string; title?: string; width?: number }
+	/** Texto que o jogo só deixa copiar. */
+	| { kind: "copy"; text: string }
 	/** Um número ou os dois lados de um período. `width` é a largura de cada campo, em px. */
 	| { kind: "numbers"; fields: NumberField[]; width?: number }
 	/** Outras caixas de marcar. */
@@ -98,12 +104,15 @@ interface OptionExtras {
 	beside?: true;
 	/** Explicação que o jogo mostra abaixo da opção. */
 	note?: string;
+	/** A explicação aparece apagada mesmo com a opção marcada. */
+	faintNote?: true;
 }
 
 /** Caixa de marcar. O campo de `number` só vale com ela marcada. */
 export type CheckOption =
 	| string
-	| ({ key: string; number?: NumberField; icon?: undefined } & OptionExtras)
+	/** Com `locked`, a caixa fica desativada, porque depende de algo que só existe no jogo. */
+	| ({ key: string; number?: NumberField; icon?: undefined; locked?: true } & OptionExtras)
 	/** Desenho sem texto. `label` descreve o desenho para leitores de tela. */
 	| { icon: string; label: string; key?: undefined };
 
@@ -111,7 +120,7 @@ export type CheckOption =
 export type ChoiceOption =
 	| string
 	/** Com `wide`, a opção ocupa a linha toda. */
-	| ({ key: string; icon?: string; label?: undefined; wide?: true } & OptionExtras)
+	| ({ key: string; icon?: string; label?: undefined; wide?: true; disabledWhen?: When } & OptionExtras)
 	/** Texto que o jogo não traduz, como ">". */
 	| { text: string; label: string }
 	/** Desenho sem texto. `label` descreve o desenho para leitores de tela. */
@@ -153,6 +162,8 @@ export type WiredSection = SectionBase & (
 			checks?: string[];
 			/** Botão que copia algo do avatar. */
 			copy?: string;
+			/** O título fica ao lado da lista, e não acima dela. */
+			beside?: true;
 	  }
 	/** Escolha única. */
 	| ({
@@ -181,9 +192,10 @@ export type WiredSection = SectionBase & (
 	| { kind: "palette"; title: string; colors: { name: string; hex: string; shownWhen?: When }[] }
 	/**
 	 * "Informações de uso". `link` é o texto sublinhado que algumas mostram abaixo.
-	 * Com `fixed`, a seção não tem a seta que abre e recolhe.
+	 * Com `fixed`, a seção não tem a seta que abre e recolhe. Com `warning`, ela vira o
+	 * "Alerta de uso", em vermelho.
 	 */
-	| { kind: "info"; text: string; link?: string; fixed?: true }
+	| { kind: "info"; text: string; link?: string; fixed?: true; warning?: true }
 	/** Campo de texto. */
 	| {
 			kind: "text";
@@ -203,11 +215,19 @@ export type WiredSection = SectionBase & (
 			/** As caixas abaixo do campo vêm marcadas. */
 			checked?: true;
 	  }
+	/**
+	 * Nome de um espaço (`$`) ou de uma captura (`#`), com a prévia de como ele entra no
+	 * texto. Em uma janela que escolhe variável, o campo vazio recebe o nome dela.
+	 */
+	| { kind: "name"; title: string; mark: "$" | "#" }
+	/** Chave de API, com os botões que criam, limpam e copiam. */
+	| { kind: "key"; title: string }
 	/** Prévia do visual do avatar, com o botão que copia. */
 	| { kind: "avatar"; title: string; copy: string }
 	| {
 			kind: "checks";
-			title: string;
+			/** Dentro de outra seção, as caixas podem não ter título. */
+			title?: string;
 			options: CheckOption[];
 			columns?: 2 | 3 | 4;
 			/** Caixas que vêm marcadas. */
@@ -226,10 +246,16 @@ export type WiredSection = SectionBase & (
 	| { kind: "area" }
 	/** Grade onde se desenha a vizinhança. */
 	| { kind: "floor" }
-	/** Fontes e outras seções escondidas atrás de "Mostrar configurações avançadas". */
-	| { kind: "advanced"; sections: WiredSection[] }
-	/** Caixa de marcar com outras seções dentro. */
-	| { kind: "group"; title: string; check: string; sections: WiredSection[] }
+	/**
+	 * Fontes e outras seções escondidas atrás de "Mostrar configurações avançadas". Com
+	 * `split`, uma linha separa esse link da seção de cima.
+	 */
+	| { kind: "advanced"; split?: true; sections: WiredSection[] }
+	/**
+	 * Outras seções dentro de uma que abre e recolhe. `check` é a caixa que libera todas elas,
+	 * e `checked` diz que ela vem marcada. Com `plain`, elas não têm a linha que as separa.
+	 */
+	| { kind: "group"; title: string; check?: string; checked?: true; plain?: true; sections: WiredSection[] }
 	/** Linha de um dataframe: a chave, o tipo do valor e o valor. */
 	| { kind: "row"; number: number; sections: [SelectSection, ReferenceSection] }
 	/** Linha de um dataframe recebido: a chave e o destino do valor. */
@@ -245,6 +271,8 @@ export type SectionOf<K extends WiredSection["kind"]> = Extract<WiredSection, { 
 export interface WiredWindowDefinition {
 	/** Primeira linha do título da janela, como aparece no jogo. */
 	kind: string;
+	/** O nome oficial não separa o tipo, então o jogo mostra tudo na primeira linha, que é `kind`. */
+	hideName?: true;
 	/** Link que algumas janelas mostram abaixo do nome do Wired. */
 	link?: string;
 	/** Botões de tipo ao lado do nome do Wired, com o que vem escolhido. */

@@ -6,14 +6,14 @@ import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"info">;
 
-const { text, link, fixed, folded } = Astro.props;
-const title = t("wiredfurni.params.general_box_info");
+const { text, link, fixed, warning, folded } = Astro.props;
+const title = t(warning ? "wiredfurni.params.general_box_warning" : "wiredfurni.params.general_box_info");
 ---
 
 <div class="ww-section ww-section--info" data-section="info">
 	<strong class="ww-label">{title}</strong>
 	{!fixed && <FoldButton label={title} folded={folded} />}
-	<div class="ww-hint" data-fold hidden={folded}>{t(text)}</div>
+	<div class:list={["ww-hint", { "ww-hint--warning": warning }]} data-fold hidden={folded}>{t(text)}</div>
 	{/* No jogo, abre o menu Wired. Aqui ele é só parte do desenho. */}
 	{link && <span class="ww-info-link">{t(link)}</span>}
 </div>

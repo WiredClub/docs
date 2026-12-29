@@ -14,6 +14,7 @@ const { title, min, max, initial, step = 1 } = Astro.props;
 	min={Math.round(min / step)}
 	max={Math.round(max / step)}
 	initial={Math.round(initial / step)}
+	value={initial}
 	inputmode={step < 1 ? "decimal" : "numeric"}
 	decrease="Diminuir o valor"
 	increase="Aumentar o valor"

@@ -1,0 +1,21 @@
+---
+// Chave de API. No jogo, quem cria a chave é o servidor. Aqui os botões são só parte do desenho.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"key">;
+
+const { title } = Astro.props;
+---
+
+<div class="ww-section" data-section="key">
+	<strong class="ww-label">{t(title)}</strong>
+	<div class="ww-row ww-key-actions">
+		<span class="ww-action">{t("wiredfurni.params.web_api.generate")}</span>
+		<span class="ww-action ww-action--off">{t("wiredfurni.params.web_api.clear")}</span>
+		<span class="ww-action ww-action--off">{t("wiredfurni.params.web_api.copy")}</span>
+	</div>
+	<div class="ww-field-wrap">
+		<input type="text" class="ww-field ww-text ww-key" readonly aria-label={t(title)} />
+	</div>
+</div>

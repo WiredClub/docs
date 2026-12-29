@@ -101,6 +101,11 @@
 .ww-icon--floor-remove { background-image: url("../../assets/wired-window/floor-remove.png"); }
 .ww-icon--floor-root { background-image: url("../../assets/wired-window/floor-root.png"); }
 .ww-icon--floor-reduce { filter: var(--ww-icons); height: 15px; background-image: url("../../assets/wired-window/floor-reduce.png"); }
+[class*="ww-icon--direction-"] { filter: none; width: 190px; height: 95px; }
+.ww-icon--direction-0 { background-image: url("../../assets/wired-window/direction-0.png"); }
+.ww-icon--direction-1 { background-image: url("../../assets/wired-window/direction-1.png"); }
+.ww-icon--direction-2 { background-image: url("../../assets/wired-window/direction-2.png"); }
+.ww-icon--direction-3 { background-image: url("../../assets/wired-window/direction-3.png"); }
 .ww-icon--message-editor { width: 15px; height: 15px; background-image: url("../../assets/wired-window/message-editor.png"); }
 .ww-icon--avatar { filter: none; width: 33px; height: 79px; background-image: url("../../assets/wired-window/avatar.png"); }
 .ww-icon--chevron { width: 12px; height: 8px; background-image: url("../../assets/wired-window/chevron-down.png"); }
@@ -117,6 +122,8 @@
 		var(--ww-header) top left no-repeat var(--ww-base);
 	image-rendering: pixelated;
 }
+
+.ww-header--single { min-height: 57px; }
 
 /* Ocupa a linha toda, então deixa passar o clique para o botão ☰. */
 .ww-header-title {
@@ -420,6 +427,13 @@
 	text-wrap: balance;
 }
 
+.ww-split {
+	height: 7px;
+	margin-inline: 5px;
+	border-top: 1px solid var(--ww-split);
+	box-shadow: inset 0 1px var(--ww-split-light);
+}
+
 .wired-window .ww-advanced-toggle {
 	display: block;
 	margin: 0 auto 5px;
@@ -435,6 +449,8 @@
 }
 
 .ww-section--info .ww-hint { line-height: 12.37px; }
+.ww-section--info .ww-hint--warning { color: var(--ww-danger); line-height: 12.3px; }
+
 .ww-info-link {
 	display: block;
 	margin-top: 8px;
@@ -478,7 +494,7 @@
 	position: relative;
 	display: block;
 	width: 100%;
-	padding: 5px 0 3px 17px;
+	padding: 5px 3px 3px 17px;
 	line-height: 12px;
 	text-align: start;
 }
@@ -541,10 +557,47 @@
 .ww-option-row .ww-option-field > span { padding-inline: 4px; }
 
 .ww-note {
-	padding: 3px 0 4px 26px;
+	padding: 3px 5px 4px 26px;
 	color: var(--ww-soft);
 	line-height: 12px;
 }
+/* A explicação fica apagada enquanto a opção dela não está marcada. */
+.ww-note--faint,
+.ww-choice[aria-checked="false"] + .ww-note,
+.ww-check:has(input:not(:checked)) + .ww-note,
+.ww-option-field:disabled + .ww-note { opacity: 0.5; }
+.ww-note--faint { color: inherit; }
+
+.wired-window .ww-choice[disabled] { opacity: 0.5; }
+.wired-window .ww-check:has(> input[disabled]) { opacity: 0.5; color: inherit; }
+.wired-window .ww-check > input[disabled],
+.wired-window .ww-option-field:disabled .ww-check input { opacity: 1; }
+.wired-window .ww-option-field:disabled .ww-check { color: inherit; }
+
+/* Campo com o nome dele ao lado, dentro de uma opção */
+.ww-option-text { display: flex; align-items: center; gap: 7px; }
+.ww-option-text > span { padding-inline-start: 2px; white-space: nowrap; }
+
+/* Campo no fim da linha de uma caixa de marcar */
+.ww-check--beside + .ww-option-field { width: 93px; height: 25px; margin: -25px 0 0 auto; padding: 2px 0; }
+.ww-option-field + .ww-note { padding-top: 5px; }
+
+/* Nome de um espaço de texto */
+.ww-name-preview { min-height: 38px; padding: 7px 2px 0; line-height: 13px; overflow-wrap: anywhere; }
+.ww-name-preview span { color: var(--ww-highlight); }
+
+/* Chave de API */
+.ww-key-actions { margin-top: 6px; }
+.wired-window .ww-key-actions .ww-action { width: 96px; }
+.ww-action--off { opacity: 0.5; }
+.wired-window .ww-key { height: 29px; }
+
+/* Lista com o título ao lado */
+.ww-section--beside { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.ww-section--beside > .ww-label { font-weight: 400; font-size: inherit; }
+.ww-section--beside > [data-fold] { display: contents; }
+.ww-section--beside .ww-field-wrap { margin-top: 0; }
+.ww-section--beside .ww-icon[class*="direction"] { grid-column: 1 / -1; justify-self: center; margin-block: 12px 5px; }
 
 /* Cores */
 .ww-palette {
@@ -604,7 +657,8 @@
 .ww-when:disabled .ww-cycle { opacity: 0.5; }
 .ww-when:disabled .ww-cycle .ww-icon { opacity: 1; }
 
-.ww-when:disabled .ww-check { color: inherit; }
+.wired-window .ww-when:disabled .ww-check { color: inherit; }
+.ww-when:disabled .ww-number label { opacity: 1; }
 .wired-window .ww-when:disabled .ww-check input { opacity: 1; }
 
 /* Balão com o erro do campo */
@@ -791,8 +845,14 @@
 .ww-header--targets .ww-name { padding-inline-end: 50px; }
 
 /* Seções dentro de uma caixa de marcar */
-.ww-nested { margin: 0 0 -3px 25px; }
+.ww-nested { margin-bottom: -5px; padding-top: 3px; }
+.ww-nested--check { margin-inline-start: 25px; padding-top: 2px; }
+.ww-nested .ww-section--choice { padding-bottom: 5px; }
+.ww-nested .ww-choices { margin-top: 0; }
 .ww-nested .ww-section { margin-inline: 0; }
+.ww-nested--plain { margin-bottom: -1px; }
+.ww-nested--plain .ww-section { padding: 0; border-top: 0; box-shadow: none; }
+.ww-nested--plain .ww-option-field { padding-block: 0; }
 
 .ww-check-number { display: flex; gap: 5px; }
 .ww-check-number .ww-number { margin-top: 2px; }
@@ -806,6 +866,7 @@
 
 .ww-section--avatar .ww-icon { margin: 36px auto 16px 94px; }
 .ww-section--slider { padding-bottom: 9px; }
+.ww-section--slider:has(> [data-fold][hidden]) { padding-bottom: 6px; }
 
 .ww-label--plain {
 	margin-top: 9px;
