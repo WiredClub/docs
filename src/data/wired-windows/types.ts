@@ -227,11 +227,15 @@ export type WiredSection = SectionBase & (
 	| {
 			kind: "text";
 			title: string;
+			/** Explicação acima do campo. */
+			hint?: string;
 			tooltip?: string;
 			placeholder?: string;
 			/** Texto que já vem no campo. */
 			value?: string;
 			maxLength: number;
+			/** O campo só aceita letras minúsculas, números e sublinhados. */
+			identifier?: true;
 			/** Campo com várias linhas. `editor` é o botão que abre o editor de mensagens. */
 			multiline?: { height: number; editor?: true };
 			/** Caixa que mostra o campo quando está marcada. */
@@ -303,6 +307,15 @@ export type WiredSection = SectionBase & (
 	/** Tabela de mobis com busca. `furni` são exemplos. */
 	| { kind: "furni"; title: string; furni: ExampleFurni[] }
 	/**
+	 * "Editor de Janelas", com a prévia da janela que os jogadores veem. `second` diz se ela
+	 * sempre tem o segundo botão ou se ele pode ser adicionado e removido.
+	 */
+	| { kind: "editor"; look: "notification" | "warning" | "confirmation"; second?: "always" | "optional" }
+	/** "Editor de Janelas" do teclado, com as teclas que os jogadores podem usar. */
+	| { kind: "keyboard" }
+	/** Identificador, título e opções de uma janela de cena. */
+	| { kind: "scene" }
+	/**
 	 * Fontes e outras seções escondidas atrás de "Mostrar configurações avançadas". Com
 	 * `split`, uma linha separa esse link da seção de cima.
 	 */
@@ -349,7 +362,7 @@ export interface ExampleFurni {
 export interface WiredWindowDefinition {
 	/** Primeira linha do título da janela, como aparece no jogo. */
 	kind: string;
-	/** Moldura azul do hotel, como nos Contratos: `kind` é o título todo e os temas não valem. */
+	/** Moldura azul do hotel, como nos Contratos e nas Interfaces: `kind` é o título todo e os temas não valem. */
 	hotel?: true;
 	/** Seções da segunda janela, que o botão + de um contrato abre. */
 	element?: WiredSection[];

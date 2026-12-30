@@ -1,0 +1,283 @@
+/* Janelas das Interfaces Wired: a prévia editável, o teclado e as opções de cena. */
+.wired-window--hotel .ww-hint {
+	padding: 2px 2px 5px;
+	color: #666;
+	font-size: 12.7px;
+	line-height: 14px;
+}
+
+.wired-window--hotel [data-fold] > .ww-hint { padding-bottom: 6px; }
+
+/* O aviso abre no meio da janela, que é mais larga que ele. */
+.wired-window:has([data-section="editor"], [data-section="keyboard"], [data-section="scene"]) > .ww-dialog { right: 0; margin-inline: auto; }
+
+/* Prévia da janela que os jogadores veem */
+.ww-preview {
+	--ww-face: #f3f3f3;
+	--ww-edge: #d9d9d9;
+	position: relative;
+	width: 360px;
+	max-width: 100%;
+	height: 254px;
+	margin-inline: auto;
+}
+
+.ww-preview--notification { --ww-look: #5fa96e; --ww-shine: #71c580; --ww-bump: url("../../assets/wired-window/hotel/notification.png"); }
+.ww-preview--warning { --ww-look: #d7ae3d; --ww-shine: #ffcb47; --ww-bump: url("../../assets/wired-window/hotel/warning.png"); }
+.ww-preview--confirmation { --ww-look: #408eb3; --ww-shine: #4ca6d0; --ww-bump: url("../../assets/wired-window/hotel/confirmation.png"); }
+
+.ww-preview::before {
+	content: "";
+	position: absolute;
+	inset: 14px 0 0;
+	border: solid #000;
+	border-width: 1px 1px 2px;
+	border-radius: 7px;
+	box-shadow:
+		inset 0 0 0 2px #fff,
+		1px 1px #a8a8a2, 2px 2px #bbbbb5, 3px 3px #d1d1ca, 4px 4px #e6e6de;
+}
+
+.ww-preview-bar {
+	position: absolute;
+	inset: 14px 0 auto;
+	height: 33px;
+	padding: 7px 36px 0 73px;
+	overflow: hidden;
+	border: 1px solid #000;
+	border-radius: 7px 7px 0 0;
+	background: var(--ww-look);
+	box-shadow: inset 2px 0 var(--ww-shine), inset -2px 0 var(--ww-shine), inset 0 2px var(--ww-shine);
+	color: #fff;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.ww-preview--warning .ww-preview-bar { color: #000; }
+
+/* O desenho passa por cima da borda de cima da barra. */
+.ww-preview::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 15px;
+	width: 50px;
+	height: 40px;
+	background: var(--ww-bump);
+	image-rendering: pixelated;
+}
+
+/* Textos editáveis */
+.ww-edit { position: absolute; }
+
+.wired-window .ww-edit > button:first-child {
+	width: 100%;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.ww-edit[data-editing] > button:first-child { visibility: hidden; }
+.wired-window .ww-edit:not([data-editing]) > .ww-text { display: none; }
+.wired-window .ww-edit > .ww-text { position: absolute; inset: 0; height: 24px; }
+
+.ww-edit--title,
+.ww-edit--body {
+	left: 19px;
+	width: min(322px, 100% - 38px);
+}
+
+.ww-edit--title { top: 59px; height: 22px; }
+.ww-edit--body { top: 82px; height: 110px; overflow-y: auto; }
+.ww-edit--body[data-editing] { overflow: hidden; }
+
+.wired-window .ww-edit--title > button,
+.wired-window .ww-edit--body > button { padding: 0 2px; text-align: start; }
+
+.wired-window .ww-edit--title > button { height: 22px; padding-bottom: 7px; overflow: hidden; font-weight: 700; font-size: 11.8px; line-height: 15px; white-space: nowrap; }
+/* A área toda da mensagem aceita o clique, não só o texto. */
+.wired-window .ww-edit--body > button { display: flex; min-height: 100%; font-size: 12.15px; line-height: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wired-window .ww-edit--title > .ww-text { top: -4px; }
+.wired-window .ww-edit--body > .ww-text { height: 110px; resize: none; }
+
+.ww-preview-buttons {
+	position: absolute;
+	inset: 201px 3px auto;
+	height: 48px;
+	border-top: 1px solid #b6b6af;
+}
+
+/* Botões da prévia e teclas */
+.ww-edit--primary,
+.ww-edit--secondary,
+.wired-window .ww-preview-add,
+.wired-window .ww-keycap {
+	border: solid #000;
+	border-width: 1px 1px 2px;
+	border-radius: 4px;
+	background: linear-gradient(var(--ww-face), var(--ww-face)) 1px 1px / calc(100% - 2px) calc(50% - 0.5px) no-repeat var(--ww-edge);
+}
+
+.ww-edit--primary,
+.ww-edit--secondary { top: 11px; height: 26px; }
+
+.ww-edit--primary {
+	left: 50%;
+	width: max-content;
+	min-width: 160px;
+	max-width: calc(100% - 32px);
+	translate: -50%;
+}
+
+.ww-preview--warning .ww-edit--primary { --ww-face: #f3c144; --ww-edge: #d9ac3d; max-width: calc(100% - 104px); }
+.ww-preview--confirmation .ww-edit--primary { --ww-face: #499ec6; --ww-edge: #418db1; }
+
+.ww-preview[data-two-buttons] :is(.ww-edit--primary, .ww-edit--secondary) { width: calc(50% - 21px); min-width: 0; max-width: none; }
+.ww-preview[data-two-buttons] .ww-edit--primary { right: 16px; left: auto; translate: none; }
+.ww-edit--secondary { left: 16px; }
+.ww-preview:not([data-two-buttons]) .ww-edit--secondary { display: none; }
+
+.wired-window :is(.ww-edit--primary, .ww-edit--secondary) > button:first-child {
+	height: 100%;
+	padding-inline: 11px;
+	overflow: hidden;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.wired-window :is(.ww-preview--warning, .ww-preview--confirmation) .ww-edit--primary > * { font-weight: 700; }
+.wired-window .ww-preview--confirmation .ww-edit--primary > * { color: #fff; }
+.ww-edit--primary:hover,
+.ww-edit--secondary:hover { filter: brightness(1.05); }
+
+/* O campo fica dentro do botão, com uma linha embaixo. */
+.wired-window :is(.ww-edit--primary, .ww-edit--secondary) > .ww-text {
+	inset: 2px 8px auto;
+	width: calc(100% - 16px);
+	height: 19px;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid #367897;
+	border-radius: 0;
+	outline: none;
+	background: none;
+	text-align: center;
+}
+
+.wired-window .ww-edit > .ww-remove { top: -7px; right: -1px; }
+
+@media (hover: hover) {
+	.ww-edit:not(:hover, :focus-within) > .ww-remove { opacity: 0; }
+}
+
+.wired-window .ww-preview-add {
+	position: absolute;
+	top: 11px;
+	left: 16px;
+	width: 26px;
+	height: 24px;
+}
+
+.wired-window .ww-preview[data-two-buttons] .ww-preview-add { display: none; }
+
+/* Teclado */
+.wired-window--hotel .ww-section--keyboard { padding-bottom: 3px; }
+
+.ww-named {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.ww-named > span { padding-inline-start: 2px; }
+.ww-named > .ww-text { flex: 1; min-width: 0; }
+
+.ww-keyboard { container-type: inline-size; margin-block: 10px; }
+
+.ww-keyboard > div {
+	/* Largura de uma tecla com o espaço depois dela. Ela diminui para o teclado caber na janela. */
+	--unit: min(36px, (100cqw + 4px) / 11.75);
+	position: relative;
+	width: calc(var(--unit) * 11.75 - 3px);
+	height: 166px;
+	margin-inline: auto;
+}
+
+.wired-window .ww-keycap {
+	position: absolute;
+	top: calc(var(--row) * 34px);
+	left: calc(var(--x) * var(--unit));
+	display: grid;
+	place-items: center;
+	width: calc(var(--keys) * var(--unit) - 4px);
+	height: 30px;
+	--ww-face: #f3f3f3;
+	--ww-edge: #d9d9d9;
+}
+
+.wired-window .ww-keycap[aria-pressed="true"] { --ww-face: #95cbe5; --ww-edge: #85b5cd; }
+.wired-window .ww-keycap:not([aria-disabled="true"]):hover { filter: brightness(1.05); }
+
+.wired-window .ww-keycap[aria-disabled="true"] {
+	border-bottom-width: 1px;
+	border-color: #797977;
+	background: #c2c2c0;
+	color: #656564;
+	cursor: default;
+	padding-bottom: 1px;
+}
+
+.wired-window .ww-keycap[aria-disabled="true"][aria-pressed="true"] { border-color: #5c6c72; background: #89a9b7; color: #45555c; }
+
+.ww-keycap-arrow { width: 10px; height: 10px; background: center no-repeat; image-rendering: pixelated; }
+.ww-keycap-arrow--up, .ww-keycap-arrow--down { background-image: url("../../assets/wired-window/hotel/key-up.png"); }
+.ww-keycap-arrow--left, .ww-keycap-arrow--right { background-image: url("../../assets/wired-window/hotel/key-left.png"); }
+.ww-keycap-arrow--down { scale: 1 -1; }
+.ww-keycap-arrow--right { scale: -1 1; }
+
+.ww-section--keyboard .ww-check { min-height: 0; gap: 8px; padding: 0; font-size: 12.5px; }
+.ww-section--keyboard .ww-check span { padding: 2px 0 0; }
+.ww-section--keyboard .ww-note { padding: 5px 2px 5px 26px; font-size: 12.5px; line-height: 14px; }
+
+/* No jogo, só a explicação de "Repetir a ativação" fica apagada com a caixa desmarcada. */
+.ww-section--keyboard .ww-check:has([data-id="bind_wasd"]) + .ww-note { opacity: 1; }
+
+/* Opções de cena */
+.ww-section--scene { container-type: inline-size; }
+.ww-section--scene .ww-label { margin-bottom: 5px; }
+.ww-section--scene > .ww-label { padding-top: 14px; }
+.ww-section--scene > .ww-hint { padding-block: 6px 16px; }
+
+.ww-scene-option {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-bottom: 5px;
+}
+
+.ww-scene-option > strong { flex: none; width: 20px; padding-inline-start: 2px; }
+.ww-scene-option > .ww-text { flex: 1; min-width: 0; }
+.ww-scene-option > label { display: flex; align-items: center; gap: 7px; padding-inline-start: 4px; }
+.wired-window .ww-scene-option > label > .ww-text { width: 120px; }
+
+.wired-window [data-scene-remove] {
+	width: 20px;
+	height: 22px;
+	border: solid #000;
+	border-width: 2px 2px 3px;
+	border-radius: 4px;
+	background:
+		url("../../assets/wired-window/hotel/remove.png") center 3px no-repeat,
+		linear-gradient(#f3f3f3, #f3f3f3) 0 1px / 100% 8px no-repeat #d9d9d9;
+	image-rendering: pixelated;
+}
+
+.wired-window [data-scene-remove]:disabled {
+	border-width: 2px;
+	background: url("../../assets/wired-window/hotel/remove.png") center 3px no-repeat #9b9b9b;
+	opacity: 0.5;
+}
+
+/* Em uma tela estreita, o ID diminui para o texto da opção caber. */
+@container (max-width: 400px) {
+	.wired-window .ww-scene-option > label > .ww-text { width: 70px; }
+}

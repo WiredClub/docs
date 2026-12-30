@@ -1,0 +1,22 @@
+---
+// Texto da prévia que o clique duplo troca por um campo.
+interface Props {
+	/** Parte da janela, como "title". */
+	part: "title" | "body" | "primary" | "secondary";
+	/** Nome do campo para leitores de tela. */
+	label: string;
+	/** Texto que aparece enquanto nada foi escrito. */
+	initial: string;
+	tooltip: string;
+	maxLength: number;
+}
+
+const { part, label, initial, tooltip, maxLength } = Astro.props;
+const field = { "data-edit-field": "", maxlength: maxLength, autocomplete: "off", spellcheck: "false", "aria-label": label } as const;
+---
+
+<div class={`ww-edit ww-edit--${part}`}>
+	<button type="button" data-edit={part} data-initial={initial} title={tooltip}>{initial}</button>
+	{part === "body" ? <textarea class="ww-field ww-text" {...field}></textarea> : <input type="text" class="ww-field ww-text" {...field} />}
+	<slot />
+</div>

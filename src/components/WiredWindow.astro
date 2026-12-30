@@ -5,12 +5,14 @@ import "@fontsource/ubuntu/latin-700.css";
 import "./wired-window/wired-themes.css";
 import "./wired-window/wired-window.css";
 import "./wired-window/hotel-window.css";
+import "./wired-window/interface-window.css";
 
 import { buildWindow } from "@utils/wiredWindowConfig";
 import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
 import ContractWindow from "./wired-window/ContractWindow.astro";
 import Footer from "./wired-window/Footer.astro";
 import Header from "./wired-window/Header.astro";
+import HotelFrame from "./wired-window/HotelFrame.astro";
 import Section from "./wired-window/Section.astro";
 import VariablePicker from "./wired-window/VariablePicker.astro";
 
@@ -62,12 +64,17 @@ const themeScript = `{
 		class:list={["wired-window not-content", { "wired-window--hotel": wired.hotel }]}
 		role="group"
 		aria-label={label}
-		style={wired.width && !wired.hotel && `width: ${wired.width}px`}
+		style={wired.width && !wired.element && `${wired.hotel ? "max-width" : "width"}: ${wired.width}px`}
 		data-wired-theme={wired.hotel && "light"}
 		data-pagefind-ignore
 	>
-		{wired.hotel ? (
-			<ContractWindow title={wired.kind} width={wired.width} sections={wired.sections} element={wired.element!} />
+		{wired.element ? (
+			<ContractWindow title={wired.kind} width={wired.width} sections={wired.sections} element={wired.element} />
+		) : wired.hotel ? (
+			<HotelFrame title={wired.kind} width={wired.width!}>
+				{wired.sections.map((section) => <Section section={section} />)}
+				<Footer />
+			</HotelFrame>
 		) : (
 			<>
 				<Header kind={wired.kind} name={shortName} hideName={wired.hideName} link={wired.link} targets={wired.targets} />

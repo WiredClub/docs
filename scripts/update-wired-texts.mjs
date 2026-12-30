@@ -17,7 +17,7 @@ const OUTPUT_FILE = join(
 	"wired-texts.json",
 );
 
-const PREFIXES = ["wiredfurni.", "wiredcontracts."];
+const PREFIXES = ["wiredfurni.", "wiredcontracts.", "wired.ui."];
 const HAND_ITEMS = [0, 2, 5, 7, 8, 9, 10, 27, 1126, 1127, 1128];
 // Os efeitos que os Wireds de efeito de usuário oferecem.
 const USER_EFFECTS = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 53, 64, 65, 89, 92, 162, 186, 196, 3, 17, 18];
@@ -26,13 +26,6 @@ const EXTRA_KEYS = [
 	"generic.ok",
 	"inventory.filter.placement.floor",
 	"inventory.filter.placement.wall",
-	"wired.ui.input.add",
-	"wired.ui.input.invalid_selection",
-	"wired.ui.input.remove",
-	"wired.ui.input.select",
-	"wired.ui.input.title",
-	"wired.ui.replacement",
-	"wired.ui.window_id",
 	...HAND_ITEMS.map((id) => `handitem${id}`),
 	...USER_EFFECTS.map((id) => `fx_${id}`),
 ];

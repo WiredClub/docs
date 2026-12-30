@@ -21,9 +21,9 @@ infobox:
 
 import Infobox from "@components/Infobox.astro";
 import AccessibleVideo from "@components/AccessibleVideo.astro";
+import WiredWindow from "@components/WiredWindow.astro";
 import PseudoWiredCodeBlock from "@components/PseudoWiredCodeBlock.astro";
 import { Tabs, TabItem, Steps } from "@astrojs/starlight/components";
-import JanelaDoWired from "@assets/wf_ui_keyboard/01-janela-do-wired.png";
 import ExemploGirarUsuario from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario.mp4";
 import ExemploGirarUsuarioDescriptionsUrl from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario-descriptions.vtt?url";
 import ExemploGirarUsuarioDescriptionsRaw from "@assets/wf_ui_keyboard/04-exemplo-girar-usuario-descriptions.vtt?raw";
@@ -45,11 +45,7 @@ A **Interface Wired: Teclado** mostra uma janela com as teclas que você escolhe
 
 Clique duas vezes na **Interface Wired: Teclado** para abrir sua janela de configuração. No **Editor de Janelas**, você escolhe quais teclas aparecerão para o usuário. Depois, use o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/) para mostrar o teclado no quarto.
 
-<img
-  src={JanelaDoWired.src}
-  alt="Janela de configuração da Interface Wired: Teclado com o campo Título, as teclas disponíveis, duas opções marcadas e o Grupo de Janelas."
-  style={{ width: "400px", maxWidth: "100%" }}
-/>
+<WiredWindow label="Janela de configuração da Interface Wired: Teclado com o campo Título, as teclas disponíveis, duas opções marcadas e o Grupo de Janelas." />
 
 ### Título
 
