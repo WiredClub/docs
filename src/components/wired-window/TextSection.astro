@@ -8,10 +8,13 @@ import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"text">;
 
-const { title, hint, tooltip, placeholder, value, maxLength, identifier, multiline, reveal, choice, checks = [], checked, folded } = Astro.props;
+const { id, title, hint, tooltip, placeholder, value, maxLength, identifier, required, multiline, reveal, choice, checks = [], checked, folded } = Astro.props;
 const field = {
 	"data-text": "",
 	"data-name": identifier && "",
+	"data-id": id,
+	"data-error": required && t(required.error),
+	"data-required-with": required?.with,
 	class: "ww-field ww-text",
 	maxlength: maxLength,
 	autocomplete: "off",

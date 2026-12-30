@@ -6,9 +6,12 @@ import "./wired-window/wired-themes.css";
 import "./wired-window/wired-window.css";
 import "./wired-window/hotel-window.css";
 import "./wired-window/interface-window.css";
+import "./wired-window/condition-window.css";
 
 import { buildWindow } from "@utils/wiredWindowConfig";
 import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
+import ConditionWindow from "./wired-window/ConditionWindow.astro";
+import Config from "./wired-window/Config.astro";
 import ContractWindow from "./wired-window/ContractWindow.astro";
 import Footer from "./wired-window/Footer.astro";
 import Header from "./wired-window/Header.astro";
@@ -83,9 +86,10 @@ const themeScript = `{
 			</>
 		)}
 		{wired.config.variables && <VariablePicker />}
-		<script type="application/json" data-config is:inline set:html={JSON.stringify(wired.config).replaceAll("<", "\\u003c")} />
+		<Config config={wired.config} />
 	</wired-window>
 )}
+{wired?.condition && <ConditionWindow {...wired.condition} />}
 
 <script>
 	import "@utils/wiredWindow";

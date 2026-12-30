@@ -6,9 +6,9 @@ import PickingButton from "./PickingButton.astro";
 import SourceCycle from "./SourceCycle.astro";
 import TargetButtons from "./TargetButtons.astro";
 
-type Props = Pick<ReferenceView, "target" | "onlyTarget" | "current" | "value" | "sameHolder"> & { label: string };
+type Props = Pick<ReferenceView, "target" | "targets" | "onlyTarget" | "current" | "value" | "sameHolder"> & { label: string };
 
-const { label, target, onlyTarget, current, value = 0, sameHolder } = Astro.props;
+const { label, target, targets = ["furni", "user", "global", "context"], onlyTarget, current, value = 0, sameHolder } = Astro.props;
 const openLabel = t("wiredfurni.params.variables.reference_value.popup");
 const sourceTitle = t("wiredfurni.params.sources.merged.title.variables");
 ---
@@ -28,7 +28,7 @@ const sourceTitle = t("wiredfurni.params.sources.merged.title.variables");
 				<div class="ww-row">
 					<strong class="ww-label">{sourceTitle}</strong>
 					<PickingButton />
-					<TargetButtons targets={["furni", "user", "global", "context"]} initial={target} label={sourceTitle} />
+					<TargetButtons targets={targets} initial={target} label={sourceTitle} />
 				</div>
 				<SourceCycle current={current} />
 			</fieldset>

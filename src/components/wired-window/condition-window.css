@@ -1,0 +1,42 @@
+/* Condições: a lista delas na janela do Wired e a janela que edita cada uma. */
+
+.ww-section--conditions .ww-label { flex: 1; }
+.ww-section--conditions .ww-hint { line-height: 13px; }
+.ww-section--conditions [data-condition] { gap: 5px; margin-top: 6px; }
+.wired-window .ww-section--conditions .ww-row > .ww-action { flex: 1; min-width: 0; }
+.wired-window .ww-section--conditions .ww-row > .ww-button { width: 21px; height: 21px; }
+
+.ww-section--conditions .ww-action span {
+	max-width: 100%;
+	padding-inline: 5px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wired-window.ww-condition-window {
+	position: absolute;
+	z-index: 6;
+	width: 248px;
+	max-width: calc(100vw - 20px);
+	margin: 0;
+	padding-top: 29px;
+	padding-bottom: 7px;
+	background:
+		linear-gradient(var(--ww-split-light) 0 0) top / 100% 3px no-repeat,
+		linear-gradient(var(--ww-body) 0 0) top / 100% calc(100% - 5px) no-repeat var(--ww-foot);
+}
+
+.wired-window.ww-condition-window[hidden] { display: none; }
+
+/* A variável, a fonte e as comparações ficam na mesma seção. */
+.ww-condition-window .ww-section { padding-bottom: 0; }
+.ww-condition-window .ww-section--source { background: none; }
+.ww-condition-window .ww-section--source .ww-cycle { margin-block: 13px 6px; }
+.ww-condition-window > .ww-when:not(.ww-joined) { margin-top: 6px; }
+
+.wired-window.ww-condition-window > .ww-action {
+	display: block;
+	width: calc(100% - 10px);
+	margin: 6px 5px 0;
+}
