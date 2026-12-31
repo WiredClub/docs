@@ -19,9 +19,16 @@ infobox:
   requires_furni: true
 ---
 
+import AccessibleVideo from "@components/AccessibleVideo.astro";
 import Infobox from "@components/Infobox.astro";
 import WiredWindow from "@components/WiredWindow.astro";
 import Atraso from "@assets/wf_act/02-atraso.gif";
+import GrupoDesmarcado from "@assets/wf_act_close_ui/02-exemplo-opcao-fechar-a-janela-do-mesmo-grupo-de-janelas-desmarcada.mp4";
+import GrupoDesmarcadoDescriptionsUrl from "@assets/wf_act_close_ui/02-exemplo-opcao-fechar-a-janela-do-mesmo-grupo-de-janelas-desmarcada-descriptions.vtt?url";
+import GrupoDesmarcadoDescriptionsRaw from "@assets/wf_act_close_ui/02-exemplo-opcao-fechar-a-janela-do-mesmo-grupo-de-janelas-desmarcada-descriptions.vtt?raw";
+import GrupoMarcado from "@assets/wf_act_close_ui/02-exemplo-opcao-fechar-a-janela-do-mesmo-grupo-de-janelas-marcada.mp4";
+import GrupoMarcadoDescriptionsUrl from "@assets/wf_act_close_ui/02-exemplo-opcao-fechar-a-janela-do-mesmo-grupo-de-janelas-marcada-descriptions.vtt?url";
+import GrupoMarcadoDescriptionsRaw from "@assets/wf_act_close_ui/02-exemplo-opcao-fechar-a-janela-do-mesmo-grupo-de-janelas-marcada-descriptions.vtt?raw";
 
 O **Efeito: Fechar Interface** fecha uma ou mais [Interfaces Wired](/referencia/outros/interfaces/visao-geral/) para os usuários escolhidos. Em uma fila de jogo, por exemplo, você pode usar esse efeito para fechar a notificação com a posição do jogador assim que ele sair da fila.
 
@@ -39,12 +46,29 @@ Em **Selecione uma interface Wired**, escolha **Use mobis escolhidos** e clique 
 
 Com exceção da [Interface Wired: Opções de Cena](/referencia/outros/interfaces/wf_ui_cutscene_options/), as interfaces têm um campo opcional chamado [Grupo de Janelas](/referencia/outros/interfaces/visao-geral/#grupo-de-janelas). Quando você dá o mesmo nome ao grupo de duas interfaces, cada jogador só pode manter uma delas aberta por vez.
 
-Suponha que a fila tenha duas notificações. A primeira mostra **“Você é o próximo da fila”** e a segunda avisa **“É a sua vez!”**. Escreva `fila` no campo **Grupo de Janelas** das duas e selecione apenas a primeira em **Selecione uma interface Wired**.
+Suponha que a fila tenha duas notificações. A primeira mostra **“Você é o próximo da fila”** e a segunda avisa **“É a sua vez!”**. Escreva `fila` no campo **Grupo de Janelas** das duas.
 
-Expanda a seção **Grupo de Janelas** do efeito para encontrar a opção **Fechar a janela do mesmo grupo de janelas**. O que acontece se o jogador sair da fila enquanto a segunda notificação estiver aberta?
+Nos vídeos, o jogador clica na própria caixa do [Ativador: Habbo Clica no Mobi](/referencia/ativadores/wf_trg_click_furni/) de cada pilha. A pilha da direita abre a segunda notificação com o [Efeito: Abrir Interface](/referencia/efeitos/wf_act_open_ui/). A da esquerda usa o **Efeito: Fechar Interface** com apenas a primeira notificação selecionada.
 
-* Com a opção **desmarcada** (padrão), o efeito só fecha a interface selecionada. A mensagem **“É a sua vez!”** continua na tela.
-* Com a opção **marcada**, o efeito fecha a janela que estiver aberta no grupo da interface selecionada. Assim, a segunda notificação se fecha mesmo que você tenha selecionado apenas a primeira.
+Expanda a seção **Grupo de Janelas** do efeito da esquerda. Por padrão, a opção **Fechar a janela do mesmo grupo de janelas** vem **desmarcada**. O efeito só fecha a interface selecionada. Por isso, a mensagem **“É a sua vez!”** continua na tela quando o jogador aciona a pilha da esquerda.
+
+<AccessibleVideo
+  id="fechar-interface-grupo-desmarcado"
+  src={GrupoDesmarcado}
+  title="Com a opção desmarcada, a segunda notificação continua aberta"
+  descriptionsSrc={GrupoDesmarcadoDescriptionsUrl}
+  descriptionsContent={GrupoDesmarcadoDescriptionsRaw}
+/>
+
+Agora, marque **Fechar a janela do mesmo grupo de janelas** e clique em **Pronto**. Repita os cliques na mesma ordem. Dessa vez, o efeito fecha a janela que estiver aberta no grupo `fila`. A mensagem **“É a sua vez!”** desaparece mesmo que você tenha selecionado apenas a primeira notificação.
+
+<AccessibleVideo
+  id="fechar-interface-grupo-marcado"
+  src={GrupoMarcado}
+  title="Com a opção marcada, o efeito fecha a notificação aberta no mesmo grupo"
+  descriptionsSrc={GrupoMarcadoDescriptionsUrl}
+  descriptionsContent={GrupoMarcadoDescriptionsRaw}
+/>
 
 ### Atraso (segundos)
 
