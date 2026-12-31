@@ -1,0 +1,30 @@
+---
+// Condições de um Wired. O botão de cada uma abre a janela que a edita.
+import { t } from "@utils/wiredTexts";
+import type { SectionOf } from "../../data/wiredWindows";
+
+type Props = SectionOf<"conditions">;
+
+const MAX_CONDITIONS = 3;
+
+const { title, empty } = Astro.props;
+const text = (key: string, params?: Record<string, number>) => t(`wiredfurni.context_menu.conditions.${key}`, params);
+const edit = t("wiredfurni.predicate.edit");
+const remove = text("remove");
+---
+
+<div class="ww-section ww-section--conditions" data-section="conditions" data-title={t(title)}>
+	<div class="ww-row">
+		<strong class="ww-label">{t(title)}</strong>
+		<span data-conditions-count={text("count", { max: MAX_CONDITIONS })}>{text("count", { count: 0, max: MAX_CONDITIONS })}</span>
+	</div>
+	<div class="ww-hint" data-conditions-empty>{t(empty)}</div>
+	<div class="ww-hint" data-conditions-all hidden>{text("all")}</div>
+	{Array.from({ length: MAX_CONDITIONS }, () => (
+		<div class="ww-row" data-condition hidden>
+			<button type="button" class="ww-action" data-condition-edit={edit} aria-haspopup="dialog"><span>{edit}</span></button>
+			<button type="button" class="ww-button" data-condition-remove aria-label={remove} title={remove}><i class="ww-icon ww-icon--remove"></i></button>
+		</div>
+	))}
+	<button type="button" class="ww-action ww-action--wide" data-condition-add aria-haspopup="dialog">{text("add")}</button>
+</div>

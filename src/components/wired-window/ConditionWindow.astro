@@ -1,0 +1,27 @@
+---
+// Janela que edita uma condição. Ela tem o próprio estado e abre ao lado da principal.
+import { t } from "@utils/wiredTexts";
+import type { SectionView } from "@utils/wiredWindowConfig";
+import type { WindowConfig } from "@utils/wiredWindow";
+import Config from "./Config.astro";
+import Section from "./Section.astro";
+import VariablePicker from "./VariablePicker.astro";
+
+interface Props {
+	sections: SectionView[];
+	config: WindowConfig;
+}
+
+const { sections, config } = Astro.props;
+---
+
+<wired-window class="wired-window not-content ww-condition-window" role="dialog" data-condition-window data-pagefind-ignore hidden>
+	<div class="ww-window-title">
+		<strong data-condition-title></strong>
+		<button type="button" class="ww-button ww-header-close" data-condition-close aria-label={t("wiredfurni.params.menu.close")}><i class="ww-icon ww-icon--close"></i></button>
+	</div>
+	{sections.map((section) => <Section section={section} />)}
+	<button type="button" class="ww-action" data-condition-close>{t("generic.ok")}</button>
+	<VariablePicker />
+	<Config config={config} />
+</wired-window>

@@ -1,7 +1,6 @@
 // O cartucho escolhido no Reproduzir Som Trax e os botões das amostras dele.
 
-/** Espaço entre a janela e a lista de cartuchos e entre a lista e a borda da tela. */
-const GAP = 10;
+import { placeBeside } from "./wiredPopup";
 
 /** O que esta parte usa da janela onde ela está. */
 interface Host {
@@ -34,11 +33,9 @@ export class WiredTrax {
 		return true;
 	}
 
-	/** A lista abre ao lado da janela. Sem espaço na tela, ela fica por cima. */
+	/** A lista abre ao lado da janela. */
 	place(popup: HTMLElement) {
-		const window = this.section.parentElement!.getBoundingClientRect();
-		const room = document.documentElement.clientWidth - popup.offsetWidth - GAP;
-		popup.style.left = `${Math.max(GAP, Math.min(window.right + GAP, room)) - window.left}px`;
+		placeBeside(popup, this.section.parentElement!);
 	}
 
 	/** Troca o cartucho. A amostra ouvida antes deixa de valer. */

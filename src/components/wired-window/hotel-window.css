@@ -7,6 +7,7 @@
 	--ww-border: #000;
 	--ww-popup: #fff;
 	--ww-option-active: #dcdcdc;
+	--ww-option-hover: #dcdcdc;
 	--ww-button: linear-gradient(#f3f3f3, #f3f3f3) 1px 1px / calc(100% - 2px) 10px no-repeat #d9d9d9;
 	--ww-button-border: #000;
 
@@ -152,6 +153,8 @@
 	border-inline-start: 1px solid #000;
 	background: url("../../assets/wired-window/hotel/arrow-down.png") center 6px no-repeat #ccc;
 }
+
+.wired-window--hotel .ww-select::after { content: none; }
 
 .wired-window--hotel .ww-options { padding: 1px; border-bottom-width: 2px; border-radius: 7px; box-shadow: none; }
 .wired-window--hotel .ww-option { height: 23px; padding-inline: 8px; }

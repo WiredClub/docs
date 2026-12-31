@@ -21,6 +21,7 @@
 	--ww-placeholder: #8f8f8f;
 	--ww-muted: #6f6f6f;
 	--ww-border: #808080;
+	--ww-dots: #8b8b8b;
 	--ww-etch: #f6f6f6;
 
 	--ww-button: linear-gradient(#fff 0 4px, #e6e6e6 4px 9px, #d9d9d9 9px);
@@ -29,6 +30,7 @@
 	--ww-button-off: #e0e0e0;
 	--ww-button-border: #919191;
 	--ww-button-etch: #fff;
+	--ww-types: var(--ww-button);
 
 	--ww-check: #fff;
 	--ww-check-mark: #222;
@@ -48,6 +50,7 @@
 	--ww-popup: #fff;
 	--ww-popup-line: #ccc;
 	--ww-option-active: #dcdcdc;
+	--ww-option-hover: #ebebeb;
 	--ww-tab: #f5f5f5;
 	--ww-tab-hover: #ececec;
 	--ww-tab-active: #dcdcdc;
@@ -64,8 +67,33 @@
 	--ww-highlight: #84872a;
 	--ww-invalid: #ffc4c4;
 	--ww-icons: none;
+	--ww-icons-arrow: var(--ww-icons);
+	--ww-icons-fold: var(--ww-icons);
 	--ww-icons-active: brightness(0.55);
-	--ww-target-icon: brightness(0.7);
+
+	--ww-target-furni: #c3a017;
+	--ww-target-user: #28952a;
+	--ww-target-global: #1f8b94;
+	--ww-target-context: #b96320;
+	--ww-target-edge: rgb(0 0 0 / 0.32);
+	--ww-target-icons: brightness(1);
+}
+
+/* Os temas escuros usam as mesmas cores e os mesmos desenhos nos tipos de variável. */
+:is(
+	[data-wired-theme="dark"],
+	[data-wired-theme="midnight"],
+	[data-wired-theme="holidays"],
+	[data-wired-theme="twilight"],
+	[data-wired-theme="forest"],
+	[data-wired-theme="crimson"]
+) {
+	--ww-target-furni: #7c6e34;
+	--ww-target-user: #2b6d2c;
+	--ww-target-global: #1e6970;
+	--ww-target-context: #785337;
+	--ww-target-edge: transparent;
+	--ww-target-icons: brightness(0.764) contrast(1.82);
 }
 
 [data-wired-theme="dark"] {
@@ -88,6 +116,7 @@
 	--ww-placeholder: #bebebe;
 	--ww-muted: #bebebe;
 	--ww-border: #050505;
+	--ww-dots: #646464;
 	--ww-etch: #505050;
 
 	--ww-button: linear-gradient(#505050 0 3px, #333 3px 10px, #252525 10px);
@@ -96,6 +125,7 @@
 	--ww-button-off: #252525;
 	--ww-button-border: #050505;
 	--ww-button-etch: #505050;
+	--ww-types: linear-gradient(#505050 0 3px, #333 3px 8px, #252525 8px);
 
 	--ww-check: #343434;
 	--ww-check-mark: #f2f2f2;
@@ -115,6 +145,7 @@
 	--ww-popup: #242424;
 	--ww-popup-line: #505050;
 	--ww-option-active: #16555b;
+	--ww-option-hover: #414141;
 	--ww-tab: #303030;
 	--ww-tab-hover: #414141;
 	--ww-tab-active: #16555b;
@@ -131,8 +162,9 @@
 	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) brightness(1.5);
+	--ww-icons-arrow: var(--ww-icons) brightness(1.15);
+	--ww-icons-fold: var(--ww-icons) contrast(1.9) brightness(1.2);
 	--ww-icons-active: invert(1) brightness(1.5) brightness(1.25);
-	--ww-target-icon: invert(1) brightness(1.5);
 }
 
 [data-wired-theme="midnight"],
@@ -156,6 +188,7 @@
 	--ww-placeholder: #bac2cd;
 	--ww-muted: #bac2cd;
 	--ww-border: #060d17;
+	--ww-dots: #5d6978;
 	--ww-etch: #485565;
 
 	--ww-button: linear-gradient(#54697e 0 3px, #304860 3px 10px, #213346 10px);
@@ -164,6 +197,7 @@
 	--ww-button-off: #213346;
 	--ww-button-border: #060d17;
 	--ww-button-etch: #485565;
+	--ww-types: linear-gradient(#475769 0 3px, #23354a 3px 8px, #172638 8px);
 
 	--ww-check: #24364b;
 	--ww-check-mark: #f0f6ff;
@@ -183,6 +217,7 @@
 	--ww-popup: #162537;
 	--ww-popup-line: #485565;
 	--ww-option-active: #176273;
+	--ww-option-hover: #354557;
 	--ww-tab: #304860;
 	--ww-tab-hover: #354557;
 	--ww-tab-active: #176273;
@@ -199,8 +234,9 @@
 	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52);
+	--ww-icons-arrow: var(--ww-icons) brightness(1.15);
+	--ww-icons-fold: var(--ww-icons) contrast(1.9) brightness(1.2);
 	--ww-icons-active: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52) brightness(1.25);
-	--ww-target-icon: invert(1) sepia(0.1) hue-rotate(170deg) saturate(2.3) brightness(1.52);
 }
 
 [data-wired-theme="twilight"] {
@@ -223,6 +259,7 @@
 	--ww-placeholder: #cbc1d0;
 	--ww-muted: #cbc1d0;
 	--ww-border: #160f23;
+	--ww-dots: #73687f;
 	--ww-etch: #60546d;
 
 	--ww-button: linear-gradient(#7e6b94 0 3px, #604b7b 3px 10px, #45355b 10px);
@@ -231,6 +268,7 @@
 	--ww-button-off: #45355b;
 	--ww-button-border: #160f23;
 	--ww-button-etch: #60546d;
+	--ww-types: linear-gradient(#695a7c 0 3px, #493960 3px 8px, #322543 8px);
 
 	--ww-check: #4a3a61;
 	--ww-check-mark: #fff5ff;
@@ -250,6 +288,7 @@
 	--ww-popup: #302441;
 	--ww-popup-line: #60546d;
 	--ww-option-active: #765295;
+	--ww-option-hover: #544666;
 	--ww-tab: #604b7b;
 	--ww-tab-hover: #544666;
 	--ww-tab-active: #765295;
@@ -266,8 +305,9 @@
 	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56);
+	--ww-icons-arrow: var(--ww-icons) brightness(1.15);
+	--ww-icons-fold: var(--ww-icons) contrast(1.9) brightness(1.2);
 	--ww-icons-active: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56) brightness(1.25);
-	--ww-target-icon: invert(1) sepia(0.1) hue-rotate(230deg) saturate(1.4) brightness(1.56);
 }
 
 [data-wired-theme="forest"] {
@@ -290,6 +330,7 @@
 	--ww-placeholder: #b9cbbf;
 	--ww-muted: #b9cbbf;
 	--ww-border: #061710;
+	--ww-dots: #5b7269;
 	--ww-etch: #465e56;
 
 	--ww-button: linear-gradient(#577a69 0 3px, #335b49 3px 10px, #234334 10px);
@@ -298,6 +339,7 @@
 	--ww-button-off: #234334;
 	--ww-button-border: #061710;
 	--ww-button-etch: #465e56;
+	--ww-types: linear-gradient(#48655a 0 3px, #24453a 3px 8px, #143028 8px);
 
 	--ww-check: #25463b;
 	--ww-check-mark: #f0fff2;
@@ -317,6 +359,7 @@
 	--ww-popup: #132e27;
 	--ww-popup-line: #465e56;
 	--ww-option-active: #226b53;
+	--ww-option-hover: #345147;
 	--ww-tab: #335b49;
 	--ww-tab-hover: #345147;
 	--ww-tab-active: #226b53;
@@ -333,8 +376,9 @@
 	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52);
+	--ww-icons-arrow: var(--ww-icons) brightness(1.15);
+	--ww-icons-fold: var(--ww-icons) contrast(1.9) brightness(1.2);
 	--ww-icons-active: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52) brightness(1.25);
-	--ww-target-icon: invert(1) sepia(0.2) hue-rotate(90deg) brightness(1.52);
 }
 
 [data-wired-theme="rose"] {
@@ -357,6 +401,7 @@
 	--ww-placeholder: #75656d;
 	--ww-muted: #75656d;
 	--ww-border: #c595a7;
+	--ww-dots: #b9889c;
 	--ww-etch: #feeaf2;
 
 	--ww-button: linear-gradient(#fffdfe 0 3px, #ffd9e7 3px 10px, #edc5d4 10px);
@@ -365,6 +410,7 @@
 	--ww-button-off: #edc5d4;
 	--ww-button-border: #ad7e91;
 	--ww-button-etch: #feeaf2;
+	--ww-types: linear-gradient(#fffdfe 0 3px, #ffedf4 3px 8px, #fee7f0 8px);
 
 	--ww-check: #fffdfe;
 	--ww-check-mark: #522c40;
@@ -384,6 +430,7 @@
 	--ww-popup: #fffdfe;
 	--ww-popup-line: #c898ab;
 	--ww-option-active: #f8b8d2;
+	--ww-option-hover: #fef0f6;
 	--ww-tab: #fffafc;
 	--ww-tab-hover: #fef2f7;
 	--ww-tab-active: #f8b8d2;
@@ -400,8 +447,9 @@
 	--ww-highlight: #727514;
 	--ww-invalid: #ffc6c9;
 	--ww-icons: sepia(0.3) hue-rotate(300deg) saturate(2.7) brightness(1.06);
+	--ww-icons-arrow: var(--ww-icons);
+	--ww-icons-fold: var(--ww-icons);
 	--ww-icons-active: sepia(0.3) hue-rotate(300deg) saturate(2.7) brightness(1.06) brightness(0.7);
-	--ww-target-icon: brightness(0.7);
 }
 
 [data-wired-theme="frost"] {
@@ -424,6 +472,7 @@
 	--ww-placeholder: #606d77;
 	--ww-muted: #606d77;
 	--ww-border: #93afbf;
+	--ww-dots: #87a4b5;
 	--ww-etch: #ecf7fd;
 
 	--ww-button: linear-gradient(#fff 0 3px, #d8ecf7 3px 10px, #c4d9e6 10px);
@@ -432,6 +481,7 @@
 	--ww-button-off: #c4d9e6;
 	--ww-button-border: #7d98aa;
 	--ww-button-etch: #ecf7fd;
+	--ww-types: linear-gradient(#fff 0 3px, #eff9ff 3px 8px, #e9f4fc 8px);
 
 	--ww-check: #fff;
 	--ww-check-mark: #273e54;
@@ -451,6 +501,7 @@
 	--ww-popup: #fff;
 	--ww-popup-line: #97b3c3;
 	--ww-option-active: #b5e3f7;
+	--ww-option-hover: #f2f8fc;
 	--ww-tab: #fbfdfe;
 	--ww-tab-hover: #f4f9fc;
 	--ww-tab-active: #b5e3f7;
@@ -467,8 +518,9 @@
 	--ww-highlight: #727514;
 	--ww-invalid: #ffc6c9;
 	--ww-icons: sepia(0.5) hue-rotate(170deg) saturate(1.8);
+	--ww-icons-arrow: var(--ww-icons);
+	--ww-icons-fold: var(--ww-icons);
 	--ww-icons-active: sepia(0.5) hue-rotate(170deg) saturate(1.8) brightness(0.7);
-	--ww-target-icon: brightness(0.7);
 }
 
 [data-wired-theme="crimson"] {
@@ -491,6 +543,7 @@
 	--ww-placeholder: #cebab8;
 	--ww-muted: #cebab8;
 	--ww-border: #1f070b;
+	--ww-dots: #795c5f;
 	--ww-etch: #67474b;
 
 	--ww-button: linear-gradient(#ac5961 0 3px, #983541 3px 10px, #6c242e 10px);
@@ -499,6 +552,7 @@
 	--ww-button-off: #6c242e;
 	--ww-button-border: #1f070b;
 	--ww-button-etch: #67474b;
+	--ww-types: linear-gradient(#89484e 0 3px, #71242d 3px 8px, #3d151c 8px);
 
 	--ww-check: #72252e;
 	--ww-check-mark: #fff2ec;
@@ -518,6 +572,7 @@
 	--ww-popup: #39141b;
 	--ww-popup-line: #67474b;
 	--ww-option-active: #b52236;
+	--ww-option-hover: #6b353c;
 	--ww-tab: #983541;
 	--ww-tab-hover: #6b353c;
 	--ww-tab-active: #b52236;
@@ -534,8 +589,9 @@
 	--ww-highlight: #f2da68;
 	--ww-invalid: #86343d;
 	--ww-icons: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42);
+	--ww-icons-arrow: var(--ww-icons) brightness(1.15);
+	--ww-icons-fold: var(--ww-icons) contrast(1.9) brightness(1.2);
 	--ww-icons-active: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42) brightness(1.25);
-	--ww-target-icon: invert(1) sepia(0.4) hue-rotate(330deg) saturate(0.7) brightness(1.42);
 }
 
 /* Festas: a paleta do Midnight, com o cabeçalho que o jogo usa de 26 de dezembro a 6 de janeiro. */

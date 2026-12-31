@@ -12,6 +12,7 @@ export type SourceKey = string;
  * ou, para uma variável, `value` (tem valor), `flag` (não tem) ou vazio (nenhuma).
  * Com `.created` depois do `id`, `on` ou `off` diz se ela foi criada pelo usuário e, com
  * `.text`, se o valor dela tem um texto associado.
+ * `windowTarget` é o tipo escolhido nos botões do cabeçalho ou, sem eles, nos da variável.
  * Todas as seções citadas precisam valer. Em uma lista de condições, basta uma.
  */
 export type Condition = Record<string, (string | number)[]>;
@@ -59,6 +60,8 @@ interface Sources {
 export interface SourceSection extends SectionBase, Sources {
 	kind: "source";
 	title: string;
+	/** A fonte fica logo abaixo do campo dela, sem mostrar o título. */
+	untitled?: true;
 	/** Tipo que vem escolhido, nas seções com os próprios botões de mobi e usuário. */
 	target?: VariableTarget;
 	/** O jogo deixa o lugar dos botões de tipo mesmo sem mostrar nenhum. */
@@ -72,6 +75,8 @@ export interface ReferenceSection extends SectionBase, Sources {
 	title: string | { text: string; shownWhen: When }[];
 	/** Tipo de variável que vem escolhido no painel. */
 	target: VariableTarget;
+	/** Tipos que o painel aceita, na ordem dos botões, quando não são os quatro. */
+	targets?: VariableTarget[];
 	/** O painel só aceita esse tipo, então não tem os botões de tipo nem as fontes. */
 	onlyTarget?: true;
 	/** O campo fica logo abaixo da caixa que o libera, sem título. */
@@ -191,6 +196,8 @@ export type WiredSection = SectionBase & (
 			beside?: true;
 			/** O título não fica em negrito. */
 			plain?: true;
+			/** A lista fica logo abaixo de outro campo, sem mostrar o título. */
+			untitled?: true;
 	  }
 	/** Escolha única. */
 	| ({
@@ -236,6 +243,8 @@ export type WiredSection = SectionBase & (
 			maxLength: number;
 			/** O campo só aceita letras minúsculas, números e sublinhados. */
 			identifier?: true;
+			/** O campo não pode ficar vazio com outro preenchido. `with` é o `id` desse outro e `error`, o aviso do jogo. */
+			required?: { with: string; error: string };
 			/** Campo com várias linhas. `editor` é o botão que abre o editor de mensagens. */
 			multiline?: { height: number; editor?: true };
 			/** Caixa que mostra o campo quando está marcada. */
@@ -287,6 +296,8 @@ export type WiredSection = SectionBase & (
 			action?: string;
 			/** O jogo deixa um espaço a mais abaixo das caixas e entre as que têm um campo. */
 			spaced?: true;
+			/** As caixas ficam mais afastadas, e a lista ao lado de uma ocupa o resto da linha. */
+			loose?: true;
 			/** Aviso que o jogo mostra ao marcar uma das caixas. */
 			confirm?: { title: string; body: string };
 	  }
@@ -315,6 +326,8 @@ export type WiredSection = SectionBase & (
 	| { kind: "keyboard" }
 	/** Identificador, título e opções de uma janela de cena. */
 	| { kind: "scene" }
+	/** Até três condições, cada uma com a própria janela. `empty` é o texto sem nenhuma. */
+	| { kind: "conditions"; title: string; empty: string }
 	/**
 	 * Fontes e outras seções escondidas atrás de "Mostrar configurações avançadas". Com
 	 * `split`, uma linha separa esse link da seção de cima.
@@ -366,6 +379,8 @@ export interface WiredWindowDefinition {
 	hotel?: true;
 	/** Seções da segunda janela, que o botão + de um contrato abre. */
 	element?: WiredSection[];
+	/** Seções da janela que edita cada condição. */
+	condition?: WiredSection[];
 	/** O nome oficial não separa o tipo, então o jogo mostra tudo na primeira linha, que é `kind`. */
 	hideName?: true;
 	/** Link que algumas janelas mostram abaixo do nome do Wired. */
