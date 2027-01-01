@@ -10,6 +10,7 @@ import CaptureSection from "./CaptureSection.astro";
 import ChecksSection from "./ChecksSection.astro";
 import ChoiceSection from "./ChoiceSection.astro";
 import ColumnsSection from "./ColumnsSection.astro";
+import ConditionsSection from "./ConditionsSection.astro";
 import DelaySection from "./DelaySection.astro";
 import DisplaySection from "./DisplaySection.astro";
 import EditorSection from "./EditorSection.astro";
@@ -83,6 +84,7 @@ const SECTIONS: Record<SectionView["kind"], (props: any) => any> = {
 	editor: EditorSection,
 	keyboard: KeyboardSection,
 	scene: SceneSection,
+	conditions: ConditionsSection,
 };
 
 const { section } = Astro.props;

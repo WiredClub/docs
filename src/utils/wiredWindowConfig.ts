@@ -16,6 +16,7 @@ import {
 	type VariableTarget,
 	type When,
 	type WiredSection,
+	type WiredWindowDefinition,
 } from "../data/wiredWindows";
 import { optionText, t } from "./wiredTexts";
 import type { SourceGroupConfig, WindowConfig } from "./wiredWindow";
@@ -64,7 +65,11 @@ export function buildWindow(classname: string) {
 	if (!definition) {
 		throw new Error(`<WiredWindow />: não há janela descrita para "${classname}" em src/data/wired-windows/`);
 	}
+	const { kind, condition } = definition;
+	return { ...prepare(definition), condition: condition && prepare({ kind, sections: condition }) };
+}
 
+function prepare(definition: WiredWindowDefinition) {
 	const all = flatten([...definition.sections, ...(definition.element ?? [])]);
 	const ofKind = <K extends WiredSection["kind"]>(kind: K) =>
 		all.filter((section): section is SectionOf<K> => section.kind === kind);
@@ -190,7 +195,7 @@ export function buildWindow(classname: string) {
 
 /** O que vem escolhido em cada seção com `id`, no formato das condições. */
 function initialChoices(sections: WiredSection[], target: VariableTarget) {
-	const choices: Record<string, string> = {};
+	const choices: Record<string, string> = { windowTarget: target };
 	for (const section of sections) {
 		if (!section.id) continue;
 		if (section.kind === "select") choices[section.id] = section.options[section.initial ?? (section.placeholder ? -1 : 0)]?.id ?? "";

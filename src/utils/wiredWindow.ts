@@ -3,6 +3,7 @@
 
 import { COLUMN_TYPES, DEPENDENT_COLUMNS, nextColumn } from "../data/wiredColumns";
 import { defaultWiredTheme, WIRED_THEME_KEY } from "../data/wiredThemes";
+import { WiredConditions } from "./wiredConditions";
 import { WiredContract } from "./wiredContract";
 import { createEditor, type WiredEditor } from "./wiredEditors";
 import { drawFloor, keyOf, tileAt, tilesBetween, type Tile } from "./wiredFloor";
@@ -89,7 +90,8 @@ interface Reference {
 	sources: Record<string, number>;
 }
 
-interface State {
+/** O que está escolhido em uma janela. */
+export interface State {
 	target: Target;
 	variables: Partial<Record<Target, string>>;
 	selects: number[];
@@ -167,7 +169,7 @@ window.addEventListener("storage", ({ key, newValue }) => {
 });
 
 export class WiredWindow extends HTMLElement {
-	private config!: WindowConfig;
+	config!: WindowConfig;
 	private state!: State;
 	private history: Partial<Record<Target, string[]>> = {};
 	/** Listas que já mostraram o aviso delas. O jogo só mostra na primeira vez. */
@@ -178,6 +180,8 @@ export class WiredWindow extends HTMLElement {
 	private trax?: WiredTrax;
 	/** Só nas janelas das Interfaces. */
 	private editor?: WiredEditor;
+	/** Só na janela do Item do Menu de Contexto. */
+	private conditions?: WiredConditions;
 
 	connectedCallback() {
 		if (this.config) return;
@@ -201,6 +205,7 @@ export class WiredWindow extends HTMLElement {
 		this.contract = this.createContract();
 		this.trax = this.createTrax();
 		this.editor = createEditor(this);
+		this.conditions = this.createConditions();
 		this.reset();
 	}
 
@@ -251,6 +256,7 @@ export class WiredWindow extends HTMLElement {
 		this.contract?.reset();
 		this.trax?.reset();
 		this.editor?.reset();
+		this.conditions?.reset();
 		this.state = this.initialState();
 		for (const picker of this.all("[data-picker]")) picker.dataset.tab = "user_created";
 		for (const select of this.all("[data-select]")) {
@@ -264,6 +270,16 @@ export class WiredWindow extends HTMLElement {
 		for (const section of this.all("[data-section='delay'], [data-section='amount']")) this.setNumberError(section, "");
 		for (const input of this.all<HTMLInputElement>("[data-number]")) this.setInputError(input, "");
 		this.render(true);
+	}
+
+	/** Mostra o que outra configuração guarda. Sem ela, a janela volta ao começo. */
+	load(state?: State) {
+		this.reset();
+		if (state) {
+			this.state = state;
+			this.render(true);
+		}
+		return this.state;
 	}
 
 	private render(syncInputs = false) {
@@ -314,6 +330,7 @@ export class WiredWindow extends HTMLElement {
 		this.followVariable();
 		this.contract?.render();
 		this.editor?.render();
+		this.conditions?.render(state.target);
 		this.renderLevels();
 		this.renderColumns();
 		this.renderInputs();
@@ -341,7 +358,7 @@ export class WiredWindow extends HTMLElement {
 	}
 
 	/** Texto da opção escolhida em uma lista, pelo `data-id` dela. */
-	private optionIn(id: string) {
+	optionIn(id: string) {
 		const index = this.all("[data-select]").indexOf(this.one(`[data-id="${id}"]`));
 		return this.config.selects[index].texts[this.state.selects[index]];
 	}
@@ -405,7 +422,9 @@ export class WiredWindow extends HTMLElement {
 		const current = sources[chosen[group] ?? config.initial[group] ?? 0];
 
 		this.one("[data-cycle] span", section).textContent = current.text;
-		for (const arrow of this.all("[data-step]", section)) (arrow as HTMLButtonElement).disabled = sources.length < 2;
+		// As setas só apagam nas variáveis que não têm fonte, mesmo quando sobra uma fonte só.
+		const sourceless = group === "global" || group === "context";
+		for (const arrow of this.all<HTMLButtonElement>("[data-step]", section)) arrow.disabled = sourceless;
 
 		const picking = section.querySelector<HTMLElement>(".ww-picking");
 		if (!picking) return;
@@ -417,7 +436,8 @@ export class WiredWindow extends HTMLElement {
 	// ── Campos que dependem de outros ──────────────────────────────
 
 	/** O que está escolhido em um campo com `data-id`, no formato das condições. */
-	private chosenIn(id: string): string {
+	chosenIn(id: string): string {
+		if (id === "windowTarget") return this.state.target;
 		if (id.endsWith(".created")) {
 			const path = this.state.variables[this.state.target];
 			return !path ? "" : originOf(path) === "user_created" ? "on" : "off";
@@ -542,7 +562,7 @@ export class WiredWindow extends HTMLElement {
 		reference.text = path ?? "";
 	}
 
-	private setReferenceTarget(reference: Reference, target: Target) {
+	setReferenceTarget(reference: Reference, target: Target) {
 		reference.target = target;
 		if (reference.usesVariable) reference.text = reference.variables[target] ?? "";
 	}
@@ -616,7 +636,7 @@ export class WiredWindow extends HTMLElement {
 		}
 
 		const { dataset } = button;
-		if (this.contract?.click(button) || this.trax?.click(button) || this.editor?.click(button, event)) return;
+		if (this.contract?.click(button) || this.trax?.click(button) || this.conditions?.click(button) || this.editor?.click(button, event)) return;
 		if (dataset.open) this.togglePopup(button);
 		else if (dataset.dialog) this.closeDialog(dataset.dialog === "ok");
 		else if (dataset.themeOption) this.chooseTheme(button);
@@ -763,12 +783,18 @@ export class WiredWindow extends HTMLElement {
 
 	private save() {
 		this.closePopups();
-		const { state } = this;
 		const error = this.saveError();
 		if (error) return this.openDialog(this.config.texts.error, error, false);
 		this.contract?.close();
+		this.conditions?.save();
 
 		for (const input of this.all<HTMLInputElement>("[data-key]")) input.value = this.normalizeKey(input.value);
+		this.rememberVariables();
+	}
+
+	/** Coloca as variáveis escolhidas na aba de recentes. */
+	rememberVariables() {
+		const { state } = this;
 		this.remember(state.target, state.variables[state.target]);
 		for (const { usesVariable, target, variables } of state.references) {
 			if (usesVariable) this.remember(target, variables[target]);
@@ -777,7 +803,7 @@ export class WiredWindow extends HTMLElement {
 	}
 
 	/** Primeiro erro da janela, na ordem em que o jogo confere. */
-	private saveError() {
+	saveError() {
 		const { rowErrors, inputs } = this.config;
 		const { inputs: chosen } = this.state;
 		const keys: string[] = [];
@@ -801,14 +827,19 @@ export class WiredWindow extends HTMLElement {
 			if (keys.includes(key)) return rowErrors.keyRepeated;
 			keys.push(key);
 		}
-		return this.editor?.error() ?? "";
+		return this.conditions?.error() || this.editor?.error() || "";
 	}
 
 	/** Erro do primeiro campo com um texto curto demais ou sem a variável de que precisa. */
 	private missingError() {
 		for (const field of this.all("[data-error]")) {
 			if (field.closest("fieldset:disabled, [data-column][hidden]")) continue;
-			const missing = field instanceof HTMLInputElement ? field.value.length < Number(field.dataset.min ?? 1) : !this.selectedIn(field);
+			const { min = 1, requiredWith } = field.dataset;
+			if (requiredWith && !this.one<HTMLInputElement>(`[data-id="${requiredWith}"]`).value) continue;
+			const missing =
+				!(field instanceof HTMLInputElement) ? !this.selectedIn(field)
+				: requiredWith ? !field.value.trim()
+				: field.value.length < Number(min);
 			if (missing) return field.dataset.error!;
 		}
 		return "";
@@ -933,7 +964,7 @@ export class WiredWindow extends HTMLElement {
 			?.focus({ preventScroll: true });
 	}
 
-	private closePopups() {
+	closePopups() {
 		for (const picker of this.all("[data-picker][data-typed]")) this.finishTyping(picker);
 		for (const popup of this.all("[data-popup]")) popup.hidden = true;
 		for (const button of this.all("[data-open]")) button.setAttribute("aria-expanded", "false");
@@ -1047,6 +1078,13 @@ export class WiredWindow extends HTMLElement {
 				this.one("[data-open='trax']").focus();
 			},
 		});
+	}
+
+	// ── Condições ──────────────────────────────────────────────────
+
+	private createConditions() {
+		const editor = this.nextElementSibling;
+		return editor?.matches("[data-condition-window]") ? new WiredConditions(this, editor as WiredWindow) : undefined;
 	}
 
 	private chooseTheme(button: HTMLElement) {

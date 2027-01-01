@@ -10,7 +10,16 @@ import {
 	USERS,
 	VARIABLE_SOURCES,
 } from "./parts";
-import type { ReferenceSection, SectionOf, SourceSection, When, WiredSection, WiredWindowDefinition } from "./types";
+import type {
+	CheckOption,
+	ReferenceSection,
+	SectionOf,
+	SourceSection,
+	VariableTarget,
+	When,
+	WiredSection,
+	WiredWindowDefinition,
+} from "./types";
 
 const extra = (...sections: WiredSection[]): WiredWindowDefinition => ({ kind: "WIRED EXTRA", sections });
 const textExtra = (...sections: WiredSection[]): WiredWindowDefinition => ({ kind: "WIRED TEXTO EXTRA", sections });
@@ -111,6 +120,65 @@ const contractFurni = (id: "payment" | "reward"): WiredSection => ({
 	sources: FURNI_SOURCES,
 	disabledWhen: [{ [id]: ["off"] }, { [`${id}Type`]: [0] }],
 });
+
+const contextMenu = (key: string) => `wiredfurni.context_menu.${key}`;
+const restriction = (id: string) => contextMenu(`restrictions.${id}`);
+/** Restrição com a lista de quem ela aceita ao lado. */
+const restrictionList = (id: string, options: string[]): CheckOption => ({
+	key: restriction(id),
+	field: { kind: "select", options: options.map((option) => ({ id: option, key: restriction(`${id}.${option}`) })) },
+	beside: true,
+});
+/** O menu de um usuário também aceita o clicado como fonte, mas não as variáveis de mobi. */
+const CONTEXT_MENU_SOURCES = {
+	sources: { global: ["global"], furni: ["furni.0"], user: ["users.0", "users.11"] },
+};
+const CONTEXT_MENU_TARGETS: VariableTarget[] = ["global", "furni", "user"];
+/** Condição de visibilidade ou de habilitação de um botão do menu de contexto. */
+const CONTEXT_MENU_CONDITION: WiredSection[] = [
+	{
+		id: "variable",
+		kind: "variable",
+		title: "wiredfurni.predicate.variable",
+		targets: CONTEXT_MENU_TARGETS,
+		initial: "user",
+		error: "wiredfurni.error.context_menu.invalid_predicate",
+	},
+	{
+		kind: "source",
+		title: "wiredfurni.params.sources.merged.title.variables",
+		untitled: true,
+		...CONTEXT_MENU_SOURCES,
+		shownWhen: { windowTarget: ["furni", "user"] },
+		joined: true,
+	},
+	{
+		id: "mode",
+		kind: "select",
+		title: "wiredfurni.params.comparison_selection",
+		untitled: true,
+		options: ["exists", "absent", "matches"].map((id) => ({ id, key: `wiredfurni.predicate.${id}` })),
+		joined: true,
+	},
+	{
+		id: "comparison",
+		kind: "select",
+		title: "wiredfurni.params.comparison_selection",
+		untitled: true,
+		options: ["<", "<=", "=", "!=", ">=", ">"].map((text) => ({ id: text, text })),
+		initial: 2,
+		shownWhen: { mode: ["matches"] },
+		joined: true,
+	},
+	{
+		kind: "reference",
+		title: "wiredfurni.predicate.value",
+		...CONTEXT_MENU_SOURCES,
+		target: "global",
+		targets: CONTEXT_MENU_TARGETS,
+		shownWhen: { mode: ["matches"] },
+	},
+];
 
 const projectile = (key: string) => `wiredfurni.params.projectile.${key}`;
 /** Variáveis internas do projétil, na ordem do jogo. As que têm explicação são interceptáveis. */
@@ -388,6 +456,50 @@ export const EXTRAS: Record<string, WiredWindowDefinition> = {
 			{ kind: "source", title: "wiredfurni.params.sources.furni.title.item_types", sources: FURNI_SOURCES },
 			CHESTS,
 		],
+	},
+	wf_xtra_context_menu_item: {
+		kind: "WIRED EXTRA GLOBAL",
+		width: 286,
+		targets: { options: ["furni", "user"], initial: "user" },
+		sections: [
+			{
+				id: "buttonId",
+				kind: "text",
+				title: contextMenu("id"),
+				maxLength: 32,
+				identifier: true,
+			},
+			{
+				kind: "text",
+				title: contextMenu("text"),
+				tooltip: contextMenu("text.tooltip"),
+				maxLength: 100,
+				required: { with: "buttonId", error: "wiredfurni.error.context_menu.invalid_text" },
+			},
+			{
+				kind: "checks",
+				title: contextMenu("restrictions.furni"),
+				shownWhen: { windowTarget: ["furni"] },
+				options: ["floor", "wall"].map(restriction),
+				checked: ["floor", "wall"].map(restriction),
+				loose: true,
+			},
+			{
+				kind: "checks",
+				title: contextMenu("restrictions.users"),
+				shownWhen: { windowTarget: ["user"] },
+				options: [
+					restrictionList("user", ["everyone", "team", "other_teams", "others", "me"]),
+					restrictionList("pet", ["all", "mine", "others"]),
+					restriction("bot"),
+				],
+				checked: ["user", "pet", "bot"].map(restriction),
+				loose: true,
+			},
+			{ kind: "conditions", title: contextMenu("visibility"), empty: contextMenu("conditions.always_visible") },
+			{ kind: "conditions", title: contextMenu("enabled"), empty: contextMenu("conditions.always_enabled") },
+		],
+		condition: CONTEXT_MENU_CONDITION,
 	},
 	wf_xtra_custom_contract: {
 		...extra(

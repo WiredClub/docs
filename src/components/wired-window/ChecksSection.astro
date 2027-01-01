@@ -7,11 +7,11 @@ import FoldButton from "./FoldButton.astro";
 
 type Props = SectionOf<"checks">;
 
-const { id, title, options, columns, checked = [], hint, action, spaced, folded } = Astro.props;
+const { id, title, options, columns, checked = [], hint, action, spaced, loose, folded } = Astro.props;
 const isChecked = (option: (typeof options)[number]) => checked.includes((typeof option === "string" ? option : option.key) ?? "");
 ---
 
-<div class:list={["ww-section ww-section--checks", { "ww-section--spaced": spaced }]} data-section="checks">
+<div class:list={["ww-section ww-section--checks", { "ww-section--spaced": spaced, "ww-section--loose": loose }]} data-section="checks">
 	{title && <strong class="ww-label">{t(title)}</strong>}
 	{title && folded !== undefined && <FoldButton label={t(title)} folded={folded} />}
 	<div class:list={[columns && `ww-checks--columns-${columns}`]} data-fold hidden={folded}>

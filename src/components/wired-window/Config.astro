@@ -1,0 +1,12 @@
+---
+// Configuração que o script da janela lê.
+import type { WindowConfig } from "@utils/wiredWindow";
+
+interface Props {
+	config: WindowConfig;
+}
+
+const { config } = Astro.props;
+---
+
+<script type="application/json" data-config is:inline set:html={JSON.stringify(config).replaceAll("<", "\\u003c")} />

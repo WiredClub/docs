@@ -66,9 +66,10 @@
 
 .ww-icon--menu { width: 10px; height: 11px; background-image: url("../../assets/wired-window/menu.png"); }
 .ww-icon--close { width: 12px; height: 12px; background-image: url("../../assets/wired-window/close.png"); }
+.ww-icon--remove { filter: none; width: 11px; height: 12px; background-image: url("../../assets/wired-window/remove.png"); }
 .ww-icon--arrow-down { width: 10px; height: 5px; background-image: url("../../assets/wired-window/arrow-down.png"); }
-.ww-icon--arrow-left { width: 12px; height: 9px; background-image: url("../../assets/wired-window/arrow-left.png"); }
-.ww-icon--arrow-right { width: 12px; height: 9px; background-image: url("../../assets/wired-window/arrow-right.png"); }
+.ww-icon--arrow-left { filter: var(--ww-icons-arrow); width: 12px; height: 9px; background-image: url("../../assets/wired-window/arrow-left.png"); }
+.ww-icon--arrow-right { filter: var(--ww-icons-arrow); width: 12px; height: 9px; background-image: url("../../assets/wired-window/arrow-right.png"); }
 .ww-icon--choose-variable { width: 11px; height: 13px; background-image: url("../../assets/wired-window/choose-variable.png"); }
 .ww-icon--pulse { width: 11px; height: 7px; background-image: url("../../assets/wired-window/pulse.png"); }
 .ww-icon--pulse-precise { width: 11px; height: 7px; background-image: url("../../assets/wired-window/pulse-precise.png"); }
@@ -108,7 +109,7 @@
 .ww-icon--direction-3 { background-image: url("../../assets/wired-window/direction-3.png"); }
 .ww-icon--message-editor { width: 15px; height: 15px; background-image: url("../../assets/wired-window/message-editor.png"); }
 .ww-icon--avatar { filter: none; width: 33px; height: 79px; background-image: url("../../assets/wired-window/avatar.png"); }
-.ww-icon--chevron { width: 12px; height: 8px; background-image: url("../../assets/wired-window/chevron-down.png"); }
+.ww-icon--chevron { filter: var(--ww-icons-fold); width: 12px; height: 8px; background-image: url("../../assets/wired-window/chevron-down.png"); }
 [aria-expanded="true"] > .ww-icon--chevron { background-image: url("../../assets/wired-window/chevron-up.png"); }
 
 /* Cabeçalho */
@@ -232,13 +233,20 @@
 .ww-combo .ww-icon { margin-inline-end: 7px; }
 
 /* No jogo, um texto comprido passa por baixo da seta. */
-.ww-select { overflow: hidden; }
+.ww-select { position: relative; overflow: hidden; }
 .ww-select .ww-field-text { min-width: 0; overflow: visible; }
 .ww-select .ww-icon {
 	box-sizing: content-box;
-	padding: 4px 8px 4px 5px;
-	border-inline-start: 1px dotted var(--ww-border);
+	padding: 4px 8px 4px 6px;
 	background-origin: content-box;
+}
+.ww-select::after {
+	content: "";
+	position: absolute;
+	inset: 4px 22px auto auto;
+	width: 1px;
+	height: 11px;
+	background: repeating-linear-gradient(var(--ww-dots) 0 1px, transparent 1px 2px);
 }
 
 .ww-warning {
@@ -285,33 +293,36 @@
 	overflow: hidden;
 	border: 1px solid var(--ww-button-border);
 	border-radius: 6px;
-	background: var(--ww-button);
+	background: var(--ww-types);
+	box-shadow: 0 1px var(--ww-button-etch);
 }
 
 .wired-window .ww-target {
 	display: grid;
 	place-items: center;
-	width: 16px;
+	width: 14px;
 	border-inline-start: 1px solid var(--ww-button-border);
 }
 
-.wired-window .ww-target:first-child { border-inline-start: 0; }
+.wired-window .ww-target:first-child { width: 16px; border-inline-start: 0; }
+.wired-window .ww-target:last-child { width: 18px; }
 .ww-target:hover { background: var(--ww-button-hover); }
 
 .ww-target[aria-checked="true"] {
 	background: var(--ww-target);
-	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.32);
+	box-shadow: inset 0 0 0 1px var(--ww-target-edge);
 }
 
+.ww-target .ww-icon { filter: var(--ww-target-icons); }
 .ww-target[aria-checked="true"] .ww-icon {
-	filter: var(--ww-target-icon);
+	filter: var(--ww-target-icons) brightness(0.795);
 	transform: translateY(1px);
 }
 
-.ww-target--furni { --ww-target: #c3a017; }
-.ww-target--user { --ww-target: #28952a; }
-.ww-target--global { --ww-target: #1f8b94; }
-.ww-target--context { --ww-target: #b96320; }
+.ww-target--furni { --ww-target: var(--ww-target-furni); }
+.ww-target--user { --ww-target: var(--ww-target-user); }
+.ww-target--global { --ww-target: var(--ww-target-global); }
+.ww-target--context { --ww-target: var(--ww-target-context); }
 
 /* Botões */
 .wired-window .ww-button,
@@ -590,6 +601,9 @@
 .ww-check-beside > .ww-option-field { flex: none; width: 93px; height: 25px; padding: 2px 0; }
 .ww-check-beside + .ww-note { padding-top: 5px; }
 
+.ww-section--loose [data-fold] > * + * { margin-top: 5px; }
+.ww-section--loose .ww-check-beside > .ww-option-field { flex: 1; width: auto; height: 26px; padding-block: 3px 2px; }
+
 /* Campos com o nome ao lado */
 .ww-form-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 5px; align-items: center; margin-top: 7px; }
 .ww-form-fields label { display: contents; }
@@ -757,8 +771,8 @@
 	padding: 30px 14px 11px 11px;
 	background: linear-gradient(var(--ww-split-light), var(--ww-split-light)) top / 100% 3px no-repeat var(--ww-body);
 }
-.ww-trax-title { position: absolute; inset: 11px 0 auto; color: var(--ww-ink); font-size: 11px; text-align: center; }
-.wired-window .ww-trax-title .ww-header-close { top: -3px; right: 7px; }
+.ww-window-title { position: absolute; inset: 11px 0 auto; color: var(--ww-ink); font-size: 11px; text-align: center; }
+.wired-window .ww-window-title .ww-header-close { top: -3px; right: 7px; }
 .ww-trax-packs {
 	display: flex;
 	flex-wrap: wrap;
@@ -1026,23 +1040,23 @@
 	right: auto;
 	width: max-content;
 	min-width: 100%;
-	padding: 1px 0;
+	padding: 1px 5px;
 }
 
 .wired-window .ww-option {
 	display: block;
 	width: 100%;
 	height: 19px;
-	padding-inline: 11px 4px;
+	padding-inline: 6px 4px;
 	overflow: hidden;
 	text-align: start;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.wired-window .ww-option[aria-selected="true"],
 .wired-window .ww-option:hover,
-.wired-window .ww-option:focus-visible { background: var(--ww-option-active); }
+.wired-window .ww-option:focus-visible { background: var(--ww-option-hover); }
+.wired-window .ww-option[aria-selected="true"] { background: var(--ww-option-active); }
 
 .wired-window .ww-option:focus-visible,
 .wired-window .ww-variable:focus-visible { outline-offset: -2px; }
@@ -1052,6 +1066,7 @@
 	inset: 22px auto auto 0;
 	width: 118px;
 	min-width: 0;
+	padding-inline: 0;
 }
 
 .ww-theme-title {
@@ -1078,6 +1093,7 @@
 .ww-popup--delay {
 	inset: 19px 0 auto auto;
 	width: max-content;
+	padding-inline: 0;
 }
 
 .ww-popup--delay .ww-option { padding-inline: 8px; }
@@ -1134,12 +1150,17 @@
 .wired-window .ww-check input:checked::before {
 	content: "";
 	display: block;
-	width: 6px;
+	width: 12px;
 	height: 10px;
-	margin: 2px 0 0 6px;
-	border: solid var(--ww-check-mark);
-	border-width: 0 2px 2px 0;
-	transform: rotate(42deg);
+	margin: 4px 0 0 3px;
+	background: var(--ww-check-mark);
+	mask: url("../../assets/wired-window/check.png");
+	image-rendering: pixelated;
+}
+
+/* O alto contraste do sistema apagaria o fundo, que é o próprio desenho. */
+@media (forced-colors: active) {
+	.wired-window .ww-check input:checked::before { background: CanvasText; }
 }
 
 .ww-tabs {
